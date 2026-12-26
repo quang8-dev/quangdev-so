@@ -1,5 +1,7 @@
-# QuangDev Sớ v0.4.2 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
+# QuangDev Sớ v0.4.3 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
 
+> **v0.4.3 thêm nút "Thoát phần mềm"** ở góc phải đầu giao diện: bấm nút, xác nhận, phần mềm **thoát hẳn, không chạy nền nữa** (đóng tab trình duyệt không tắt được phần mềm vì nó chạy như máy chủ trên máy bạn). Dữ liệu đã lưu tự động; lần sau bấm đúp `QuangDevSo.exe` để mở lại. Chỉ khi nút thoát không dùng được mới cần mở Task Manager (Ctrl+Shift+Esc) đóng `QuangDevSo.exe` bằng End task.
+>
 > **v0.4.2 sửa lỗi "bấm exe không thấy gì":** nếu một bản QuangDev Sớ cũ còn chạy nền chiếm cổng 8791, bản mới nay tự nhận diện, mở trình duyệt tới bản đang chạy và hiện thông báo hướng dẫn đóng bản cũ trong Task Manager để chạy bản mới; cổng bị chương trình khác chiếm thì tự chuyển sang cổng trống 8792–8800. Lỗi khởi động hiện hộp thông báo tiếng Việt, nhật ký khởi động ghi vào `quangdev-so.log` trong thư mục dữ liệu. Số phiên bản hiện ở đầu giao diện.
 >
 > **v0.4.1 sửa lỗi:** chạy exe trực tiếp trong file nén (WinRAR giải nén tạm) từng gây lỗi "không tạo được key / The system cannot find the path specified" khi lưu dữ liệu. Nay phần mềm tự tạo lại thư mục dữ liệu và chuyển sang `%APPDATA%\QuangDevSo` khi cần. Dù vậy vẫn nên giải nén ra thư mục thật trước khi chạy (xem Cách dùng).
@@ -18,6 +20,7 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 4. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
 5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
 6. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
+7. **Dùng xong, bấm nút "Thoát phần mềm" ở góc phải đầu trang** và xác nhận: phần mềm đóng hẳn, không chạy nền, trang hiện "Đã thoát QuangDev Sớ". Đóng tab trình duyệt thôi thì phần mềm vẫn chạy nền; muốn mở lại cứ bấm đúp `QuangDevSo.exe`. Nếu giao diện không mở được để bấm nút thoát, mở Task Manager (Ctrl+Shift+Esc), tìm `QuangDevSo.exe`, bấm **End task**.
 
 Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu exe nằm trong thư mục tạm của trình giải nén hoặc không ghi được cạnh exe, dữ liệu tự chuyển sang `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2/v0.3 dùng tiếp được nguyên vẹn.
 

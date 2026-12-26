@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	_ "embed"
 	"encoding/json"
 	"fmt"
@@ -1109,6 +1110,7 @@ func main() {
 	syncGlobals(bootStore)
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/health", healthHandler)
+	mux.HandleFunc("/api/shutdown", shutdownHandler)
 	registerPhase3(mux)
 	registerPhase4(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -1117,7 +1119,10 @@ func main() {
 			return
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = w.Write(indexHTML)
+		// Nhúng mã phiên để nút "Thoát phần mềm" gọi được endpoint tắt;
+		// trang web khác không biết mã này nên không tắt hộ được.
+		page := strings.Replace(string(indexHTML), "__QDS_SESSION__", sessionToken, 1)
+		_, _ = w.Write([]byte(page))
 	})
 	mux.HandleFunc("/logo.png", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/png")
@@ -1329,8 +1334,20 @@ func main() {
 	addr := fmt.Sprintf("127.0.0.1:%d", port)
 	url := "http://" + addr
 	startupLog("%s v%s đang chạy tại %s", appName, appVersion, url)
+	srv := &http.Server{Handler: mux}
+	requestShutdown = func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(ctx)
+	}
 	go openBrowserOrWarn(url)
-	if err := http.Serve(ln, mux); err != nil {
+	if err := srv.Serve(ln); err != nil {
+		if err == http.ErrServerClosed {
+			// Người dùng bấm "Thoát phần mềm": thoát hẳn, cổng đã trống
+			// nên bấm exe chạy lại ngay được.
+			startupLog("Đã thoát hẳn %s, cổng %d đã được giải phóng.", appName, port)
+			return
+		}
 		startupLog("Lỗi máy chủ: %v", err)
 		showMessageBox(appName,
 			"QuangDev Sớ gặp lỗi và phải dừng.\n\n"+
