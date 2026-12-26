@@ -92,7 +92,7 @@ func TestBookMissingFieldsWarned(t *testing.T) {
 
 func TestAINotConfiguredAndKeyNotLeaked(t *testing.T) {
 	if _, err := callAI(AISettings{}, "explain", "Nam mô A Di Đà Phật", ""); err == nil ||
-		!strings.Contains(err.Error(), "Chưa cấu hình AI") {
+		!strings.Contains(err.Error(), "Chưa cấu hình Gemini") {
 		t.Fatalf("chưa cấu hình AI phải báo rõ, được: %v", err)
 	}
 	// Lưu cấu hình rồi kiểm tra trạng thái + /api/store không lộ key.

@@ -1,5 +1,7 @@
-# QuangDev Sớ v0.4.3 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
+# QuangDev Sớ v0.4.4 — Gemini AI, sách văn khấn cá nhân hoá, điểm tâm linh
 
+> **v0.4.4 tích hợp Google Gemini:** nhà cung cấp AI mặc định là **Gemini** — chỉ cần dán Gemini API key của bạn (lấy miễn phí tại Google AI Studio), chọn model (mặc định `gemini-2.5-flash`), bấm **Kiểm tra kết nối** / **Tải danh sách model**. Vẫn giữ lựa chọn dịch vụ tương thích OpenAI cũ, cấu hình cũ không mất. Phần mềm không nhúng sẵn API key của bất kỳ ai.
+>
 > **v0.4.3 thêm nút "Thoát phần mềm"** ở góc phải đầu giao diện: bấm nút, xác nhận, phần mềm **thoát hẳn, không chạy nền nữa** (đóng tab trình duyệt không tắt được phần mềm vì nó chạy như máy chủ trên máy bạn). Dữ liệu đã lưu tự động; lần sau bấm đúp `QuangDevSo.exe` để mở lại. Chỉ khi nút thoát không dùng được mới cần mở Task Manager (Ctrl+Shift+Esc) đóng `QuangDevSo.exe` bằng End task.
 >
 > **v0.4.2 sửa lỗi "bấm exe không thấy gì":** nếu một bản QuangDev Sớ cũ còn chạy nền chiếm cổng 8791, bản mới nay tự nhận diện, mở trình duyệt tới bản đang chạy và hiện thông báo hướng dẫn đóng bản cũ trong Task Manager để chạy bản mới; cổng bị chương trình khác chiếm thì tự chuyển sang cổng trống 8792–8800. Lỗi khởi động hiện hộp thông báo tiếng Việt, nhật ký khởi động ghi vào `quangdev-so.log` trong thư mục dữ liệu. Số phiên bản hiện ở đầu giao diện.
@@ -37,7 +39,8 @@ Các bài sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, �
 Mục **Trợ lý AI & hướng dẫn sử dụng** gồm hai phần:
 
 - **Hướng dẫn chi tiết + giải thích thuật ngữ dùng offline** (11 mục: viết sớ, chọn chữ Hán, in sách văn khấn, in ấn, bản quyền, cập nhật mẫu, điểm tâm linh, thuật ngữ sớ/văn khấn…), tìm kiếm không dấu, không cần mạng.
-- **AI online tuỳ chọn**: nhập địa chỉ dịch vụ tương thích OpenAI, tên model và **API key của riêng bạn**. Key chỉ lưu trên máy này, không hiện lại, không ghi log, không nằm trong file sao lưu. Việc nhờ AI: giải thích đoạn sớ/văn khấn, dịch Việt ↔ Hán, gợi ý câu nguyện vọng, tham khảo mẫu trên mạng (giới thiệu nguồn uy tín, lưu ý dị bản). Chỉ đoạn nội dung bạn chọn mới được gửi đi, không gửi hồ sơ tín chủ. Kết quả AI là **gợi ý tham khảo, bạn phải duyệt** trước khi đưa vào sớ; AI không thay văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì phần mềm báo rõ và hướng dẫn offline vẫn dùng đầy đủ.
+- **AI online tuỳ chọn — mặc định Google Gemini (mới ở v0.4.4)**: lấy Gemini API key miễn phí tại [Google AI Studio](https://aistudio.google.com/apikey) (đăng nhập tài khoản Google → **Create API key** → sao chép key), dán vào mục Trợ lý AI, chọn model (mặc định `gemini-2.5-flash`, bấm **Tải danh sách model** để chọn model khả dụng với key của bạn), bấm **Lưu cấu hình AI** rồi **Kiểm tra kết nối**. Hạn mức miễn phí/chi phí do Google quy định. **Không chia sẻ API key cho người khác, không gửi key qua chat.** Ai đang dùng dịch vụ tương thích OpenAI vẫn chọn được ở ô **Nhà cung cấp AI**, cấu hình cũ giữ nguyên.
+- **API key của riêng bạn** chỉ lưu trên máy này, không hiện lại, không ghi log, không nằm trong file sao lưu; phần mềm không nhúng sẵn key của bất kỳ ai. Việc nhờ AI: giải thích đoạn sớ/văn khấn, dịch Việt ↔ Hán, gợi ý câu nguyện vọng, tham khảo mẫu trên mạng (giới thiệu nguồn uy tín, lưu ý dị bản). Chỉ đoạn nội dung bạn chọn mới được gửi đi, không gửi hồ sơ tín chủ. Kết quả AI là **gợi ý tham khảo, bạn phải duyệt** trước khi đưa vào sớ; AI không thay văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì phần mềm báo rõ và hướng dẫn offline vẫn dùng đầy đủ.
 
 ## Điểm du lịch tâm linh Bắc — Trung — Nam (mới ở v0.4)
 

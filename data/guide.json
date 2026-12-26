@@ -42,7 +42,7 @@
  {
   "id": "ai-tro-ly",
   "ten": "Trợ lý AI: hướng dẫn offline và AI online tuỳ chọn",
-  "noi_dung": "Phần hướng dẫn và giải thích thuật ngữ trong mục Trợ lý AI dùng được offline, không cần mạng. AI online là tuỳ chọn: nhập địa chỉ dịch vụ tương thích OpenAI, tên model và API key của riêng bạn; key chỉ lưu trên máy này, không gửi đi nơi khác ngoài dịch vụ AI bạn chọn, không nằm trong file sao lưu. Khi bấm hỏi, chỉ đoạn nội dung bạn chọn mới được gửi đi — hồ sơ tín chủ không bị gửi. Kết quả AI là gợi ý tham khảo: bạn phải đọc, kiểm tra và duyệt trước khi đưa vào sớ; AI không thay thế văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì các nút hỏi AI sẽ báo rõ, hướng dẫn offline vẫn dùng đầy đủ."
+  "noi_dung": "Phần hướng dẫn và giải thích thuật ngữ trong mục Trợ lý AI dùng được offline, không cần mạng. AI online là tuỳ chọn, mặc định dùng Google Gemini: mở aistudio.google.com/apikey, đăng nhập tài khoản Google, bấm Create API key, sao chép key rồi dán vào mục Trợ lý AI, chọn model (mặc định gemini-2.5-flash), bấm Lưu cấu hình AI rồi Kiểm tra kết nối; nút Tải danh sách model cho chọn model khả dụng với key của bạn. Hạn mức miễn phí/chi phí do Google quy định. Không chia sẻ API key cho người khác và không gửi key qua chat. Ai dùng dịch vụ tương thích OpenAI thì chọn ở ô Nhà cung cấp AI, cấu hình cũ vẫn giữ. API key chỉ lưu trên máy này, không hiện lại, không nằm trong file sao lưu; phần mềm không nhúng sẵn key của bất kỳ ai. Khi bấm hỏi, chỉ đoạn nội dung bạn chọn mới được gửi đi — hồ sơ tín chủ không bị gửi. Kết quả AI là gợi ý tham khảo: bạn phải đọc, kiểm tra và duyệt trước khi đưa vào sớ; AI không thay thế văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì các nút hỏi AI sẽ báo rõ, hướng dẫn offline vẫn dùng đầy đủ."
  },
  {
   "id": "thuat-ngu",

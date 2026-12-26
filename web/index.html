@@ -58,7 +58,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .paperRow>div{min-width:150px}
 #preview{margin-left:auto;margin-right:auto}
 </style></head><body>
-<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.4.3 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="quitBtn" onclick="quitApp()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.4.4 — Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="quitBtn" onclick="quitApp()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
 <main>
 <section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
 <div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
@@ -191,10 +191,32 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 </div>
 <div class="panel"><h3>AI online (tuỳ chọn, dùng API key của bạn)</h3>
 <p class="small" id="aiStatus">Đang kiểm tra cấu hình AI…</p>
+<label>Nhà cung cấp AI</label><select id="aiProvider" onchange="aiProviderUI()">
+<option value="gemini">Google Gemini (mặc định)</option>
+<option value="openai">Tương thích OpenAI (dịch vụ khác)</option>
+</select>
+<div id="aiGeminiBox">
+<p class="small"><b>Cách lấy Gemini API key miễn phí:</b> 1) Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> và đăng nhập tài khoản Google. 2) Bấm <b>Create API key</b>. 3) Sao chép key rồi dán vào ô dưới đây và bấm <b>Lưu cấu hình AI</b>, sau đó bấm <b>Kiểm tra kết nối</b>. Hạn mức miễn phí/chi phí do Google quy định. <b>Không chia sẻ API key cho người khác</b> và không gửi key qua chat; key chỉ lưu trên máy này.</p>
+<label>Model Gemini</label><input id="aiGeminiModel" list="aiGeminiModels" placeholder="gemini-2.5-flash">
+<datalist id="aiGeminiModels">
+<option value="gemini-2.5-flash"></option>
+<option value="gemini-2.5-flash-lite"></option>
+<option value="gemini-2.5-pro"></option>
+<option value="gemini-2.0-flash"></option>
+</datalist>
+<label>Gemini API key (chỉ lưu trên máy này, để trống khi sửa = giữ key cũ)</label><input id="aiGeminiKey" type="password" placeholder="AIza…">
+</div>
+<div id="aiOpenAIBox" style="display:none">
 <label>Địa chỉ dịch vụ tương thích OpenAI</label><input id="aiBase" placeholder="https://api.openai.com/v1">
 <label>Tên model</label><input id="aiModel" placeholder="Ví dụ: gpt-4o-mini">
 <label>API key (chỉ lưu trên máy này, để trống khi sửa = giữ key cũ)</label><input id="aiKey" type="password" placeholder="sk-…">
-<div class="row" style="margin-top:10px"><button class="alt" onclick="saveAI()">Lưu cấu hình AI</button></div>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="saveAI()">Lưu cấu hình AI</button>
+<button class="alt" onclick="testAI()">Kiểm tra kết nối</button>
+<button class="alt" onclick="loadAIModels()">Tải danh sách model</button>
+</div>
+<p class="small" id="aiTestMsg"></p>
 <hr>
 <label>Việc nhờ AI</label><select id="aiKind">
 <option value="explain">Giải thích đoạn sớ / văn khấn</option>
@@ -917,20 +939,54 @@ function drawGuide(q){
   <p style="line-height:1.65">${esc(g.noi_dung)}</p></details>`).join('')||'<p class="small">Không tìm thấy mục hướng dẫn phù hợp.</p>';
 }
 // ---------- AI online tuỳ chọn ----------
+function aiProviderUI(){
+ const gemini=$('aiProvider').value==='gemini';
+ $('aiGeminiBox').style.display=gemini?'':'none';
+ $('aiOpenAIBox').style.display=gemini?'none':'';
+}
+function aiDraft(){
+ return {provider:$('aiProvider').value,
+  gemini_model:$('aiGeminiModel').value.trim()||'gemini-2.5-flash',
+  gemini_api_key:$('aiGeminiKey').value.trim(),
+  base_url:$('aiBase').value.trim(),model:$('aiModel').value.trim(),
+  api_key:$('aiKey').value.trim()};
+}
 async function loadAIStatus(){
  try{
   const s=await (await fetch('/api/ai/status')).json();
+  $('aiProvider').value=s.provider||'gemini';
+  $('aiGeminiModel').value=s.gemini_model||s.default_model||'gemini-2.5-flash';
   $('aiBase').value=s.base_url||'';$('aiModel').value=s.model||'';
+  aiProviderUI();
+  const name=s.provider==='gemini'?'Google Gemini · '+esc(s.gemini_model):esc(s.model);
   $('aiStatus').innerHTML=s.configured
-   ?'Đã cấu hình AI: <b>'+esc(s.model)+'</b>. API key đã lưu trên máy này (không hiện lại).'
-   :'Chưa cấu hình AI — hướng dẫn offline bên trái vẫn dùng đầy đủ. Muốn hỏi AI, nhập địa chỉ dịch vụ, model và API key của bạn rồi lưu.';
+   ?'Đã cấu hình AI: <b>'+name+'</b>. API key đã lưu trên máy này (không hiện lại).'
+   :'Chưa cấu hình AI — hướng dẫn offline bên trái vẫn dùng đầy đủ. Muốn hỏi AI, dán Gemini API key của bạn rồi lưu.';
  }catch(e){}
 }
 async function saveAI(){
- const r=await fetch('/api/ai/settings',{method:'POST',body:JSON.stringify(
-  {base_url:$('aiBase').value.trim(),model:$('aiModel').value.trim(),api_key:$('aiKey').value.trim()})});
+ const r=await fetch('/api/ai/settings',{method:'POST',body:JSON.stringify(aiDraft())});
  if(!r.ok){alert('Không lưu được cấu hình AI: '+await r.text());return}
- $('aiKey').value='';await loadAIStatus();alert('Đã lưu cấu hình AI trên máy này.');
+ $('aiKey').value='';$('aiGeminiKey').value='';await loadAIStatus();alert('Đã lưu cấu hình AI trên máy này.');
+}
+async function testAI(){
+ $('aiTestMsg').textContent='Đang kiểm tra kết nối AI…';
+ const r=await fetch('/api/ai/test',{method:'POST',body:JSON.stringify(aiDraft())});
+ if(!r.ok){$('aiTestMsg').innerHTML='<span style="color:#a00">'+esc(await r.text())+'</span>';return}
+ const d=await r.json();
+ $('aiTestMsg').textContent='Kết nối AI thành công'+(d.models&&d.models.length?' — có '+d.models.length+' model khả dụng.':'')+' Nhớ bấm Lưu cấu hình AI nếu bạn vừa nhập key mới.';
+}
+async function loadAIModels(){
+ $('aiTestMsg').textContent='Đang tải danh sách model…';
+ const r=await fetch('/api/ai/test',{method:'POST',body:JSON.stringify(aiDraft())});
+ if(!r.ok){$('aiTestMsg').innerHTML='<span style="color:#a00">'+esc(await r.text())+'</span>';return}
+ const d=await r.json();const models=d.models||[];
+ if($('aiProvider').value==='gemini'&&models.length){
+  $('aiGeminiModels').innerHTML=models.map(m=>'<option value="'+esc(m)+'"></option>').join('');
+  $('aiTestMsg').textContent='Đã tải '+models.length+' model Gemini khả dụng — bấm vào ô Model Gemini để chọn.';
+ }else if(models.length){
+  $('aiTestMsg').textContent='Model khả dụng: '+models.slice(0,20).join(', ')+(models.length>20?'…':'');
+ }else $('aiTestMsg').textContent='Kết nối được nhưng dịch vụ không trả danh sách model.';
 }
 function aiFromPreview(){
  if(!lastRender){alert('Chọn một mẫu sớ và xem trước trước đã.');return}
