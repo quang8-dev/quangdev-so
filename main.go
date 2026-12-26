@@ -420,7 +420,9 @@ func solarToLunar(d, m, y int) LunarDate {
 	a11 := lunarMonth11(y, tz)
 	b11 := a11
 	lunarYear := y
-	if a11 >= monthStart {
+	// a11 == monthStart nghĩa là đang ở tháng 11 của năm âm lịch y;
+	// chỉ khi a11 ở sau monthStart (đầu năm dương, trước Tết) mới lùi năm.
+	if a11 > monthStart {
 		lunarYear = y - 1
 		a11 = lunarMonth11(y-1, tz)
 	} else {
@@ -770,6 +772,10 @@ type Store struct {
 	UpdatedTemplates   []Template     `json:"updated_templates,omitempty"`
 	LibraryHistory     []LibraryLog   `json:"library_history,omitempty"`
 	LibraryBackup      *LibraryBackup `json:"library_backup,omitempty"`
+
+	// Giai đoạn 4: cấu hình AI tuỳ chọn. API key chỉ lưu trên máy này;
+	// /api/store không trao đổi trường này nên không vào file sao lưu.
+	AI AISettings `json:"ai,omitempty"`
 }
 
 // plansWithPrices: gói bản quyền kèm giá hiện tại (mặc định tạm hoặc
@@ -1036,6 +1042,7 @@ func main() {
 	syncGlobals(bootStore)
 	mux := http.NewServeMux()
 	registerPhase3(mux)
+	registerPhase4(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)

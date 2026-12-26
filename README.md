@@ -1,4 +1,4 @@
-# QuangDev Sớ v0.3 — giai đoạn 3: bản quyền + cập nhật mẫu online
+# QuangDev Sớ v0.4 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
 
 Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập tiếng Việt**, phần mềm tự chuyển sang bản song ngữ và bật/tắt được chế độ hiển thị/in: **Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt** (kèm bật/tắt lớp phiên âm Hán Việt).
 
@@ -14,7 +14,26 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
 6. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
 
-Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu không ghi được sẽ lưu trong `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2 dùng tiếp được nguyên vẹn.
+Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu không ghi được sẽ lưu trong `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2/v0.3 dùng tiếp được nguyên vẹn.
+
+## Sách Văn khấn cổ truyền cá nhân hoá (mới ở v0.4)
+
+Mục **Sách Văn khấn cổ truyền — in bộ sách của gia đình**: nhập thông tin gia chủ một lần (họ tên, địa chỉ, thành viên gia đình, ngày in), tick chọn trong **19 bài văn khấn** (thần linh/thổ công và gia tiên mùng một — ngày rằm, Thần Tài — Thổ Địa, ông Công ông Táo, tất niên, giao thừa, Tết Nguyên đán, hóa vàng, Rằm tháng Giêng, Vu Lan, giỗ gia tiên, khai trương, động thổ, nhập trạch, cô hồn chúng sinh, cầu an, cầu siêu, dâng sao giải hạn, Thanh minh tảo mộ), chọn khổ **A4/A5**, bấm **Xem trước sách** rồi **In sách / Xuất PDF**.
+
+Sách in ra có **trang bìa ghi tên gia chủ, mục lục, đánh số trang**, từng bài đã điền sẵn họ tên, địa chỉ, ngày âm lịch (phần mềm tự đổi) vào mọi chỗ trống — không phải điền tay như sách mẫu. Bài cần thông tin riêng (người được giỗ, tên cửa hàng, địa chỉ nhà mới, sao hạn…) sẽ hiện ô nhập tương ứng; còn thiếu thì phần mềm cảnh báo và chưa cho in.
+
+Các bài sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web, ghi nguồn từng bài, trạng thái **nháp — chờ duyệt**; không sao chép nguyên cuốn sách thương mại nào. Cần Phùng/thầy duyệt nội dung trước khi dùng chính thức.
+
+## Trợ lý AI & hướng dẫn sử dụng (mới ở v0.4)
+
+Mục **Trợ lý AI & hướng dẫn sử dụng** gồm hai phần:
+
+- **Hướng dẫn chi tiết + giải thích thuật ngữ dùng offline** (11 mục: viết sớ, chọn chữ Hán, in sách văn khấn, in ấn, bản quyền, cập nhật mẫu, điểm tâm linh, thuật ngữ sớ/văn khấn…), tìm kiếm không dấu, không cần mạng.
+- **AI online tuỳ chọn**: nhập địa chỉ dịch vụ tương thích OpenAI, tên model và **API key của riêng bạn**. Key chỉ lưu trên máy này, không hiện lại, không ghi log, không nằm trong file sao lưu. Việc nhờ AI: giải thích đoạn sớ/văn khấn, dịch Việt ↔ Hán, gợi ý câu nguyện vọng, tham khảo mẫu trên mạng (giới thiệu nguồn uy tín, lưu ý dị bản). Chỉ đoạn nội dung bạn chọn mới được gửi đi, không gửi hồ sơ tín chủ. Kết quả AI là **gợi ý tham khảo, bạn phải duyệt** trước khi đưa vào sớ; AI không thay văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì phần mềm báo rõ và hướng dẫn offline vẫn dùng đầy đủ.
+
+## Điểm du lịch tâm linh Bắc — Trung — Nam (mới ở v0.4)
+
+Mục **Điểm du lịch tâm linh** giới thiệu **24 điểm nổi tiếng** (miền Bắc 10, miền Trung 7, miền Nam 7): Đền Hùng, Yên Tử, Chùa Hương, Bái Đính, Tam Chúc, Côn Sơn — Kiếp Bạc, Đền Trần, Phủ Dầy, Tây Thiên, Chùa Một Cột — Trấn Quốc; Lam Kinh, Thiên Mụ, Mỹ Sơn, Ngũ Hành Sơn, Linh Ứng Sơn Trà, điện Hòn Chén/núi Bân, La Vang; Núi Bà Đen, Chùa Bà Thiên Hậu, Miếu Bà Chúa Xứ, Núi Cấm, Côn Đảo, Dinh Cậu, Vĩnh Nghiêm — Giác Lâm. Mỗi điểm có giới thiệu, **điển tích/câu chuyện, danh nhân liên quan**, lễ hội, **gợi ý nên viết sớ gì, cầu gì** và lưu ý hành lễ. Lọc theo miền, tìm kiếm không dấu; nút **Viết sớ cho chuyến đi** mở mẫu sớ phù hợp, điền sẵn nơi cúng và câu nguyện gợi ý để bạn kiểm tra, sửa và in mang theo.
 
 ## Chọn chữ Hán cho tên riêng (mới ở v0.2)
 
@@ -54,9 +73,9 @@ Mục **Quản trị thư viện mẫu** ở cuối trang:
 
 Mục **Khu quản trị** ở cuối trang, mở bằng mật khẩu admin. Tại đây Phùng: quản lý khách hàng, tạo key (chuỗi + file bản quyền + mã QR), thu hồi key, chuyển key sang máy mới một lần, xuất danh sách thu hồi ký số, đóng gói cập nhật mẫu ký số, cài đặt giá/liên hệ mua bản quyền/URL cập nhật. **Trình sửa mẫu cũng cần đăng nhập quản trị** kể từ v0.3.
 
-> **Mật khẩu admin DEV tạm của bản v0.3: `quangdev-so-dev-2026`**
+> **Mật khẩu admin DEV tạm của bản v0.4: `quangdev-so-dev-2026`**
 >
-> ⚠️ Đây là mật khẩu tạm của cặp khóa DEV. **Trước khi bán hoặc phát hành chính thức, bắt buộc tạo cặp khóa chính thức bằng mật khẩu thật của Phùng rồi build lại phần mềm** (xem mục “Đổi khóa trước khi bán” dưới đây). Ai biết mật khẩu DEV đều tạo được key cho bản DEV này, nên không bán/phát hành rộng rãi bản v0.3 DEV. Key và gói cập nhật ký bằng khóa DEV sẽ hết hiệu lực sau khi đổi khóa — đổi khóa trước lần bán đầu tiên.
+> ⚠️ Đây là mật khẩu tạm của cặp khóa DEV. **Trước khi bán hoặc phát hành chính thức, bắt buộc tạo cặp khóa chính thức bằng mật khẩu thật của Phùng rồi build lại phần mềm** (xem mục “Đổi khóa trước khi bán” dưới đây). Ai biết mật khẩu DEV đều tạo được key cho bản DEV này, nên không bán/phát hành rộng rãi bản DEV này. Key và gói cập nhật ký bằng khóa DEV sẽ hết hiệu lực sau khi đổi khóa — đổi khóa trước lần bán đầu tiên.
 
 ### Đổi khóa trước khi bán
 
@@ -80,5 +99,5 @@ Lệnh này ghi đè `assets/public_key.txt` (khóa công khai ghim trong exe) v
 
 - Phông Hán rút gọn (Noto Serif CJK TC, giấy phép SIL OFL) đã nhúng sẵn trong exe cho các chữ đang dùng trong mẫu/từ điển; chữ hiếm ngoài bộ rút gọn (tên riêng đặc biệt, mẫu tự thêm) sẽ dùng phông Hán sẵn trên máy (Microsoft JhengHei trên Windows).
 - In giấy vàng chữ dọc và khổ giấy tùy chỉnh qua hộp thoại in của trình duyệt; chưa kiểm chứng trên máy in/giấy vàng thật. File Word đã kiểm chứng mở được bằng LibreOffice; chưa kiểm chứng trên Microsoft Word thật.
-- Bản v0.3 dùng cặp khóa DEV + mật khẩu admin tạm (ở trên): phải đổi khóa chính thức trước khi bán. Chưa có máy chủ cập nhật/thu hồi thật — client, định dạng gói ký số và nhập file offline đã sẵn sàng, chờ Phùng chốt máy chủ và dán URL vào cài đặt.
+- Bản v0.4 vẫn dùng cặp khóa DEV + mật khẩu admin tạm (ở trên): phải đổi khóa chính thức trước khi bán. Chưa có máy chủ cập nhật/thu hồi thật — client, định dạng gói ký số và nhập file offline đã sẵn sàng, chờ Phùng chốt máy chủ và dán URL vào cài đặt.
 - 3 mẫu dùng trọn vẹn vẫn là nháp chờ duyệt, 17 mẫu chờ nội dung chuẩn; cập nhật mẫu online chỉ phát hành mẫu đã duyệt, phần mềm không tự bịa văn sớ.

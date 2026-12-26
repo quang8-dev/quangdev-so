@@ -1,0 +1,57 @@
+[
+ {
+  "id": "bat-dau",
+  "ten": "Bắt đầu dùng QuangDev Sớ",
+  "noi_dung": "QuangDev Sớ chạy ngay trên máy, không cần mạng. Quy trình viết một lá sớ gồm 4 bước: (1) chọn mẫu sớ theo sự kiện, (2) nhập thông tin bằng tiếng Việt, (3) xem trước và bật/tắt chế độ Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt, (4) in hoặc xuất PDF/Word. Mẫu ghi 'chờ nội dung chuẩn' chưa in được; mẫu 'nháp — chờ duyệt' dùng thử trọn vẹn nhưng cần thầy duyệt nội dung trước khi dùng chính thức."
+ },
+ {
+  "id": "viet-so",
+  "ten": "Viết sớ song ngữ: nhập tiếng Việt, phần mềm chuyển Hán tự",
+  "noi_dung": "Bạn chỉ nhập tiếng Việt: họ tên, địa chỉ, ngày cúng, nguyện vọng. Phần văn cố định của mẫu đã có sẵn cặp Hán–Việt; tên người, địa danh, số, ngày tháng, can chi được chuyển sang Hán tự bằng từ điển tích hợp; âm lịch và can chi phần mềm tự tính. Chữ nào chưa có trong từ điển sẽ bị tô đỏ và liệt kê — phần mềm không tự đoán chữ; bạn kiểm tra chính tả, chọn chữ ở panel 'Chọn chữ Hán' nếu có gợi ý, hoặc thêm vào Từ điển cá nhân. Nguyện vọng chọn từ câu mẫu có sẵn bản Hán; nguyện vọng gõ tự do chỉ hiện ở lớp tiếng Việt."
+ },
+ {
+  "id": "chon-chu-han",
+  "ten": "Chọn chữ Hán đúng cho tên người, địa danh",
+  "noi_dung": "Một âm tiếng Việt có thể ứng nhiều chữ Hán, ví dụ Thanh = 清 (trong sạch) / 青 (xanh) / 誠 (thành thật). Ở Bước 3, panel 'Chọn chữ Hán đúng cho tên / địa danh' liệt kê các chữ kèm nghĩa; bấm chữ đúng với tên của tín chủ, bản sớ cập nhật ngay. Lưu hồ sơ tín chủ sẽ nhớ luôn lựa chọn này cho lần sau. Tên riêng hiếm chưa có trong từ điển: thêm cặp âm → chữ vào mục Từ điển cá nhân."
+ },
+ {
+  "id": "in-sach-van-khan",
+  "ten": "In sách Văn khấn cổ truyền cá nhân hoá",
+  "noi_dung": "Ở mục 'Sách Văn khấn cổ truyền': nhập thông tin gia chủ một lần (họ tên, địa chỉ, thành viên gia đình, ngày in sách), tick chọn các bài văn khấn muốn đưa vào sách, chọn khổ A4 hoặc A5, rồi bấm Xem trước sách và In / Xuất PDF. Sách in ra có trang bìa ghi tên gia chủ, mục lục, từng bài đã điền sẵn họ tên, địa chỉ và ngày âm lịch vào mọi chỗ trống — không phải điền tay như sách mẫu nữa. Bài nào cần thêm thông tin riêng (người được giỗ, tên cửa hàng, địa chỉ nhà mới...) phần mềm sẽ hiện ô nhập tương ứng và cảnh báo nếu còn thiếu, chưa đủ thì chưa in được."
+ },
+ {
+  "id": "in-an",
+  "ten": "In ấn: giấy vàng chữ dọc, khổ giấy, xuất PDF và Word",
+  "noi_dung": "Ở Bước 3 chọn khổ giấy A4, A5, giấy sớ dài, giấy vàng dài hẹp hoặc tự nhập rộng × dài (mm). Tick 'Giấy vàng — chữ Hán dọc' để in kiểu sớ truyền thống. Bấm 'In / Xuất PDF' rồi chọn máy in thật hoặc 'Save as PDF / Lưu thành PDF'. Nút 'Xuất Word (.docx)' xuất đúng chế độ đang chọn (chỉ Việt / chỉ Hán / song ngữ). Trước khi in, kiểm tra cảnh báo thiếu thông tin và chữ tô đỏ; đặt đúng khổ giấy trong khay máy in để không lệch, kẹt giấy."
+ },
+ {
+  "id": "ban-quyen",
+  "ten": "Bản quyền: dùng thử, kích hoạt key, hết hạn",
+  "noi_dung": "Phần mềm dùng thử 30 ngày đầy đủ tính năng. Mua bản quyền: gửi mã máy (dạng QDS-…) hiện ở mục Bản quyền cho QuangDev, nhận key rồi dán vào ô kích hoạt (hoặc chọn file bản quyền). Key gắn với một máy; đổi máy hoặc cài lại Windows được chuyển key một lần qua QuangDev. Hết hạn có 5 ngày ân hạn vẫn viết được; sau ân hạn khóa viết sớ mới và in sách mới, nhưng vẫn xem/in lại lịch sử và xuất dữ liệu được, kích hoạt key mới là mở lại ngay."
+ },
+ {
+  "id": "cap-nhat-mau",
+  "ten": "Cập nhật thư viện mẫu và sửa mẫu (quản trị)",
+  "noi_dung": "Thư viện mẫu cập nhật bằng gói có chữ ký số: kiểm tra/tải online qua URL cấu hình, hoặc nhập gói từ file/USB ở mục Cập nhật thư viện mẫu. Gói bị sửa sẽ bị từ chối; mẫu tự tạo của bạn không bị ghi đè; có nút khôi phục thư viện bản trước. Trình sửa mẫu nằm sau đăng nhập quản trị: sửa mẫu tích hợp sẽ tạo bản sao riêng, không mất mẫu gốc; mỗi mẫu nên ghi nguồn, người duyệt và trạng thái. Mẫu chưa được duyệt thì để trạng thái nháp — chờ duyệt."
+ },
+ {
+  "id": "diem-tam-linh",
+  "ten": "Điểm du lịch tâm linh Bắc — Trung — Nam",
+  "noi_dung": "Mục 'Điểm du lịch tâm linh' giới thiệu các điểm nổi tiếng từ Bắc vào Nam: điển tích, câu chuyện, danh nhân liên quan, lễ hội, gợi ý nên viết sớ gì, cầu gì khi đến. Lọc theo miền Bắc/Trung/Nam hoặc tìm kiếm không dấu. Bấm 'Viết sớ cho chuyến đi' để phần mềm mở mẫu sớ phù hợp, điền sẵn nơi cúng là địa điểm đó và câu nguyện gợi ý — bạn kiểm tra, sửa lại theo ý mình rồi in mang theo."
+ },
+ {
+  "id": "ai-tro-ly",
+  "ten": "Trợ lý AI: hướng dẫn offline và AI online tuỳ chọn",
+  "noi_dung": "Phần hướng dẫn và giải thích thuật ngữ trong mục Trợ lý AI dùng được offline, không cần mạng. AI online là tuỳ chọn: nhập địa chỉ dịch vụ tương thích OpenAI, tên model và API key của riêng bạn; key chỉ lưu trên máy này, không gửi đi nơi khác ngoài dịch vụ AI bạn chọn, không nằm trong file sao lưu. Khi bấm hỏi, chỉ đoạn nội dung bạn chọn mới được gửi đi — hồ sơ tín chủ không bị gửi. Kết quả AI là gợi ý tham khảo: bạn phải đọc, kiểm tra và duyệt trước khi đưa vào sớ; AI không thay thế văn mẫu đã được thầy duyệt. Chưa cấu hình AI thì các nút hỏi AI sẽ báo rõ, hướng dẫn offline vẫn dùng đầy đủ."
+ },
+ {
+  "id": "thuat-ngu",
+  "ten": "Giải thích thuật ngữ sớ và văn khấn thường gặp",
+  "noi_dung": "Sớ: văn bản dâng lên thần Phật trình bày nguyện vọng của tín chủ. Văn khấn: lời khấn đọc khi cúng lễ tại gia hoặc tại đền chùa. Tín chủ: người đứng tên dâng lễ. Trai chủ: người chủ trì đàn lễ cúng Phật. Hiển khảo / Hiển tỷ: cách gọi trang trọng cha / mẹ đã khuất trong văn khấn gia tiên. Cao Tằng Tổ khảo, Tổ tỷ: các đời tổ tiên trên ông bà. Sóc vọng: ngày mùng một (sóc) và ngày rằm (vọng) hằng tháng. Chính kỵ: ngày giỗ chính của người đã khuất. Nhập trạch: lễ dọn về nhà mới, trình thần linh và rước gia tiên. An vị: đặt bát hương, tượng thờ vào vị trí thờ phụng. Cầu an: cầu bình an cho người sống. Cầu siêu: cầu cho hương linh người đã khuất được siêu thoát. Dâng sao giải hạn: lễ đầu năm cầu giải trừ vận hạn theo sao chiếu mệnh. Cẩn sớ: lời kết trang trọng cuối lá sớ, nghĩa là kính cẩn dâng sớ."
+ },
+ {
+  "id": "sao-luu",
+  "ten": "Hồ sơ tín chủ, lịch sử và sao lưu dữ liệu",
+  "noi_dung": "Lưu hồ sơ tín chủ để lần sau chọn lại, không phải gõ lại họ tên, địa chỉ và chữ Hán đã chọn. Mỗi lá sớ in xong tự lưu vào lịch sử, mở lại in y hệt được. Nút 'Sao lưu dữ liệu' xuất file JSON chứa hồ sơ, lịch sử, mẫu tự tạo và từ điển cá nhân; 'Khôi phục từ file' nạp lại khi đổi máy. File sao lưu không chứa key bản quyền, sổ khách hàng hay API key AI."
+ }
+]

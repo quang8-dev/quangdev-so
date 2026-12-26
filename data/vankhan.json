@@ -1,0 +1,737 @@
+[
+ {
+  "id": "than-linh-mung-mot-ram",
+  "ten": "Văn khấn Thần linh, Thổ công ngày mùng một — ngày rằm",
+  "nhom": "Hằng tháng",
+  "dip": "Sáng mùng một, trưa ngày rằm hằng tháng",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}. Nhân ngày sóc vọng, tín chủ con thành tâm sửa biện hương hoa lễ vật, kim ngân trà quả, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con thành tâm kính mời ngài Kim niên Đương cai Thái Tuế chí đức Tôn thần, ngài Bản cảnh Thành hoàng chư vị Đại vương, ngài Đông Trù Tư mệnh Táo phủ Thần quân, ngài Bản gia Thổ địa Long mạch Tôn thần, các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần, cùng chư vị Tôn thần cai quản trong khu vực này, cúi xin giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật.",
+   "Cúi xin các ngài phù hộ độ trì cho toàn gia chúng con an ninh khang thái, vạn sự tốt lành, gia đạo hưng long thịnh vượng, sở cầu như ý, sở nguyện tòng tâm.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "gia-tien-mung-mot-ram",
+  "ten": "Văn khấn Gia tiên ngày mùng một — ngày rằm",
+  "nhom": "Hằng tháng",
+  "dip": "Sau lễ thần linh, ngày mùng một và ngày rằm",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}. Tín chủ con nhờ ơn đức trời đất, chư vị Tôn thần, cù lao tiên tổ, thành tâm sắm lễ hương hoa trà quả, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cúi xin thương xót con cháu, linh thiêng hiện về chứng giám lòng thành, thụ hưởng lễ vật.",
+   "Cúi xin các cụ phù hộ độ trì cho con cháu bình an khỏe mạnh, công việc hanh thông, gia đạo thuận hòa, trên dưới một lòng.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "than-tai-tho-dia",
+  "ten": "Văn khấn Thần Tài — Thổ Địa",
+  "nhom": "Làm ăn",
+  "dip": "Mùng một, ngày rằm, mùng mười âm lịch, ngày khai trương",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "ten_hieu",
+    "nhan": "Tên cửa hàng / cơ sở kinh doanh",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy ngài Đông Trù Tư mệnh Táo phủ Thần quân. Con kính lạy ngài Bản gia Thổ địa Long mạch Tôn thần. Con kính lạy các ngài Thần Tài, Thổ Địa, Tiền hậu Địa chủ Tài thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}, kinh doanh tại {{ten_hieu}}.",
+   "Hôm nay là {{ngay_am}}. Tín chủ con thành tâm sửa biện hương hoa lễ vật, kim ngân trà quả, thắp nén tâm hương dâng lên trước án, kính mời các ngài giáng lâm chứng giám, thụ hưởng lễ vật.",
+   "Cúi xin các ngài phù hộ độ trì cho việc kinh doanh của chúng con được thuận lợi, khách hàng đông đúc, buôn may bán đắt, tài lộc tăng tiến, gia đạo bình an.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "ong-cong-ong-tao",
+  "ten": "Văn khấn cúng ông Công, ông Táo",
+  "nhom": "Lễ Tết",
+  "dip": "Ngày 23 tháng Chạp, tiễn Táo quân về trời",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Đông Trù Tư mệnh Táo phủ Thần quân. Con kính lạy các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là ngày 23 tháng Chạp năm {{nam_can_chi}}. Nhân dịp lễ ông Công, ông Táo, tín chủ chúng con thành tâm sắm sửa hương hoa phẩm vật, áo mũ xiêm hài, kính dâng Tôn thần, thắp nén tâm hương thành tâm kính bái.",
+   "Chúng con kính mời ngài Đông Trù Tư mệnh Táo phủ Thần quân giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật. Một năm qua, trong nhà chúng con có điều gì sơ suất, cúi xin ngài rộng lượng bỏ qua, tâu bày điều tốt lành lên Ngọc Hoàng Thượng đế, phù hộ cho gia đình chúng con sang năm mới an khang thịnh vượng, vạn sự như ý.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "tat-nien",
+  "ten": "Văn khấn cúng Tất niên",
+  "nhom": "Lễ Tết",
+  "dip": "Chiều cuối năm, mời tổ tiên về ăn Tết",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân dịp cuối năm, chuẩn bị đón Tết Nguyên đán, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, mâm cơm tất niên, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời chư vị Tôn thần, cùng các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cúi xin giáng lâm chứng giám, thụ hưởng lễ vật, cùng con cháu sum họp đón Tết.",
+   "Một năm qua gia đình chúng con được bình an, cúi xin tạ ơn chư vị Tôn thần và tiên tổ đã phù hộ độ trì. Sang năm mới, cúi xin tiếp tục che chở cho toàn gia mạnh khỏe, thuận hòa, công việc hanh thông, tài lộc tăng tiến.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "giao-thua",
+  "ten": "Văn khấn cúng Giao thừa",
+  "nhom": "Lễ Tết",
+  "dip": "Đêm giao thừa, tiễn quan năm cũ đón quan năm mới",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Nam mô Đương Lai Hạ Sinh Di Lặc Tôn Phật. Nam mô Đông Phương Giáo Chủ Dược Sư Lưu Ly Quang Vương Phật. Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát.",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, Long mạch, Táo quân, chư vị Tôn thần. Con kính lạy ngài Đương niên Hành khiển, ngài Đương niên Hành binh chi thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Nay là phút giao thừa, năm cũ sắp qua, năm mới sắp đến. Tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, thắp nén tâm hương dâng lên trước án, tiễn quan năm cũ, đón quan năm mới.",
+   "Cúi xin chư vị Tôn thần giáng lâm chứng giám, thụ hưởng lễ vật, phù hộ cho gia đình chúng con năm mới an khang thịnh vượng, vạn sự tốt lành, sở cầu như ý.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "tet-nguyen-dan",
+  "ten": "Văn khấn Gia tiên ngày Tết Nguyên đán",
+  "nhom": "Lễ Tết",
+  "dip": "Sáng mùng một Tết và các ngày Tết",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân dịp Tết Nguyên đán, năm mới xuân về, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, mâm cỗ ngày Tết, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại về vui Tết cùng con cháu, chứng giám lòng thành, thụ hưởng lễ vật.",
+   "Cúi xin các cụ phù hộ độ trì cho con cháu năm mới mạnh khỏe bình an, học hành tấn tới, công việc thuận lợi, gia đạo hưng long, trên dưới thuận hòa.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "hoa-vang",
+  "ten": "Văn khấn hóa vàng, tạ lễ sau Tết",
+  "nhom": "Lễ Tết",
+  "dip": "Mùng bốn, mùng năm Tết, tiễn tổ tiên sau Tết",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân ngày hóa vàng tạ lễ, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, kim ngân trà quả, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời chư vị Tôn thần, cùng các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cúi xin chứng giám lòng thành, thụ hưởng lễ vật, nhận kim ngân chúng con hóa dâng.",
+   "Tết đến xuân về, con cháu được sum họp bình an, cúi xin tạ ơn chư vị và tiên tổ. Nay tiễn các cụ về nơi an nghỉ, cúi xin tiếp tục phù hộ độ trì cho gia đình chúng con quanh năm mạnh khỏe, vạn sự tốt lành.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "ram-thang-gieng",
+  "ten": "Văn khấn Rằm tháng Giêng (Tết Nguyên tiêu)",
+  "nhom": "Lễ Tết",
+  "dip": "Ngày rằm tháng Giêng âm lịch",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là ngày Rằm tháng Giêng năm {{nam_can_chi}}, nhân tiết Nguyên tiêu, tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, kim ngân trà quả, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời chư vị Tôn thần, cùng các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cúi xin giáng lâm chứng giám, thụ hưởng lễ vật.",
+   "Cúi xin chư vị phù hộ độ trì cho toàn gia chúng con một năm bình an khỏe mạnh, công việc hanh thông, tài lộc tăng tiến, gia đạo thuận hòa.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "vu-lan",
+  "ten": "Văn khấn lễ Vu Lan báo hiếu (Rằm tháng Bảy)",
+  "nhom": "Lễ Tết",
+  "dip": "Ngày rằm tháng Bảy, báo hiếu cha mẹ, tổ tiên",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Nam mô Đại Hiếu Mục Kiền Liên Bồ Tát. Nam mô Địa Tạng Vương Bồ Tát.",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là ngày Rằm tháng Bảy năm {{nam_can_chi}}, nhân lễ Vu Lan báo hiếu, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, thắp nén tâm hương dâng lên trước án, tưởng nhớ công ơn sinh thành dưỡng dục của cha mẹ, tổ tiên.",
+   "Chúng con kính mời các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cùng chư vị vong linh, cúi xin chứng giám lòng thành, thụ hưởng lễ vật, sớm được siêu sinh về miền an lạc.",
+   "Cúi xin Tam Bảo từ bi gia hộ cho cha mẹ chúng con, người còn sống được mạnh khỏe bình an, người đã khuất được siêu thoát; con cháu biết sống hiếu thuận, làm điều thiện lành.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "gio-gia-tien",
+  "ten": "Văn khấn cúng giỗ Gia tiên (chính kỵ)",
+  "nhom": "Gia đình",
+  "dip": "Ngày giỗ của người thân",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Họ tên người được giỗ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "quan_he",
+    "nhan": "Quan hệ (ví dụ: cha, mẹ, ông nội, bà nội)",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân ngày chính kỵ của {{quan_he}} chúng con là {{nguoi_mat}}, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, mâm cơm cúng giỗ, thắp nén tâm hương dâng lên trước án.",
+   "Chúng con kính mời {{quan_he}} là {{nguoi_mat}}, cùng các cụ Tổ tiên, chư vị Hương linh gia tiên nội ngoại, cúi xin linh thiêng hiện về chứng giám lòng thành, thụ hưởng lễ vật, cùng con cháu tưởng nhớ ngày giỗ.",
+   "Cúi xin {{quan_he}} và tiên tổ phù hộ độ trì cho con cháu bình an khỏe mạnh, công việc thuận lợi, gia đạo thuận hòa, giữ trọn đạo hiếu với tổ tiên.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "khai-truong",
+  "ten": "Văn khấn cúng Khai trương",
+  "nhom": "Làm ăn",
+  "dip": "Ngày khai trương cửa hàng, công ty, mở hàng đầu năm",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "ten_hieu",
+    "nhan": "Tên cửa hàng / công ty khai trương",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi_hieu",
+    "nhan": "Địa chỉ cửa hàng / công ty",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy ngài Đương niên Hành khiển Thái Tuế chí đức Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng chư vị Đại vương. Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}, nay khai trương {{ten_hieu}} tại {{dia_chi_hieu}}.",
+   "Hôm nay là {{ngay_am}}, ngày lành tháng tốt, tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, kim ngân trà quả, thắp nén tâm hương dâng lên trước án, kính cáo chư vị Tôn thần việc khai trương.",
+   "Cúi xin các ngài giáng lâm chứng giám, thụ hưởng lễ vật, phù hộ độ trì cho việc kinh doanh được hanh thông thuận lợi, khách hàng đông đúc, buôn may bán đắt, tài lộc dồi dào, mọi sự tốt lành.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "dong-tho",
+  "ten": "Văn khấn cúng Động thổ, khởi công xây nhà",
+  "nhom": "Nhà cửa",
+  "dip": "Trước khi động thổ, làm móng, xây nhà",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "dia_chi_moi",
+    "nhan": "Địa chỉ đất / nhà sắp xây",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, các ngài Ngũ phương, Ngũ thổ, Long mạch Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, tín chủ chúng con khởi công xây dựng nhà ở tại {{dia_chi_moi}}, thành tâm sửa biện hương hoa lễ vật, thắp nén tâm hương dâng lên trước án, kính cáo chư vị Tôn thần và thần linh bản xứ.",
+   "Cúi xin các ngài cho phép chúng con được động thổ, khởi công xây dựng, phù hộ độ trì cho công trình được thuận lợi, thợ thuyền bình an, nhà cửa vững bền, gia đạo an khang. Trong lúc thi công có điều gì động chạm, cúi xin các ngài rộng lượng chứng giám lòng thành.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "nhap-trach",
+  "ten": "Văn khấn cúng Nhập trạch về nhà mới",
+  "nhom": "Nhà cửa",
+  "dip": "Ngày dọn về nhà mới, an vị bát hương",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "dia_chi_moi",
+    "nhan": "Địa chỉ nhà mới",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, nay dọn về nhà mới tại {{dia_chi_moi}}.",
+   "Hôm nay là {{ngay_am}}, ngày lành tháng tốt, ngôi nhà đã hoàn thành, gia đình chúng con thành tâm sửa biện hương hoa lễ vật, thắp nén tâm hương dâng lên trước án, kính cáo chư vị Tôn thần, xin được nhập trạch, nhóm bếp, lập bát hương thờ phụng và rước gia tiên về nhà mới.",
+   "Cúi xin các ngài và tiên tổ giáng lâm chứng giám, thụ hưởng lễ vật, phù hộ độ trì cho gia đình chúng con ở nơi mới được bình an khỏe mạnh, gia đạo thuận hòa, công việc hanh thông, tài lộc tăng tiến.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "co-hon-chung-sinh",
+  "ten": "Văn khấn cúng Cô hồn, chúng sinh",
+  "nhom": "Chúng sinh",
+  "dip": "Rằm tháng Bảy, mùng hai và mười sáu âm lịch",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát. Nam mô Địa Tạng Vương Bồ Tát.",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, cháo loãng, bỏng ngô, khoai sắn, kim ngân trà quả, thắp nén tâm hương, bày lễ ngoài trời kính dâng chư vị vong linh, cô hồn chúng sinh không nơi nương tựa.",
+   "Chúng con kính mời các chư vị vong linh, cô hồn chúng sinh trong khu vực này, cúi xin về thụ hưởng lễ vật, nghe kinh niệm Phật, sớm được siêu thoát về miền an lạc, không quấy nhiễu dương gian.",
+   "Cúi xin Tam Bảo từ bi gia hộ, chư vị Tôn thần chứng giám lòng thành, phù hộ cho gia đình chúng con bình an, làm ăn thuận lợi, tâm luôn hướng thiện.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "cau-an",
+  "ten": "Văn khấn Cầu an tại gia",
+  "nhom": "Gia đình",
+  "dip": "Cầu bình an cho gia đình, khi có việc lo lắng, bệnh tật",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Nam mô Dược Sư Lưu Ly Quang Vương Phật. Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ Tát.",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, thắp nén tâm hương dâng lên trước án, nhất tâm cầu nguyện bình an cho {{thanh_vien}}.",
+   "Chúng con kính mời chư vị Tôn thần, cùng các cụ Tổ tiên, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại, cúi xin giáng lâm chứng giám, thụ hưởng lễ vật.",
+   "Cúi xin Tam Bảo từ bi gia hộ, chư vị Tôn thần và tiên tổ phù hộ độ trì cho gia đình chúng con tai qua nạn khỏi, bệnh tật tiêu trừ, thân tâm an lạc, công việc hanh thông, gia đạo thuận hòa.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "cau-sieu",
+  "ten": "Văn khấn Cầu siêu cho người đã khuất",
+  "nhom": "Gia đình",
+  "dip": "Cầu siêu trong tuần thất, giỗ, Vu Lan, khi gửi hương linh",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Họ tên người đã khuất",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "quan_he",
+    "nhan": "Quan hệ (ví dụ: cha, mẹ, ông nội, bà nội)",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Nam mô Tây Phương Cực Lạc thế giới Đại Từ Đại Bi Tiếp Dẫn Đạo Sư A Di Đà Phật. Nam mô Địa Tạng Vương Bồ Tát.",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Đông Trù Tư mệnh Táo phủ Thần quân, các ngài Ngũ phương, Ngũ thổ, Phúc đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân dịp cầu siêu cho {{quan_he}} chúng con là {{nguoi_mat}}, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, thắp nén tâm hương, tụng kinh niệm Phật, hồi hướng công đức.",
+   "Chúng con kính mời hương linh {{quan_he}} là {{nguoi_mat}}, cùng chư vị Hương linh gia tiên nội ngoại, cúi xin chứng giám lòng thành, thụ hưởng lễ vật, nương nhờ Phật lực sớm được siêu sinh về cõi an lành.",
+   "Cúi xin Tam Bảo từ bi tiếp dẫn, chư vị Tôn thần chứng giám, phù hộ cho hương linh được siêu thoát, con cháu ở dương gian bình an, biết tu nhân tích đức, báo hiếu tổ tiên.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "dang-sao-giai-han",
+  "ten": "Văn khấn Dâng sao, giải hạn đầu năm",
+  "nhom": "Gia đình",
+  "dip": "Đầu năm, rằm tháng Giêng, lễ dâng sao giải hạn",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "sao_han",
+    "nhan": "Tên sao / hạn cần giải (ví dụ: Thái Bạch, La Hầu, Kế Đô)",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy các ngài Cửu Diệu Tinh Quân, ngài Đương niên Hành khiển Thái Tuế chí đức Tôn thần, cùng chư vị Tôn thần cai quản trong khu vực này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, đầu xuân năm mới, tín chủ chúng con thành tâm sửa biện hương hoa lễ vật, đèn nến kim ngân, thắp nén tâm hương dâng lên trước án, kính dâng sao {{sao_han}}, cầu giải trừ vận hạn.",
+   "Chúng con kính mời chư vị Tôn thần, cùng các cụ Tổ tiên, chư vị Hương linh gia tiên nội ngoại, cúi xin giáng lâm chứng giám, thụ hưởng lễ vật.",
+   "Cúi xin các ngài phù hộ độ trì cho gia đình chúng con năm nay tai qua nạn khỏi, vận hạn tiêu trừ, thân tâm an lạc, công việc hanh thông, gia đạo bình an thịnh vượng.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ },
+ {
+  "id": "thanh-minh-ta-mo",
+  "ten": "Văn khấn Thanh minh, tảo mộ — tạ mộ",
+  "nhom": "Gia đình",
+  "dip": "Tiết Thanh minh, tạ mộ cuối năm tại phần mộ",
+  "nguon": "Văn khấn truyền thống lưu hành rộng rãi, đối chiếu các bản đăng trên web (banmenh.io.vn, sotaynhaviet.com, izumi.edu.vn) — không sao chép nguyên cuốn sách thương mại; chờ Phùng/thầy duyệt",
+  "trang_thai": "nhap-cho-duyet",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên gia chủ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ nhà",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình (để trống = toàn thể gia quyến)",
+    "bat_buoc": false
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Họ tên người yên nghỉ tại mộ",
+    "bat_buoc": true
+   },
+   {
+    "khoa": "dia_chi_mo",
+    "nhan": "Vị trí phần mộ (nghĩa trang, thôn, xã...)",
+    "bat_buoc": true
+   }
+  ],
+  "doan": [
+   "Nam mô A Di Đà Phật! (3 lần)",
+   "Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.",
+   "Con kính lạy Hoàng Thiên, Hậu Thổ, chư vị Tôn thần. Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, các ngài Ngũ phương, Ngũ thổ, Long mạch Tôn thần, cùng chư vị Tôn thần cai quản khu vực phần mộ này.",
+   "Con kính lạy các cụ Cao Tằng Tổ khảo, Cao Tằng Tổ tỷ, Hiển khảo, Hiển tỷ, chư vị Hương linh gia tiên nội ngoại.",
+   "Tín chủ chúng con là: {{ho_ten}}, cùng {{thanh_vien}}, ngụ tại {{dia_chi}}.",
+   "Hôm nay là {{ngay_am}}, nhân dịp tảo mộ, tín chủ chúng con thành tâm sắm sửa hương hoa lễ vật, thắp nén tâm hương tại phần mộ của {{nguoi_mat}} ở {{dia_chi_mo}}, sửa sang, quét dọn mộ phần cho sạch đẹp.",
+   "Chúng con kính mời chư vị Tôn thần, cùng hương linh {{nguoi_mat}} và các cụ Tổ tiên, chư vị Hương linh gia tiên nội ngoại, cúi xin chứng giám lòng thành, thụ hưởng lễ vật, an nghỉ nơi chín suối.",
+   "Cúi xin chư vị và tiên tổ phù hộ độ trì cho con cháu bình an khỏe mạnh, công việc thuận lợi, gia đạo thuận hòa, giữ trọn đạo hiếu.",
+   "Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì. Nam mô A Di Đà Phật! (3 lần)"
+  ]
+ }
+]

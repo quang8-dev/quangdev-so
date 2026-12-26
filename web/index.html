@@ -44,6 +44,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .small{font-size:14px;color:#6b5d43}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0}.chk input{width:auto;margin-top:5px}
 .list div{border-bottom:1px solid #eadfae;padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+.bookPage{border-bottom:2px dashed #e0cf9e;padding:18px 0;min-height:420px}
 @media print{body>*{display:none}#printArea{display:block!important}#preview{box-shadow:none;border:0;margin:0}}
 #printArea{display:none}
 .choiceRow{border-bottom:1px solid #eadfae;padding:8px 0}
@@ -57,7 +58,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .paperRow>div{min-width:150px}
 #preview{margin-left:auto;margin-right:auto}
 </style></head><body>
-<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.3 giai đoạn 3 — bản quyền &amp; cập nhật mẫu</p></div></header>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.4 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div></header>
 <main>
 <section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
 <div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
@@ -157,6 +158,78 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 <div class="list" id="pdList"></div>
 </section>
 
+
+<section id="bookBox"><h2>Sách Văn khấn cổ truyền — in bộ sách của gia đình</h2>
+<p class="small">Nhập thông tin gia chủ <b>một lần</b>, chọn các bài văn khấn, phần mềm in ra một bộ sách hoàn chỉnh: trang bìa, mục lục, từng bài đã điền sẵn họ tên, địa chỉ, ngày âm lịch vào mọi chỗ trống — không phải điền tay như sách mẫu nữa. Các bài sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, ghi nguồn từng bài, trạng thái <b>nháp — chờ duyệt</b>.</p>
+<div class="cols">
+<div class="panel"><h3>Thông tin gia chủ</h3>
+<label>Họ tên gia chủ *</label><input id="bkHoTen" placeholder="Ví dụ: Nguyễn Văn An">
+<label>Địa chỉ nhà *</label><input id="bkDiaChi" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố">
+<label>Thành viên gia đình (để trống = toàn thể gia quyến)</label><input id="bkThanhVien" placeholder="Ví dụ: vợ Trần Thị Bình, con Nguyễn Văn Cường">
+<label>Ngày in sách (phần mềm tự đổi âm lịch)</label><input id="bkNgay" type="date">
+<label>Khổ sách</label><select id="bkPaper"><option value="210x297">A4 (210 × 297 mm)</option><option value="148x210">A5 (148 × 210 mm)</option></select>
+<div id="bkExtra"></div>
+</div>
+<div class="panel"><h3>Chọn bài đưa vào sách</h3>
+<div class="row"><button class="alt" onclick="bkSelectAll(true)">Chọn tất cả</button>
+<button class="alt" onclick="bkSelectAll(false)">Bỏ chọn hết</button></div>
+<div id="bkList"></div>
+</div></div>
+<div id="bkMissing"></div>
+<div class="row" style="margin-top:12px">
+<button onclick="renderBook()">Xem trước sách</button>
+<button class="alt" id="bkPrintBtn" onclick="printBook()" disabled>In sách / Xuất PDF</button>
+<span class="small">Xuất PDF: bấm In sách rồi chọn “Save as PDF / Lưu thành PDF”. Sách có đánh số trang ở chân trang.</span></div>
+<div id="bookPreview"></div>
+</section>
+
+<section id="aiBox"><h2>Trợ lý AI &amp; hướng dẫn sử dụng</h2>
+<div class="cols">
+<div class="panel"><h3>Hướng dẫn chi tiết (dùng offline, không cần mạng)</h3>
+<input id="guideSearch" placeholder="Tìm hướng dẫn, thuật ngữ (gõ không dấu cũng được)…">
+<div id="guideList" style="margin-top:10px"></div>
+</div>
+<div class="panel"><h3>AI online (tuỳ chọn, dùng API key của bạn)</h3>
+<p class="small" id="aiStatus">Đang kiểm tra cấu hình AI…</p>
+<label>Địa chỉ dịch vụ tương thích OpenAI</label><input id="aiBase" placeholder="https://api.openai.com/v1">
+<label>Tên model</label><input id="aiModel" placeholder="Ví dụ: gpt-4o-mini">
+<label>API key (chỉ lưu trên máy này, để trống khi sửa = giữ key cũ)</label><input id="aiKey" type="password" placeholder="sk-…">
+<div class="row" style="margin-top:10px"><button class="alt" onclick="saveAI()">Lưu cấu hình AI</button></div>
+<hr>
+<label>Việc nhờ AI</label><select id="aiKind">
+<option value="explain">Giải thích đoạn sớ / văn khấn</option>
+<option value="translate">Dịch thuật Việt ↔ Hán</option>
+<option value="suggest_wish">Gợi ý câu nguyện vọng</option>
+<option value="reference">Tham khảo mẫu trên mạng (nguồn uy tín, lưu ý dị bản)</option>
+</select>
+<label>Chiều dịch (khi chọn Dịch thuật)</label><select id="aiDir">
+<option value="vi-han">Việt → Hán tự + phiên âm</option>
+<option value="han-vi">Hán văn → tiếng Việt</option>
+</select>
+<label>Nội dung gửi AI (chỉ đoạn này được gửi, không gửi hồ sơ tín chủ)</label>
+<textarea id="aiText" rows="5" placeholder="Dán đoạn sớ/văn khấn, câu cần dịch, hoặc dịp cần tham khảo mẫu…"></textarea>
+<div class="row" style="margin-top:10px">
+<button onclick="askAI()">Hỏi AI</button>
+<button class="alt" onclick="aiFromPreview()">Lấy nội dung sớ đang xem</button></div>
+<div id="aiAnswer" style="margin-top:12px"></div>
+<p class="small">Kết quả AI là <b>gợi ý tham khảo</b>: hãy kiểm tra và duyệt trước khi đưa vào sớ; AI không thay thế văn mẫu đã được thầy duyệt. Tham khảo mẫu trên mạng có nhiều dị bản, không đảm bảo chuẩn.</p>
+</div></div>
+</section>
+
+<section id="placesBox"><h2>Điểm du lịch tâm linh nổi tiếng — Bắc · Trung · Nam</h2>
+<p class="small">Điển tích, câu chuyện, danh nhân liên quan, lễ hội và gợi ý nên viết sớ gì, cầu gì khi đến từng nơi.</p>
+<div class="row">
+<div class="mode" id="placeRegion" style="margin:0">
+<button data-mien="" class="on">Tất cả</button>
+<button data-mien="bac">Miền Bắc</button>
+<button data-mien="trung">Miền Trung</button>
+<button data-mien="nam">Miền Nam</button>
+</div>
+<input id="placeSearch" placeholder="Tìm điểm, tỉnh, danh nhân (không dấu)…" style="flex:2">
+</div>
+<div class="grid" id="places"></div>
+<div id="placeDetail"></div>
+</section>
 
 <section id="licenseBox"><h2>Bản quyền QuangDev Sớ</h2>
 <div id="licStatus">Đang kiểm tra bản quyền…</div>
@@ -750,6 +823,160 @@ async function edExportPack(){
  const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
  a.download='quangdev-so-thu-vien-mau.json';a.click();
 }
+
+// ---------- Giai đoạn 4: sách văn khấn, AI, điểm tâm linh ----------
+let VK=[],PL=[],GD=[],bookData=null,placeMien='';
+async function loadPhase4(){
+ try{
+  VK=(await (await fetch('/api/vankhan')).json()).vankhan||[];
+  GD=(await (await fetch('/api/guide')).json()).guide||[];
+ }catch(e){}
+ $('bkNgay').value=new Date().toISOString().slice(0,10);
+ drawBookList();drawGuide('');loadPlaces();loadAIStatus();
+ $('guideSearch').oninput=e=>drawGuide(e.target.value);
+ $('placeSearch').oninput=loadPlaces;
+ document.querySelectorAll('#placeRegion button').forEach(b=>b.onclick=()=>{
+  placeMien=b.dataset.mien;
+  document.querySelectorAll('#placeRegion button').forEach(x=>x.classList.toggle('on',x===b));
+  loadPlaces();});
+}
+function drawBookList(){
+ $('bkList').innerHTML=VK.map(v=>`<label class="chk"><input type="checkbox" class="bkPick" value="${v.id}" checked onchange="bkExtraFields()">
+ <span><b>${esc(v.ten)}</b><br><span class="small">${esc(v.nhom)} · ${esc(v.dip)}</span></span></label>`).join('');
+ bkExtraFields();
+}
+function bkSelectAll(on){document.querySelectorAll('.bkPick').forEach(x=>x.checked=on);bkExtraFields()}
+function bkPicked(){return [...document.querySelectorAll('.bkPick:checked')].map(x=>x.value)}
+function bkExtraFields(){
+ const common=['ho_ten','dia_chi','thanh_vien'],seen={},fields=[];
+ VK.filter(v=>bkPicked().includes(v.id)).forEach(v=>(v.truong||[]).forEach(f=>{
+  if(!common.includes(f.khoa)&&!seen[f.khoa]){seen[f.khoa]=1;fields.push(f)}}));
+ const old={};document.querySelectorAll('#bkExtra input').forEach(i=>old[i.dataset.k]=i.value);
+ $('bkExtra').innerHTML=fields.map(f=>`<label>${esc(f.nhan)}${f.bat_buoc?' *':''}</label><input data-k="${f.khoa}" value="${esc(old[f.khoa]||'')}">`).join('');
+}
+function bkHousehold(){
+ const h={ho_ten:$('bkHoTen').value.trim(),dia_chi:$('bkDiaChi').value.trim(),thanh_vien:$('bkThanhVien').value.trim()};
+ document.querySelectorAll('#bkExtra input').forEach(i=>h[i.dataset.k]=i.value.trim());
+ return h;
+}
+async function renderBook(){
+ const ids=bkPicked();
+ if(!ids.length){alert('Hãy chọn ít nhất một bài văn khấn.');return}
+ const r=await fetch('/api/book/render',{method:'POST',body:JSON.stringify(
+  {household:bkHousehold(),ids,print_date:$('bkNgay').value})});
+ if(!r.ok){alert('Không dựng được sách: '+await r.text());return}
+ bookData=await r.json();
+ const miss=bookData.missing||[];
+ $('bkMissing').innerHTML=miss.length?`<div class="err">Còn thiếu thông tin: <b>${miss.join(', ')}</b>. Điền đủ mới in sách được, để sách không còn chỗ trống phải điền tay.</div>`:'';
+ $('bkPrintBtn').disabled=miss.length>0;
+ $('bookPreview').innerHTML=bookHTML(bookData,true);
+ $('bookPreview').scrollIntoView({behavior:'smooth'});
+}
+function bookHTML(b,preview){
+ const cover=`<div class="bookPage" style="text-align:center;padding-top:120px">
+  <img src="/logo.png" style="width:130px;height:130px;border-radius:18px;border:3px solid var(--gold)">
+  <h1 style="color:var(--red);font-size:38px;margin:24px 0 8px">${esc(b.tieu_de)}</h1>
+  <p style="font-size:20px">Sách của gia đình</p>
+  <p style="font-size:26px"><b>${esc(b.gia_chu)}</b></p>
+  <p style="font-size:19px">${esc(b.dia_chi)}</p>
+  <p class="small" style="margin-top:60px">In ngày ${esc(b.ngay_in)} · QuangDev Sớ</p></div>`;
+ const toc=`<div class="bookPage"><h2 style="text-align:center">Mục lục</h2>`+
+  b.muc_luc.map((c,i)=>`<p style="display:flex;justify-content:space-between;border-bottom:1px dotted #cbbd8f;padding:6px 0">
+   <span>${i+1}. ${esc(c.ten)}</span><span>trang ${c.trang}</span></p>`).join('')+
+  `<p class="small">Các bài văn khấn sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, đã điền sẵn thông tin gia chủ; trạng thái nháp — chờ duyệt.</p></div>`;
+ const chapters=b.chapters.map((c,i)=>`<div class="bookPage">
+  <h2 style="text-align:center">${i+1}. ${esc(c.ten)}</h2>
+  <p class="small" style="text-align:center">${esc(c.dip)}</p>`+
+  c.doan.map(d=>`<p style="font-size:19px;line-height:1.75;text-align:justify">${esc(d).replace(/⟦([^⟧]+)⟧/g,'<span class="unknown">⟦$1⟧</span>')}</p>`).join('')+
+  `</div>`).join('');
+ return `<div class="book" style="${preview?'border:1px solid #d8c690;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:10px 34px;margin-top:12px':''}">${cover}${toc}${chapters}</div>`;
+}
+function printBook(){
+ if(!bookData||(bookData.missing||[]).length)return;
+ if(licInfo&&!licInfo.status.can_write){alert(licInfo.status.message);return}
+ const[w,h]=$('bkPaper').value.split('x');
+ let ps=$('pageStyle');if(!ps){ps=document.createElement('style');ps.id='pageStyle';document.head.appendChild(ps)}
+ ps.textContent=`@media print{@page{size:${w}mm ${h}mm;margin:16mm 14mm;@bottom-center{content:"— " counter(page) " —";font-size:12pt;color:#6b5d43}}
+ .bookPage{page-break-before:always}.bookPage:first-child{page-break-before:auto}}`;
+ $('printArea').innerHTML=bookHTML(bookData,false);
+ window.print();
+ if(lastRender)drawPreview();
+}
+// ---------- Hướng dẫn offline ----------
+function drawGuide(q){
+ const nq=norm(q||'');
+ const list=GD.filter(g=>!nq||norm(g.ten+' '+g.noi_dung).includes(nq));
+ $('guideList').innerHTML=list.map(g=>`<details style="border-bottom:1px solid #eadfae;padding:8px 0">
+  <summary style="cursor:pointer;font-weight:600;color:var(--red)">${esc(g.ten)}</summary>
+  <p style="line-height:1.65">${esc(g.noi_dung)}</p></details>`).join('')||'<p class="small">Không tìm thấy mục hướng dẫn phù hợp.</p>';
+}
+// ---------- AI online tuỳ chọn ----------
+async function loadAIStatus(){
+ try{
+  const s=await (await fetch('/api/ai/status')).json();
+  $('aiBase').value=s.base_url||'';$('aiModel').value=s.model||'';
+  $('aiStatus').innerHTML=s.configured
+   ?'Đã cấu hình AI: <b>'+esc(s.model)+'</b>. API key đã lưu trên máy này (không hiện lại).'
+   :'Chưa cấu hình AI — hướng dẫn offline bên trái vẫn dùng đầy đủ. Muốn hỏi AI, nhập địa chỉ dịch vụ, model và API key của bạn rồi lưu.';
+ }catch(e){}
+}
+async function saveAI(){
+ const r=await fetch('/api/ai/settings',{method:'POST',body:JSON.stringify(
+  {base_url:$('aiBase').value.trim(),model:$('aiModel').value.trim(),api_key:$('aiKey').value.trim()})});
+ if(!r.ok){alert('Không lưu được cấu hình AI: '+await r.text());return}
+ $('aiKey').value='';await loadAIStatus();alert('Đã lưu cấu hình AI trên máy này.');
+}
+function aiFromPreview(){
+ if(!lastRender){alert('Chọn một mẫu sớ và xem trước trước đã.');return}
+ $('aiText').value=lastRender.segments.map(s=>[s.han,s.phien_am,s.dich_nghia].filter(Boolean).join('\n')).join('\n\n');
+ $('aiKind').value='explain';
+}
+async function askAI(){
+ const text=$('aiText').value.trim();
+ if(!text){alert('Nhập nội dung cần hỏi AI trước đã.');return}
+ $('aiAnswer').innerHTML='<p class="small">Đang hỏi AI…</p>';
+ const r=await fetch('/api/ai/ask',{method:'POST',body:JSON.stringify(
+  {kind:$('aiKind').value,text,direction:$('aiDir').value})});
+ if(!r.ok){$('aiAnswer').innerHTML='<div class="err">'+esc(await r.text())+'</div>';return}
+ const d=await r.json();
+ $('aiAnswer').innerHTML='<div class="panel"><h3>Kết quả AI (gợi ý — cần bạn duyệt)</h3><p style="white-space:pre-wrap;line-height:1.65">'+
+  esc(d.answer)+'</p><p class="small">'+esc(d.note)+'</p></div>';
+}
+// ---------- Điểm du lịch tâm linh ----------
+const mienLabel={bac:'Miền Bắc',trung:'Miền Trung',nam:'Miền Nam'};
+async function loadPlaces(){
+ const q=encodeURIComponent($('placeSearch').value.trim());
+ const d=await (await fetch('/api/places?mien='+placeMien+'&q='+q)).json();
+ PL=d.places||[];
+ $('places').innerHTML=PL.map(p=>`<div class="card" onclick="placeDetail('${p.id}')">
+  <b>${esc(p.ten)}</b><br><span class="small">${esc(p.tinh)}</span><br>
+  <span class="badge">${mienLabel[p.mien]}</span><span class="badge">${esc(p.le_hoi.split(';')[0].split(',')[0])}</span>
+  <br><span class="small">${esc(p.gioi_thieu.slice(0,110))}…</span></div>`).join('')
+  ||'<p>Không tìm thấy điểm phù hợp.</p>';
+}
+function placeDetail(id){
+ const p=PL.find(x=>x.id===id);if(!p)return;
+ $('placeDetail').innerHTML=`<div class="panel" style="margin-top:14px">
+  <h3>${esc(p.ten)} — ${esc(p.tinh)} (${mienLabel[p.mien]})</h3>
+  <p><b>Giới thiệu:</b> ${esc(p.gioi_thieu)}</p>
+  <p><b>Điển tích, câu chuyện:</b> ${esc(p.dien_tich)}</p>
+  <p><b>Danh nhân, người nổi tiếng liên quan:</b> ${esc(p.danh_nhan)}</p>
+  <p><b>Lễ hội, thời điểm nên đi:</b> ${esc(p.le_hoi)}</p>
+  <p><b>Gợi ý cầu nguyện:</b> ${esc(p.cau_nguyen)}</p>
+  <p><b>Lưu ý khi hành lễ:</b> ${esc(p.luu_y)}</p>
+  <div class="row"><button onclick="writeSoForPlace('${p.id}')">Viết sớ cho chuyến đi</button></div></div>`;
+ $('placeDetail').scrollIntoView({behavior:'smooth'});
+}
+function writeSoForPlace(id){
+ const p=PL.find(x=>x.id===id);if(!p)return;
+ let tpl=T.find(t=>t.id===p.goi_y_so&&t.doan&&t.doan.length)||T.find(t=>t.id==='so-cau-an');
+ if(!tpl){alert('Chưa có mẫu sớ phù hợp dùng được.');return}
+ pick(tpl.id);
+ const nc=document.querySelector('[data-k=noi_cung]');if(nc)nc.value=p.ten+', '+p.tinh;
+ $('wishFree').value=p.cau_nguyen;
+ refresh();
+}
+loadPhase4();
 
 load();
 </script></body></html>
