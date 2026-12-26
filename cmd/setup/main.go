@@ -1,5 +1,7 @@
 // QuangDevSo-Setup — bộ cài đặt QuangDev Sớ cho Windows (không cần Admin).
 //
+// Bộ cài MỘT FILE DUY NHẤT: nhúng trọn bộ QuangDevSo.exe, icon/logo
+// chùa cổ, hướng dẫn PDF + Markdown + hình ảnh, README/BAT-DAU-O-DAY.
 // Cài QuangDevSo.exe (nhúng kèm trong bộ cài) vào
 // %LOCALAPPDATA%\QuangDevSo, tạo shortcut Desktop + Start Menu với icon
 // chùa cổ, đăng ký mục gỡ cài đặt cho người dùng hiện tại (HKCU, không
@@ -34,6 +36,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
@@ -45,20 +48,23 @@ import (
 	"quangdev-so/internal/shortcut"
 )
 
-//go:embed payload/*
+//go:embed all:payload
 var payloadFS embed.FS
 
 const (
-	setupVersion = "0.6.2"
-	appID        = "quangdev-so"
-	appName      = "QuangDev Sớ"
-	exeName      = "QuangDevSo.exe"
-	iconName     = "QuangDevSo.ico"
-	uninstName   = "QuangDevSo-Uninstall.exe"
-	shortcutName = "QuangDev Sớ"
-	dataDirName  = "QuangDevSo-data"
-	portStart    = 8791
-	portCount    = 10 // 8791–8800, khớp startup.go/main.go của phần mềm chính
+	setupVersion      = "0.6.3"
+	appID             = "quangdev-so"
+	appName           = "QuangDev Sớ"
+	exeName           = "QuangDevSo.exe"
+	iconName          = "QuangDevSo.ico"
+	uninstName        = "QuangDevSo-Uninstall.exe"
+	shortcutName      = "QuangDev Sớ"
+	guideShortcutName = "Hướng dẫn QuangDev Sớ"
+	docsDirName       = "Huong-dan"
+	guidePDFName      = "Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.pdf"
+	dataDirName       = "QuangDevSo-data"
+	portStart         = 8791
+	portCount         = 10 // 8791–8800, khớp startup.go/main.go của phần mềm chính
 )
 
 // exitRunning: bản cũ đang chạy, bộ cài chưa làm gì.
@@ -255,6 +261,10 @@ const guideText = `QuangDev Sớ — hướng dẫn nhanh
 ================================
 
 MỞ PHẦN MỀM
+- Đây là bộ cài một file duy nhất: phần mềm, hướng dẫn PDF/Markdown kèm
+  hình ảnh và logo chùa cổ đều nhúng sẵn trong file Setup, không cần
+  giải nén zip. Cài xong có shortcut "QuangDev Sớ" (phần mềm) và
+  "Hướng dẫn QuangDev Sớ" (mở hướng dẫn PDF) trên Desktop + Start Menu.
 - Bấm đúp shortcut "QuangDev Sớ" trên Desktop (hoặc trong Start Menu).
   Trình duyệt tự mở giao diện tại http://127.0.0.1:8791/
 - Nếu Windows SmartScreen cảnh báo (bản chưa ký số): bấm
@@ -292,6 +302,87 @@ CÀI/GỠ IM LẶNG (dành cho quản trị)
 - Tạo lại shortcut: QuangDevSo-Setup.exe /shortcut
 `
 
+// payloadDoc là một tài liệu nhúng trong bộ cài (hướng dẫn PDF/Markdown,
+// hình ảnh hướng dẫn, README, BAT-DAU-O-DAY, logo), ghi vào thư mục cài
+// theo đường dẫn tương đối rel (dùng dấu /).
+type payloadDoc struct {
+	rel  string
+	data []byte
+}
+
+// requiredDocs là các tài liệu bắt buộc phải có trong payload/docs khi
+// build bộ cài một file duy nhất; thiếu bất kỳ file nào (kể cả không có
+// hình ảnh hướng dẫn) thì bộ cài báo lỗi rõ ràng thay vì cài thiếu.
+var requiredDocs = []string{
+	docsDirName + "/" + guidePDFName,
+	docsDirName + "/Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md",
+	docsDirName + "/quangdev-so-logo-chua-co.png",
+	"BAT-DAU-O-DAY.txt",
+	"README.md",
+}
+
+// validateDocs kiểm tra danh sách tài liệu nhúng: đủ file bắt buộc, có
+// hình ảnh hướng dẫn, đường dẫn an toàn (không thoát khỏi thư mục cài),
+// không file rỗng/trùng. Tách riêng để test được không cần payload thật.
+func validateDocs(docs []payloadDoc) error {
+	seen := map[string]bool{}
+	images := 0
+	for _, d := range docs {
+		clean := filepath.ToSlash(filepath.Clean(d.rel))
+		if clean != d.rel || strings.HasPrefix(clean, "../") || clean == ".." ||
+			filepath.IsAbs(d.rel) || strings.Contains(d.rel, "\\") {
+			return fmt.Errorf("đường dẫn tài liệu nhúng không an toàn: %q", d.rel)
+		}
+		if len(d.data) == 0 {
+			return fmt.Errorf("tài liệu nhúng rỗng: %s", d.rel)
+		}
+		if seen[d.rel] {
+			return fmt.Errorf("tài liệu nhúng trùng: %s", d.rel)
+		}
+		seen[d.rel] = true
+		if strings.HasPrefix(d.rel, docsDirName+"/huong-dan-quangdev-so-images/") &&
+			strings.HasSuffix(strings.ToLower(d.rel), ".png") {
+			images++
+		}
+	}
+	for _, req := range requiredDocs {
+		if !seen[req] {
+			return fmt.Errorf("bộ cài thiếu tài liệu nhúng %s — hãy build lại bằng scripts/build-setup.sh hoặc scripts/build-setup.ps1", req)
+		}
+	}
+	if images == 0 {
+		return fmt.Errorf("bộ cài thiếu hình ảnh hướng dẫn nhúng kèm — hãy build lại bằng scripts/build-setup.sh hoặc scripts/build-setup.ps1")
+	}
+	return nil
+}
+
+// payloadDocs đọc toàn bộ tài liệu nhúng dưới payload/docs (cấu trúc thư
+// mục khớp cấu trúc ghi vào thư mục cài).
+func payloadDocs() ([]payloadDoc, error) {
+	var docs []payloadDoc
+	err := fs.WalkDir(payloadFS, "payload/docs", func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			return nil
+		}
+		b, err := payloadFS.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		docs = append(docs, payloadDoc{rel: strings.TrimPrefix(path, "payload/docs/"), data: b})
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("không đọc được tài liệu nhúng trong bộ cài: %w — hãy dùng file Setup trong gói phát hành, hoặc build lại bằng scripts/build-setup.sh", err)
+	}
+	if err := validateDocs(docs); err != nil {
+		return nil, err
+	}
+	return docs, nil
+}
+
 func copySelf(dst string) error {
 	self, err := os.Executable()
 	if err != nil {
@@ -310,7 +401,7 @@ func copySelf(dst string) error {
 // installFrom ghi các file chương trình vào thư mục cài. Tách khỏi việc
 // đọc payload nhúng để test được. Không bao giờ đụng vào dữ liệu người
 // dùng (QuangDevSo-data / %APPDATA%\QuangDevSo).
-func installFrom(o options, exe, icon []byte) (string, []shortcut.Result, error) {
+func installFrom(o options, exe, icon []byte, docs []payloadDoc) (string, []shortcut.Result, error) {
 	dir := o.targetDir()
 	if !isSafeInstallDir(dir) {
 		return "", nil, fmt.Errorf("thư mục cài không an toàn: %s — hãy chọn thư mục riêng, ví dụ %%LOCALAPPDATA%%\\QuangDevSo", dir)
@@ -323,6 +414,11 @@ func installFrom(o options, exe, icon []byte) (string, []shortcut.Result, error)
 		p := filepath.Join(dir, iconName)
 		if err := writeFile(p, icon); err == nil {
 			iconPath = p
+		}
+	}
+	for _, d := range docs {
+		if err := writeFile(filepath.Join(dir, filepath.FromSlash(d.rel)), d.data); err != nil {
+			return "", nil, fmt.Errorf("không ghi được tài liệu %s vào thư mục cài: %w", d.rel, err)
 		}
 	}
 	_ = writeFile(filepath.Join(dir, "HUONG-DAN.txt"), []byte(guideText))
@@ -356,10 +452,26 @@ func createShortcuts(dir, iconPath string) []shortcut.Result {
 		IconPath:    iconPath,
 		Description: appName + " — phần mềm viết sớ song ngữ Hán–Việt",
 	}
-	return []shortcut.Result{
+	results := []shortcut.Result{
 		shortcut.Create("Desktop", spec),
 		shortcut.Create("Programs", spec),
 	}
+	// Shortcut mở hướng dẫn PDF (Desktop + Start Menu), icon chùa cổ như
+	// phần mềm. Chỉ tạo khi file hướng dẫn đã có trong thư mục cài.
+	guidePDF := filepath.Join(dir, docsDirName, guidePDFName)
+	if _, err := os.Stat(guidePDF); err == nil {
+		guideSpec := shortcut.Spec{
+			Name: guideShortcutName, Target: guidePDF,
+			WorkDir: filepath.Join(dir, docsDirName), IconPath: iconPath,
+			Description: "Hướng dẫn cài đặt và sử dụng " + appName,
+		}
+		for _, folder := range []string{"Desktop", "Programs"} {
+			r := shortcut.Create(folder, guideSpec)
+			r.Folder = folder + " (hướng dẫn)"
+			results = append(results, r)
+		}
+	}
+	return results
 }
 
 // appendInstallLog ghi nhật ký cài đặt vào thư mục cài để chẩn đoán khi
@@ -429,7 +541,11 @@ func install(o options) (string, []shortcut.Result, error) {
 		return "", nil, err
 	}
 	icon, _ := payloadFS.ReadFile("payload/" + iconName) // thiếu icon: shortcut dùng icon chùa cổ của chính exe
-	return installFrom(o, exe, icon)
+	docs, err := payloadDocs()
+	if err != nil {
+		return "", nil, err
+	}
+	return installFrom(o, exe, icon, docs)
 }
 
 // ---------- Gỡ cài đặt ----------
@@ -443,10 +559,14 @@ func uninstall(o options) (string, error) {
 	}
 	shortcut.Remove("Desktop", shortcutName)
 	shortcut.Remove("Programs", shortcutName)
+	shortcut.Remove("Desktop", guideShortcutName)
+	shortcut.Remove("Programs", guideShortcutName)
 	unregisterUninstall()
-	for _, f := range []string{exeName, iconName, "HUONG-DAN.txt", "VERSION.txt"} {
+	for _, f := range []string{exeName, iconName, "HUONG-DAN.txt", "VERSION.txt",
+		"BAT-DAU-O-DAY.txt", "README.md", "install.log"} {
 		_ = os.Remove(filepath.Join(dir, f))
 	}
+	_ = os.RemoveAll(filepath.Join(dir, docsDirName))
 	if o.deleteData {
 		_ = os.RemoveAll(filepath.Join(dir, dataDirName))
 		// Thư mục dự phòng %APPDATA%\QuangDevSo cũng là dữ liệu của phần

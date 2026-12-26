@@ -28,7 +28,7 @@ func TestInstallFromAndUninstallKeepsData(t *testing.T) {
 	defer func() { fallbackDirOverride = oldFb }()
 
 	o := options{mode: "install", dir: dir, noShortcut: true, silent: true}
-	if _, _, err := installFrom(o, []byte("exe-gia"), []byte("ico-gia")); err != nil {
+	if _, _, err := installFrom(o, []byte("exe-gia"), []byte("ico-gia"), testDocs()); err != nil {
 		t.Fatal(err)
 	}
 	for _, f := range []string{exeName, iconName, uninstName, "HUONG-DAN.txt", "VERSION.txt"} {
@@ -51,7 +51,7 @@ func TestInstallFromAndUninstallKeepsData(t *testing.T) {
 	if err := os.WriteFile(fbFile, []byte("{}"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := installFrom(o, []byte("exe-moi"), nil); err != nil {
+	if _, _, err := installFrom(o, []byte("exe-moi"), nil, testDocs()); err != nil {
 		t.Fatal("nâng cấp lỗi:", err)
 	}
 	if _, err := os.Stat(dataFile); err != nil {
@@ -165,7 +165,7 @@ func TestRepairShortcutsNeedsInstalledExe(t *testing.T) {
 func TestInstallWritesLog(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "QuangDevSo")
 	o := options{mode: "install", dir: dir, noShortcut: true, silent: true}
-	if _, _, err := installFrom(o, []byte("exe-gia"), nil); err != nil {
+	if _, _, err := installFrom(o, []byte("exe-gia"), nil, testDocs()); err != nil {
 		t.Fatal(err)
 	}
 	b, err := os.ReadFile(filepath.Join(dir, "install.log"))
@@ -183,5 +183,95 @@ func TestPayloadMissingErrorIsClear(t *testing.T) {
 	if _, _, err := install(options{dir: filepath.Join(t.TempDir(), "QuangDevSo"), silent: true}); err == nil ||
 		!strings.Contains(err.Error(), "thiếu file") {
 		t.Fatalf("thiếu payload phải báo rõ, được: %v", err)
+	}
+}
+
+// testDocs là bộ tài liệu nhúng giả lập đủ thành phần bắt buộc.
+func testDocs() []payloadDoc {
+	return []payloadDoc{
+		{rel: docsDirName + "/" + guidePDFName, data: []byte("%PDF-gia")},
+		{rel: docsDirName + "/Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md", data: []byte("# Huong dan")},
+		{rel: docsDirName + "/quangdev-so-logo-chua-co.png", data: []byte("png-logo")},
+		{rel: docsDirName + "/huong-dan-quangdev-so-images/01-cai-dat.png", data: []byte("png-1")},
+		{rel: "BAT-DAU-O-DAY.txt", data: []byte("bat dau")},
+		{rel: "README.md", data: []byte("# README")},
+	}
+}
+
+func TestValidateDocs(t *testing.T) {
+	if err := validateDocs(testDocs()); err != nil {
+		t.Fatal("bộ tài liệu đủ phải hợp lệ:", err)
+	}
+	if err := validateDocs(testDocs()[:3]); err == nil {
+		t.Fatal("thiếu tài liệu bắt buộc phải báo lỗi")
+	}
+	noImg := testDocs()
+	noImg = append(noImg[:3], noImg[4:]...)
+	if err := validateDocs(noImg); err == nil {
+		t.Fatal("thiếu hình ảnh hướng dẫn phải báo lỗi")
+	}
+	bad := append(testDocs(), payloadDoc{rel: "../thoat.txt", data: []byte("x")})
+	if err := validateDocs(bad); err == nil {
+		t.Fatal("đường dẫn thoát thư mục cài phải bị chặn")
+	}
+}
+
+func TestInstallFromWritesDocsAndUninstallRemoves(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "QuangDevSo")
+	o := options{mode: "install", dir: dir, noShortcut: true, silent: true}
+	if _, _, err := installFrom(o, []byte("exe-gia"), []byte("ico-gia"), testDocs()); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{
+		filepath.Join(docsDirName, guidePDFName),
+		filepath.Join(docsDirName, "Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md"),
+		filepath.Join(docsDirName, "huong-dan-quangdev-so-images", "01-cai-dat.png"),
+		"BAT-DAU-O-DAY.txt", "README.md",
+	} {
+		if _, err := os.Stat(filepath.Join(dir, f)); err != nil {
+			t.Fatalf("thiếu tài liệu sau khi cài: %s", f)
+		}
+	}
+	// Dữ liệu người dùng không bị đụng khi gỡ (mặc định giữ).
+	dataFile := filepath.Join(dir, dataDirName, "quangdev-so-data.json")
+	if err := os.MkdirAll(filepath.Dir(dataFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(dataFile, []byte("{}"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := uninstall(options{mode: "uninstall", dir: dir, silent: true}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, docsDirName)); !os.IsNotExist(err) {
+		t.Fatal("gỡ cài đặt phải xóa thư mục hướng dẫn")
+	}
+	if _, err := os.Stat(dataFile); err != nil {
+		t.Fatal("gỡ mặc định phải giữ dữ liệu")
+	}
+}
+
+func TestCreateShortcutsIncludesGuide(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, docsDirName), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, docsDirName, guidePDFName), []byte("%PDF"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// Trên Linux không có cách tạo .lnk nên các kết quả sẽ lỗi, nhưng
+	// phải đủ 4 shortcut: phần mềm + hướng dẫn, Desktop + Start Menu.
+	results := createShortcuts(dir, "")
+	if len(results) != 4 {
+		t.Fatalf("muốn 4 shortcut, được %d", len(results))
+	}
+	folders := map[string]bool{}
+	for _, r := range results {
+		folders[r.Folder] = true
+	}
+	for _, want := range []string{"Desktop", "Programs", "Desktop (hướng dẫn)", "Programs (hướng dẫn)"} {
+		if !folders[want] {
+			t.Fatalf("thiếu shortcut %s trong %v", want, folders)
+		}
 	}
 }

@@ -50,6 +50,18 @@ func shortcutRepairHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	desktop := shortcut.Create("Desktop", spec)
 	programs := shortcut.Create("Programs", spec)
+	// Shortcut mở hướng dẫn PDF kèm theo bộ cài một file (nếu có).
+	guidePDF := filepath.Join(dir, "Huong-dan", "Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.pdf")
+	if _, err := os.Stat(guidePDF); err == nil {
+		guideSpec := shortcut.Spec{
+			Name: "Hướng dẫn QuangDev Sớ", Target: guidePDF,
+			WorkDir: filepath.Join(dir, "Huong-dan"), IconPath: iconPath,
+			Description: "Hướng dẫn cài đặt và sử dụng QuangDev Sớ",
+		}
+		gd := shortcut.Create("Desktop", guideSpec)
+		gp := shortcut.Create("Programs", guideSpec)
+		startupLog("Tạo lại shortcut hướng dẫn từ giao diện: %s | %s", gd.Summary(), gp.Summary())
+	}
 	startupLog("Tạo lại shortcut từ giao diện: %s | %s", desktop.Summary(), programs.Summary())
 	if desktop.OK() {
 		writeJSON(w, map[string]any{"ok": true,

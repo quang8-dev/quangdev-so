@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Build QuangDevSo.exe + QuangDevSo-Setup.exe (Windows amd64) vào dist/.
-# Bộ cài nhúng kèm QuangDevSo.exe và icon chùa cổ (assets/quangdev-so.ico).
+# Bộ cài MỘT FILE DUY NHẤT nhúng trọn bộ: QuangDevSo.exe, icon/logo chùa
+# cổ, hướng dẫn PDF + Markdown + hình ảnh, README/BAT-DAU-O-DAY.
+# Tài liệu hướng dẫn lấy từ thư mục $QUANGDEV_GUIDE_DIR (mặc định
+# ../your_files cạnh thư mục dự án); thiếu tài liệu thì dừng build.
 # Chạy từ bất cứ đâu: bash scripts/build-setup.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,9 +25,38 @@ if [ "${QUANGDEV_SKIP_APP_BUILD:-}" = "1" ]; then
 else
   go build -trimpath -ldflags="-s -w -H=windowsgui" -o dist/QuangDevSo.exe .
 fi
+GUIDE_DIR="${QUANGDEV_GUIDE_DIR:-../your_files}"
+for f in Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.pdf \
+         Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md \
+         quangdev-so-logo-chua-co.png; do
+  [ -f "$GUIDE_DIR/$f" ] || { echo "Thiếu tài liệu hướng dẫn $GUIDE_DIR/$f (đặt QUANGDEV_GUIDE_DIR nếu để nơi khác)"; exit 1; }
+done
+[ -d "$GUIDE_DIR/huong-dan-quangdev-so-images" ] || { echo "Thiếu thư mục hình ảnh hướng dẫn $GUIDE_DIR/huong-dan-quangdev-so-images"; exit 1; }
+# Hướng dẫn không được chứa mật khẩu quản trị thật (chỉ dạng ***-*-20**).
+if grep -q 'QuangDev-Dev-20' "$GUIDE_DIR/Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md"; then
+  echo "Hướng dẫn Markdown còn chứa mật khẩu quản trị thật — hãy giấu dạng ***-*-20** trước khi build"; exit 1
+fi
 cp dist/QuangDevSo.exe cmd/setup/payload/
 [ -f assets/quangdev-so.ico ] && cp assets/quangdev-so.ico cmd/setup/payload/QuangDevSo.ico
-trap 'rm -f cmd/setup/payload/QuangDevSo.exe cmd/setup/payload/QuangDevSo.ico' EXIT
+mkdir -p cmd/setup/payload/docs/Huong-dan
+cp "$GUIDE_DIR/Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.pdf" cmd/setup/payload/docs/Huong-dan/
+cp "$GUIDE_DIR/Huong-dan-cai-dat-va-su-dung-QuangDevSo-chi-tiet.md" cmd/setup/payload/docs/Huong-dan/
+cp "$GUIDE_DIR/quangdev-so-logo-chua-co.png" cmd/setup/payload/docs/Huong-dan/
+cp -r "$GUIDE_DIR/huong-dan-quangdev-so-images" cmd/setup/payload/docs/Huong-dan/
+cp README.md cmd/setup/payload/docs/README.md
+cat > cmd/setup/payload/docs/BAT-DAU-O-DAY.txt <<'EOF'
+QuangDev Sớ — bắt đầu ở đây
+============================
+
+1. Bấm đúp shortcut "QuangDev Sớ" trên Desktop để mở phần mềm.
+2. Bấm đúp shortcut "Hướng dẫn QuangDev Sớ" trên Desktop để đọc
+   hướng dẫn chi tiết (PDF) kèm hình ảnh.
+3. Dùng xong bấm nút "Thoát phần mềm" ở góc phải giao diện để đóng
+   hẳn, không chạy nền.
+4. Dữ liệu của bạn nằm trong thư mục QuangDevSo-data cạnh file exe
+   (hoặc %APPDATA%\QuangDevSo); nâng cấp/gỡ cài đặt mặc định giữ lại.
+EOF
+trap 'rm -rf cmd/setup/payload/QuangDevSo.exe cmd/setup/payload/QuangDevSo.ico cmd/setup/payload/docs' EXIT
 go build -trimpath -ldflags="-s -w" -o dist/QuangDevSo-Setup.exe ./cmd/setup
-echo "Đã build dist/QuangDevSo.exe và dist/QuangDevSo-Setup.exe"
+echo "Đã build dist/QuangDevSo.exe và dist/QuangDevSo-Setup.exe (một file cài đặt duy nhất, nhúng trọn bộ)"
 echo "Ký số (khi đã có chứng thư): xem scripts/sign-windows.ps1 và RELEASE.md"
