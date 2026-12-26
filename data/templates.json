@@ -1,0 +1,1321 @@
+[
+ {
+  "id": "so-cau-an",
+  "ten": "Sớ cầu an",
+  "nhom": "Phật giáo",
+  "tang": 1,
+  "su_kien": "Cầu bình an cho người/gia đình",
+  "phien_ban": "0.1.0-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nguoi_cau_an",
+    "nhan": "Người được cầu an (nếu khác tín chủ)",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": [
+   {
+    "han": "祈安疏",
+    "phien_am": "Kỳ an sớ",
+    "dich_nghia": "Sớ cầu an"
+   },
+   {
+    "han": "南無本師釋迦牟尼佛",
+    "phien_am": "Nam mô Bổn sư Thích Ca Mâu Ni Phật",
+    "dich_nghia": "Kính lễ đức Bổn sư Thích Ca Mâu Ni Phật."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}. ",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "於{{noi_cung}}虔誠設禮，祈求平安。",
+    "phien_am": "Ư {{noi_cung}} kiền thành thiết lễ, kỳ cầu bình an.",
+    "dich_nghia": "Tại {{noi_cung}}, thành tâm sắm lễ, cầu xin bình an."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願三寶垂慈，消災延壽，家門安泰。",
+    "phien_am": "Phục nguyện Tam Bảo thùy từ, tiêu tai diên thọ, gia môn an thái.",
+    "dich_nghia": "Cúi nguyện Tam Bảo rủ lòng từ bi, tiêu tai tăng thọ, gia đình yên ổn."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
+ },
+ {
+  "id": "so-cung-gia-tien",
+  "ten": "Sớ cúng gia tiên",
+  "nhom": "Gia tiên — dòng họ",
+  "tang": 1,
+  "su_kien": "Cúng tổ tiên tại gia",
+  "phien_ban": "0.1.0-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "tien_linh",
+    "nhan": "Danh sách tiên linh (nếu ghi riêng)",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": [
+   {
+    "han": "祭先祖疏",
+    "phien_am": "Tế tiên tổ sớ",
+    "dich_nghia": "Sớ cúng gia tiên"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, cư ư {{dia_chi}}. ",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "敬告列位先靈{{tien_linh}}，香花供養，伏惟鑒納。",
+    "phien_am": "Kính cáo liệt vị tiên linh {{tien_linh}}, hương hoa cúng dường, phục duy giám nạp.",
+    "dich_nghia": "Kính cáo các vị tiên linh {{tien_linh}}, dâng hương hoa cúng dường, cúi xin chứng giám thọ nạp."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願先靈庇佑，子孫孝順，家道興隆。",
+    "phien_am": "Phục nguyện tiên linh tí hựu, tử tôn hiếu thuận, gia đạo hưng long.",
+    "dich_nghia": "Cúi nguyện tiên linh che chở, con cháu hiếu thuận, gia đạo hưng thịnh."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
+ },
+ {
+  "id": "so-ram-mung-mot",
+  "ten": "Sớ cúng rằm — mùng một",
+  "nhom": "Lễ Tết — rằm, mùng một",
+  "tang": 1,
+  "su_kien": "Cúng ngày rằm, mùng một hằng tháng",
+  "phien_ban": "0.1.0-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": [
+   {
+    "han": "朔望疏",
+    "phien_am": "Sóc vọng sớ",
+    "dich_nghia": "Sớ cúng rằm — mùng một"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, cư ư {{dia_chi}}. ",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "值朔望之辰，於{{noi_cung}}虔誠上香，敬禮諸佛菩薩、列位先靈。",
+    "phien_am": "Trị sóc vọng chi thần, ư {{noi_cung}} kiền thành thượng hương, kính lễ chư Phật Bồ Tát, liệt vị tiên linh.",
+    "dich_nghia": "Nhân ngày rằm/mùng một, tại {{noi_cung}} thành tâm dâng hương, kính lễ chư Phật Bồ Tát và các vị tiên linh."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願闔家平安，諸事吉祥。",
+    "phien_am": "Phục nguyện hạp gia bình an, chư sự cát tường.",
+    "dich_nghia": "Cúi nguyện cả nhà bình an, mọi việc tốt lành."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
+ },
+ {
+  "id": "so-cau-sieu",
+  "ten": "Sớ cầu siêu",
+  "nhom": "Phật giáo",
+  "tang": 1,
+  "su_kien": "Cầu siêu cho người đã mất",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Họ tên người đã khuất",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "phap_danh",
+    "nhan": "Pháp danh",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_mat",
+    "nhan": "Ngày mất",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "quan_he",
+    "nhan": "Quan hệ với tín chủ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-gio",
+  "ten": "Sớ giỗ",
+  "nhom": "Gia tiên — dòng họ",
+  "tang": 1,
+  "su_kien": "Ngày giỗ người thân",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Người được giỗ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_mat",
+    "nhan": "Ngày mất (âm lịch)",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "quan_he",
+    "nhan": "Quan hệ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-ta-mo",
+  "ten": "Sớ tạ mộ",
+  "nhom": "Gia tiên — dòng họ",
+  "tang": 1,
+  "su_kien": "Tạ mộ cuối năm, thanh minh",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "vi_tri_mo",
+    "nhan": "Vị trí mộ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nguoi_yen_nghi",
+    "nhan": "Người yên nghỉ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-an-vi-bat-huong",
+  "ten": "Sớ an vị bát hương gia tiên",
+  "nhom": "Gia tiên — dòng họ",
+  "tang": 1,
+  "su_kien": "Lập/an vị bát hương",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_gio_an_vi",
+    "nhan": "Ngày giờ an vị",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-cau-tu",
+  "ten": "Sớ cầu tự",
+  "nhom": "Gia tiên — dòng họ",
+  "tang": 1,
+  "su_kien": "Cầu con nối dõi",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "vo_chong",
+    "nhan": "Hai vợ chồng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh_vo_chong",
+    "nhan": "Năm sinh hai vợ chồng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-cung-49-ngay",
+  "ten": "Sớ cúng 49 ngày",
+  "nhom": "Tang lễ",
+  "tang": 1,
+  "su_kien": "Cúng thất thứ bảy (49 ngày)",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_mat",
+    "nhan": "Ngày mất",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "phap_danh",
+    "nhan": "Pháp danh",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-thanh-hon",
+  "ten": "Sớ thành hôn",
+  "nhom": "Cưới hỏi",
+  "tang": 1,
+  "su_kien": "Lễ thành hôn, báo cáo gia tiên",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "co_dau",
+    "nhan": "Cô dâu",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "chu_re",
+    "nhan": "Chú rể",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh_hai_nguoi",
+    "nhan": "Năm sinh hai người",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-dong-tho",
+  "ten": "Sớ động thổ",
+  "nhom": "Nhà cửa — đất đai",
+  "tang": 1,
+  "su_kien": "Khởi công xây nhà/công trình",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi_dat",
+    "nhan": "Địa chỉ đất",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "huong_nha",
+    "nhan": "Hướng nhà",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_gio",
+    "nhan": "Ngày giờ động thổ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-nhap-trach",
+  "ten": "Sớ nhập trạch",
+  "nhom": "Nhà cửa — đất đai",
+  "tang": 1,
+  "su_kien": "Về nhà mới",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_gio",
+    "nhan": "Ngày giờ nhập trạch",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "thanh_vien",
+    "nhan": "Thành viên gia đình",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-tho-cong-tao-quan",
+  "ten": "Sớ cúng Thổ công — Táo quân",
+  "nhom": "Nhà cửa — đất đai",
+  "tang": 1,
+  "su_kien": "Cúng thần linh trong nhà",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-khai-truong",
+  "ten": "Sớ khai trương",
+  "nhom": "Làm ăn — kinh doanh",
+  "tang": 1,
+  "su_kien": "Khai trương cửa hàng, công ty",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ten_co_so",
+    "nhan": "Tên cơ sở",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nganh_nghe",
+    "nhan": "Ngành nghề",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi_kd",
+    "nhan": "Địa chỉ kinh doanh",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-than-tai",
+  "ten": "Sớ cúng Thần tài",
+  "nhom": "Làm ăn — kinh doanh",
+  "tang": 1,
+  "su_kien": "Cúng Thần tài định kỳ/ngày vía",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ten_co_so",
+    "nhan": "Tên cơ sở",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-cung-xe-moi",
+  "ten": "Sớ cúng xe mới",
+  "nhom": "Làm ăn — kinh doanh",
+  "tang": 1,
+  "su_kien": "Mua xe mới, cầu bình an đi đường",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "bien_so",
+    "nhan": "Biển số xe",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "loai_xe",
+    "nhan": "Loại xe",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-dang-sao-giai-han",
+  "ten": "Sớ dâng sao giải hạn",
+  "nhom": "Sức khỏe — bình an",
+  "tang": 1,
+  "su_kien": "Dâng sao đầu năm",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "sao",
+    "nhan": "Sao chiếu mệnh (chờ bảng tra duyệt)",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "danh_sach_nguoi",
+    "nhan": "Danh sách người dâng sao",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-giao-thua",
+  "ten": "Sớ cúng giao thừa",
+  "nhom": "Lễ Tết — rằm, mùng một",
+  "tang": 1,
+  "su_kien": "Đêm giao thừa",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-tat-nien",
+  "ten": "Sớ cúng tất niên",
+  "nhom": "Lễ Tết — rằm, mùng một",
+  "tang": 1,
+  "su_kien": "Lễ tất niên cuối năm gia đình",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ },
+ {
+  "id": "so-cung-chung-sinh",
+  "ten": "Sớ cúng chúng sinh",
+  "nhom": "Chúng sinh — cô hồn",
+  "tang": 1,
+  "su_kien": "Cúng chúng sinh ngoài trời",
+  "phien_ban": "0.0.0",
+  "trang_thai": "cho-noi-dung-chuan",
+  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "nguoi_duyet": "Chưa duyệt",
+  "truong": [
+   {
+    "khoa": "ho_ten",
+    "nhan": "Họ tên tín chủ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "nam_sinh",
+    "nhan": "Năm sinh",
+    "kieu": "number",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi",
+    "nhan": "Địa chỉ",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ngay_cung",
+    "nhan": "Ngày cúng (dương lịch)",
+    "kieu": "date",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "noi_cung",
+    "nhan": "Nơi cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "dia_diem",
+    "nhan": "Địa điểm cúng",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   }
+  ],
+  "doan": []
+ }
+]

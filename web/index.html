@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuangDev Sớ — Viết sớ song ngữ Hán–Việt</title><link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:"QuangDev Han";src:url(/han-subset.woff2) format("woff2");font-display:swap}
+:root{--red:#7b1e1e;--red2:#9c2b2b;--gold:#c9a227;--cream:#fdf6e3;--paper:#fffaf0;--ink:#2b2118}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:17px}
+header{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--gold)}
+header img{width:58px;height:58px;border-radius:12px;object-fit:cover;border:2px solid var(--gold);background:var(--cream)}
+header h1{margin:0;font-size:26px}header p{margin:2px 0 0;opacity:.9;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:16px}
+section{background:var(--paper);border:1px solid #e3d3a8;border-radius:10px;padding:16px 18px;margin-bottom:16px}
+h2{margin:0 0 6px;color:var(--red);font-size:22px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font-size:17px;padding:9px 11px;border:1px solid #cbbd8f;border-radius:7px;background:#fff;width:100%}
+label{font-weight:600;display:block;margin:10px 0 4px}
+button{font-size:17px;padding:10px 18px;border:0;border-radius:8px;background:var(--red);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+button:disabled{background:#b9a888;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.card{border:1px solid #e3d3a8;border-top:4px solid var(--gold);border-radius:8px;padding:12px;background:#fff;cursor:pointer}
+.card:hover{border-color:var(--red)}
+.card b{font-size:19px;color:var(--red)}
+.badge{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:#f3e5bb;margin:4px 4px 0 0}
+.badge.draft{background:#ffe1b3}.badge.wait{background:#e8e2d2;color:#6b5d43}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{border:1px solid #e3d3a8;border-radius:8px;padding:12px;background:#fff}
+.panel h3{margin:0 0 8px;color:var(--red);border-bottom:1px solid var(--gold);padding-bottom:5px}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mode button{background:#fff;color:var(--red);border:2px solid var(--red)}
+.mode button.on{background:var(--red);color:#fff}
+#preview{background:#fff;border:1px solid #d8c690;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:34px 40px;min-height:520px;margin-top:12px}
+#preview h3{text-align:center;color:var(--red);margin-top:0}
+.seg{margin:0 0 14px;border-bottom:1px dotted #e0cf9e;padding-bottom:10px}
+.seg .han{font-family:"QuangDev Han","Noto Serif TC","Noto Serif CJK TC","Microsoft JhengHei",serif;font-size:24px;line-height:1.7}
+.seg .phien{font-style:italic;color:#6b4e12;font-size:16px}
+.seg .vi{font-size:18px;line-height:1.6}
+.unknown{background:#ffd7d7;color:#8b0000;padding:0 3px;border-radius:3px}
+#preview.yellow{background:#f7d774}
+#preview.yellow .seg{border:0}
+#preview .vertical{writing-mode:vertical-rl;text-orientation:upright;height:640px;margin:0 auto;font-family:"QuangDev Han","Noto Serif TC","Microsoft JhengHei",serif;font-size:30px;line-height:2.1}
+.warn{background:#fff3cd;border:1px solid #e0c26a;border-radius:8px;padding:10px 14px;margin:10px 0}
+.err{background:#fde2e2;border:1px solid #d88;border-radius:8px;padding:10px 14px;margin:10px 0}
+.small{font-size:14px;color:#6b5d43}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0}.chk input{width:auto;margin-top:5px}
+.list div{border-bottom:1px solid #eadfae;padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+@media print{body>*{display:none}#printArea{display:block!important}#preview{box-shadow:none;border:0;margin:0}}
+#printArea{display:none}
+.choiceRow{border-bottom:1px solid #eadfae;padding:8px 0}
+.choiceBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choiceBtns button{background:#fff;color:var(--ink);border:2px solid #cbbd8f;font-family:"QuangDev Han","Noto Serif TC","Microsoft JhengHei",serif}
+.choiceBtns button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.choiceBtns button small{display:block;font-family:"Segoe UI",sans-serif;font-size:13px;opacity:.85}
+.edRow{border:1px solid #e3d3a8;border-radius:8px;padding:10px;margin:10px 0;background:#fff}
+.edRow textarea{min-height:52px}
+.paperRow{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.paperRow>div{min-width:150px}
+#preview{margin-left:auto;margin-right:auto}
+</style></head><body>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.3 giai đoạn 3 — bản quyền &amp; cập nhật mẫu</p></div></header>
+<main>
+<section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
+<div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
+<select id="groupFilter" style="flex:1"><option value="">Tất cả nhóm sự kiện</option></select></div>
+<div class="grid" id="templates"></div>
+<p class="small">Mẫu ghi “chờ nội dung chuẩn” chưa có văn sớ đã duyệt nên chưa tạo sớ được. Mẫu “nháp — chờ duyệt” dùng thử trọn vẹn nhưng cần Phùng/thầy duyệt nội dung trước khi dùng chính thức.</p>
+</section>
+
+<section id="step2" style="display:none"><h2>Bước 2 — Nhập thông tin bằng tiếng Việt</h2>
+<p><b id="tplName"></b> <span class="badge draft" id="tplStatus"></span></p>
+<p class="small" id="tplSource"></p>
+<div class="cols">
+<div class="panel"><h3>Thông tin tín chủ và sự kiện</h3><div id="form"></div>
+<label>Chọn hồ sơ tín chủ đã lưu</label><select id="profilePick"><option value="">— Hồ sơ mới —</option></select>
+<div class="row" style="margin-top:10px"><button class="alt" onclick="saveProfile()">Lưu hồ sơ tín chủ</button></div>
+</div>
+<div>
+<div class="panel"><h3>Phần mềm tự tính</h3><div id="calc">Nhập năm sinh và ngày cúng để xem âm lịch, can chi, tuổi.</div></div>
+<div class="panel" style="margin-top:14px"><h3>Nguyện vọng</h3>
+<p class="small">Chọn câu nguyện có sẵn bản Hán–Việt, hoặc nhập tự do tiếng Việt (phần tự do chỉ hiện ở lớp Việt, lớp Hán sẽ đánh dấu chờ bổ sung).</p>
+<div id="wishes"></div>
+<label>Nguyện vọng nhập tự do (tiếng Việt)</label><textarea id="wishFree" rows="3"></textarea></div>
+</div></div>
+</section>
+
+<section id="step3" style="display:none"><h2>Bước 3 — Xem trước và bật/tắt song ngữ</h2>
+<div class="mode" id="modeBtns">
+<button data-mode="vi">Chỉ tiếng Việt</button>
+<button data-mode="han">Chỉ Hán tự</button>
+<button data-mode="both" class="on">Song ngữ Hán–Việt</button>
+<label class="chk"><input type="checkbox" id="showPhien" checked> Hiện phiên âm Hán Việt</label>
+<label class="chk"><input type="checkbox" id="yellow"> Giấy vàng — chữ Hán dọc</label>
+</div>
+<div class="paperRow">
+<div><label>Khổ giấy</label><select id="paperSel">
+<option value="210x297">A4 (210 × 297 mm)</option>
+<option value="148x210">A5 (148 × 210 mm)</option>
+<option value="210x420">Giấy sớ dài (210 × 420 mm)</option>
+<option value="148x420">Giấy vàng dài hẹp (148 × 420 mm)</option>
+<option value="custom">Tùy chỉnh kích thước…</option>
+</select></div>
+<div><label>Rộng (mm)</label><input id="paperW" type="number" min="50" max="600" value="210" disabled></div>
+<div><label>Dài (mm)</label><input id="paperH" type="number" min="50" max="600" value="297" disabled></div>
+</div>
+<div id="missing"></div><div id="unknownBox"></div><div id="choiceBox"></div>
+<div id="preview"></div>
+<div class="row" style="margin-top:14px">
+<button id="printBtn" onclick="doPrint()">In / Xuất PDF</button>
+<button class="alt" id="docxBtn" onclick="exportDocx()">Xuất Word (.docx)</button>
+<button class="alt" onclick="saveHistory()">Lưu vào lịch sử</button>
+<span class="small">Xuất PDF: bấm In rồi chọn “Save as PDF / Lưu thành PDF” trong hộp thoại in.</span></div>
+</section>
+
+
+<section id="editor"><h2>Quản trị thư viện mẫu — sửa / thêm mẫu sớ</h2>
+<p class="warn">Mục này cần <b>đăng nhập quản trị</b> ở mục “Khu quản trị” bên dưới (mật khẩu admin).</p>
+<p class="small">Mẫu tích hợp luôn được giữ nguyên: bấm sửa một mẫu tích hợp rồi lưu sẽ tạo <b>bản sao riêng của bạn</b>, không ghi đè mẫu gốc. Mẫu tự tạo lưu trong dữ liệu của máy này, xuất/nhập được bằng gói thư viện mẫu JSON để chuyển sang máy khác.</p>
+<div class="row"><select id="edPick" style="flex:2"></select>
+<button class="alt" onclick="edNew()">Tạo mẫu mới</button>
+<button class="alt" id="edDelete" onclick="edDelete()">Xóa mẫu tự tạo</button></div>
+<div class="cols">
+<div class="panel"><h3>Thông tin mẫu</h3>
+<label>Mã mẫu (chữ thường không dấu, gạch ngang)</label><input id="edId">
+<label>Tên mẫu</label><input id="edTen">
+<label>Nhóm sự kiện</label><input id="edNhom">
+<label>Tầng ưu tiên (1 lõi · 2 mở rộng · 3 chuyên sâu)</label><input id="edTang" type="number" min="1" max="3">
+<label>Sự kiện dùng</label><input id="edSuKien">
+<label>Phiên bản mẫu</label><input id="edPhienBan">
+<label>Trạng thái</label><select id="edTrangThai">
+<option value="nhap">Nháp</option><option value="da-duyet">Đã duyệt</option>
+<option value="chinh-thuc">Chính thức</option><option value="nhap-cho-duyet">Nháp — chờ duyệt</option>
+<option value="cho-noi-dung-chuan">Chờ nội dung chuẩn</option></select>
+<label>Nguồn mẫu (sách/trang + đường dẫn)</label><textarea id="edNguon" rows="2"></textarea>
+<label>Người duyệt</label><input id="edNguoiDuyet">
+</div>
+<div class="panel"><h3>Trường thông tin (biến số)</h3>
+<p class="small">Trong nội dung đoạn, viết biến dạng <code>{{ho_ten}}</code>. Biến đặc biệt có sẵn: <code>{{nguyen_vong}}</code>, <code>{{ngay_am}}</code>, <code>{{tuoi}}</code>, <code>{{nam_sinh}}</code>.</p>
+<div id="edFields"></div>
+<button class="alt" onclick="edAddField()">+ Thêm trường</button>
+</div></div>
+<div class="panel" style="margin-top:14px"><h3>Nội dung theo đoạn — 3 lớp Hán tự / phiên âm / dịch nghĩa</h3>
+<div id="edSegments"></div>
+<button class="alt" onclick="edAddSegment()">+ Thêm đoạn</button></div>
+<div class="row" style="margin-top:14px">
+<button onclick="edSave()">Lưu mẫu</button>
+<button class="alt" type="button" onclick="edExportPack()">Xuất gói thư viện mẫu (JSON)</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Nhập gói thư viện mẫu<input type="file" id="edImport" accept=".json" style="display:none"></label>
+</div>
+<p class="small" id="edMsg"></p>
+</section>
+
+<section id="dictBox"><h2>Từ điển cá nhân Việt → Hán tự</h2>
+<p class="small">Thêm cặp âm tiếng Việt → chữ Hán của riêng bạn (tên riêng, địa danh quê nhà…). Từ điển cá nhân được ưu tiên hơn từ điển tích hợp và lưu trong dữ liệu máy này. Ví dụ: âm “thơm” → 香.</p>
+<div class="row"><input id="pdAm" placeholder="Âm tiếng Việt (ví dụ: thơm)" style="flex:2">
+<input id="pdHan" placeholder="Chữ Hán (ví dụ: 香)" style="flex:1">
+<button onclick="pdAdd()">Thêm vào từ điển</button></div>
+<div class="list" id="pdList"></div>
+</section>
+
+
+<section id="licenseBox"><h2>Bản quyền QuangDev Sớ</h2>
+<div id="licStatus">Đang kiểm tra bản quyền…</div>
+<div class="cols">
+<div class="panel"><h3>Mã máy của bạn</h3>
+<p>Gửi mã này cho QuangDev khi mua bản quyền (key gắn với một máy):</p>
+<p><b id="machineId" style="font-size:22px"></b></p>
+<div id="licPlans"></div>
+<p class="small" id="licPurchase"></p></div>
+<div class="panel"><h3>Kích hoạt key</h3>
+<label>Dán chuỗi key, hoặc chọn file bản quyền</label>
+<textarea id="licKey" rows="3" placeholder="QDS1.…"></textarea>
+<div class="row" style="margin-top:10px"><button onclick="activateKey()">Kích hoạt</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Chọn file bản quyền<input type="file" id="licFile" accept=".json,.txt" style="display:none"></label></div>
+<p class="small">Dùng thử 30 ngày đầy đủ tính năng. Hết hạn có 5 ngày ân hạn; sau ân hạn khóa viết sớ mới nhưng vẫn xem/in lại lịch sử và xuất dữ liệu được.</p>
+<div class="row"><label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Nhập danh sách thu hồi (file)<input type="file" id="revFile" accept=".json" style="display:none"></label>
+<button class="alt" onclick="checkRevocationOnline()">Kiểm tra thu hồi online</button></div>
+</div></div>
+</section>
+
+<section id="libraryBox"><h2>Cập nhật thư viện mẫu</h2>
+<div id="libInfo">Đang tải thông tin thư viện…</div>
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="checkLibraryOnline()">Kiểm tra cập nhật online</button>
+<button onclick="applyLibraryOnline()">Tải và nạp cập nhật online</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Nhập gói cập nhật từ file/USB<input type="file" id="libFile" accept=".json" style="display:none"></label>
+<button class="alt" id="libRollback" onclick="rollbackLibrary()">Khôi phục thư viện bản trước</button>
+</div>
+<p class="small">Gói cập nhật có chữ ký số: phần mềm kiểm tra chữ ký trước khi nạp, gói bị sửa sẽ bị từ chối. Mẫu tự tạo của bạn không bị ghi đè; trước khi cập nhật phần mềm tự sao lưu thư viện để khôi phục được.</p>
+<div class="list" id="libHistory"></div>
+</section>
+
+<section id="adminBox"><h2>Khu quản trị (mật khẩu admin)</h2>
+<div id="adminLogin">
+<p class="small">Khu này dành cho Phùng: tạo key bản quyền, quản lý khách hàng, thu hồi/chuyển key, đóng gói cập nhật mẫu ký số, cài đặt giá và URL cập nhật. Trình sửa mẫu ở trên cũng cần đăng nhập quản trị.</p>
+<div class="row"><input id="adminPass" type="password" placeholder="Mật khẩu admin" style="flex:2">
+<button onclick="adminLogin()">Đăng nhập quản trị</button></div>
+<p class="small" id="adminMsg"></p>
+</div>
+<div id="adminPanel" style="display:none">
+<p><b>Đã đăng nhập quản trị.</b> <span class="small" id="adminKeyLabel"></span>
+<button class="alt" onclick="adminLogout()">Đăng xuất</button></p>
+<div class="cols">
+<div class="panel"><h3>Khách hàng</h3>
+<label>Tên khách hàng</label><input id="custName">
+<label>Điện thoại / Zalo</label><input id="custPhone">
+<label>Email</label><input id="custEmail">
+<label>Ghi chú</label><input id="custNote">
+<div class="row" style="margin-top:10px"><button onclick="addCustomer()">Thêm khách hàng</button></div>
+<div class="list" id="custList"></div></div>
+<div class="panel"><h3>Tạo key bản quyền</h3>
+<label>Khách hàng</label><select id="keyCustomer"></select>
+<label>Gói bản quyền</label><select id="keyPlan"></select>
+<label>Mã máy của khách (dạng QDS-…)</label><input id="keyMachine" placeholder="QDS-XXXX-XXXX-XXXX-XXXX">
+<div class="row" style="margin-top:10px"><button onclick="createKey()">Tạo key</button></div>
+<div id="keyResult"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>Sổ key đã cấp</h3>
+<div class="list" id="keyList"></div>
+<div class="row" style="margin-top:10px"><button class="alt" onclick="exportRevocation()">Xuất danh sách thu hồi (ký số)</button></div>
+</div>
+<div class="cols" style="margin-top:14px">
+<div class="panel"><h3>Đóng gói cập nhật mẫu ký số</h3>
+<p class="small">Quy trình: duyệt mẫu trong trình sửa mẫu → nhập phiên bản thư viện mới → đóng gói ký số → đưa file lên máy chủ cập nhật hoặc gửi khách nhập từ file/USB. Để trống danh sách mã mẫu = đóng gói toàn bộ mẫu tự tạo.</p>
+<label>Phiên bản thư viện mới (ví dụ 1.1.0)</label><input id="packVersion">
+<label>Ghi chú phát hành</label><input id="packNote">
+<label>Mã mẫu (cách nhau dấu phẩy, để trống = mẫu tự tạo)</label><input id="packIds" placeholder="so-cau-an, so-cau-sieu">
+<div class="row" style="margin-top:10px"><button onclick="createPack()">Đóng gói + ký số</button></div>
+</div>
+<div class="panel"><h3>Cài đặt: giá, liên hệ, URL</h3>
+<div id="priceRows"></div>
+<label>Người bán</label><input id="setSeller">
+<label>Zalo</label><input id="setZalo">
+<label>Email</label><input id="setEmail">
+<label>Chuyển khoản</label><input id="setBank">
+<label>URL gói cập nhật mẫu (máy chủ)</label><input id="setUpdateUrl" placeholder="https://…/quangdev-so-cap-nhat-mau.json">
+<label>URL danh sách thu hồi</label><input id="setRevUrl" placeholder="https://…/quangdev-so-thu-hoi.json">
+<div class="row" style="margin-top:10px"><button onclick="saveSettings()">Lưu cài đặt</button></div>
+<p class="small">Giá hiện tại là giá tạm, sửa tại đây khi Phùng chốt giá bán chính thức.</p>
+</div></div>
+</div>
+</section>
+
+<section><h2>Hồ sơ tín chủ &amp; lịch sử sớ</h2>
+<div class="cols"><div class="panel"><h3>Hồ sơ đã lưu</h3><div class="list" id="profiles"></div></div>
+<div class="panel"><h3>Lịch sử sớ đã tạo</h3><div class="list" id="history"></div></div></div>
+<div class="row" style="margin-top:12px"><button class="alt" onclick="exportBackup()">Sao lưu dữ liệu (file JSON)</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Khôi phục từ file<input type="file" id="importFile" accept=".json" style="display:none"></label></div>
+</section>
+</main>
+<div id="printArea"></div>
+<script>
+let T=[],W=[],cur=null,mode='both',lastRender=null,hanChoices={},store={profiles:[],history:[],user_templates:[],personal_dict:{}};
+let adminToken=sessionStorage.getItem('qds_admin')||'',licInfo=null,fromHistory=false;
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+async function load(){
+ const r=await (await fetch('/api/templates')).json();T=r.templates;W=r.wishes;
+ store=await (await fetch('/api/store')).json();
+ store.profiles=store.profiles||[];store.history=store.history||[];store.user_templates=store.user_templates||[];store.personal_dict=store.personal_dict||{};
+ const groups=[...new Set(T.map(t=>t.nhom))];
+ groups.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;$('groupFilter').appendChild(o)});
+ $('wishes').innerHTML=W.map(w=>`<label class="chk"><input type="checkbox" class="wish" value="${w.id}"><span>${w.vi}<br><span class="small">${w.han}</span></span></label>`).join('');
+ drawTemplates();drawStore();
+ $('search').oninput=drawTemplates;$('groupFilter').onchange=drawTemplates;
+ document.querySelectorAll('#modeBtns button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.toggle('on',x===b));drawPreview()});
+ $('showPhien').onchange=drawPreview;$('yellow').onchange=drawPreview;$('wishFree').oninput=refresh;
+ $('importFile').onchange=importBackup;
+ $('paperSel').onchange=paperChanged;$('paperW').oninput=drawPreview;$('paperH').oninput=drawPreview;
+ $('edPick').onchange=()=>edLoad($('edPick').value);$('edImport').onchange=edImportPack;
+ drawEditorList();drawPersonalDict();loadLicense();
+ $('licFile').onchange=activateFromFile;$('revFile').onchange=importRevocation;$('libFile').onchange=applyLibraryFile;
+ if(adminToken)showAdminPanel();
+}
+function statusLabel(t){const m={'cho-noi-dung-chuan':['Chờ nội dung chuẩn','wait'],'nhap-cho-duyet':['Nháp — chờ duyệt','draft'],'nhap':['Nháp','draft'],'da-duyet':['Đã duyệt',''],'chinh-thuc':['Chính thức','']};return m[t.trang_thai]||[t.trang_thai,'']}
+function drawTemplates(){
+ const q=norm($('search').value),g=$('groupFilter').value;
+ $('templates').innerHTML=T.filter(t=>(!g||t.nhom===g)&&(!q||norm(t.ten+' '+t.su_kien+' '+t.nhom).includes(q))).map(t=>{
+  const[lb,cls]=statusLabel(t);
+  return `<div class="card" onclick="pick('${t.id}')"><b>${t.ten}</b><br><span class="small">${t.su_kien}</span><br><span class="badge">${t.nhom}</span><span class="badge ${cls}">${lb}</span>${t.tu_tao?'<span class="badge">Tự tạo</span>':''}</div>`}).join('')||'<p>Không tìm thấy mẫu.</p>';
+}
+function pick(id,fromHist){
+ fromHistory=!!fromHist;
+ if(licInfo&&!licInfo.status.can_write&&!fromHistory){
+  alert(licInfo.status.message+'\n\nBạn vẫn mở/in lại được sớ trong lịch sử và xuất dữ liệu. Kích hoạt key ở mục Bản quyền để viết sớ mới.');
+  document.getElementById('licenseBox').scrollIntoView({behavior:'smooth'});return}
+ cur=T.find(t=>t.id===id);
+ if(!cur.doan||!cur.doan.length){alert('Mẫu “'+cur.ten+'” đang chờ nội dung chuẩn.\n\n'+cur.nguon+'\n\nBạn có thể bổ sung nội dung cho mẫu này ở mục Quản trị thư viện mẫu bên dưới (lưu thành bản sao riêng), hoặc chờ mẫu chuẩn được duyệt.');return}
+ $('step2').style.display='';$('step3').style.display='';
+ $('tplName').textContent=cur.ten;const[lb]=statusLabel(cur);$('tplStatus').textContent=lb+' · phiên bản '+cur.phien_ban;
+ $('tplSource').textContent='Nguồn: '+cur.nguon+' · Người duyệt: '+cur.nguoi_duyet;
+ $('form').innerHTML=cur.truong.map(f=>`<label>${f.nhan}${f.bat_buoc?' *':''}</label><input data-k="${f.khoa}" type="${f.kieu==='date'?'date':f.kieu==='number'?'number':'text'}" placeholder="${f.goi_y||''}">`).join('');
+ document.querySelectorAll('#form input').forEach(i=>i.oninput=refresh);
+ const today=new Date().toISOString().slice(0,10);const dc=document.querySelector('[data-k=ngay_cung]');if(dc)dc.value=today;
+ const nc=document.querySelector('[data-k=noi_cung]');if(nc&&!nc.value)nc.value='tại gia';
+ $('step2').scrollIntoView({behavior:'smooth'});refresh();
+}
+function values(){const v={};document.querySelectorAll('#form input').forEach(i=>v[i.dataset.k]=i.value.trim());return v}
+async function refresh(){
+ if(!cur)return;
+ const v=values();
+ const c=await (await fetch('/api/calc',{method:'POST',body:JSON.stringify(v)})).json();
+ $('calc').innerHTML=c.ngay_am?`Ngày âm lịch: <b>${c.ngay_am}</b><br>Can chi năm: <b>${c.can_chi_nam}</b> · tháng: <b>${c.can_chi_thang}</b> · ngày: <b>${c.can_chi_ngay}</b>`+(c.can_chi_nam_sinh?`<br>Năm sinh can chi: <b>${c.can_chi_nam_sinh}</b> · Tuổi (tuổi mụ): <b>${c.tuoi||'…'}</b>`:''):'Nhập năm sinh và ngày cúng để xem âm lịch, can chi, tuổi.';
+ const wish_ids=[...document.querySelectorAll('.wish:checked')].map(x=>x.value);
+ lastRender=await (await fetch('/api/render',{method:'POST',body:JSON.stringify({template_id:cur.id,values:v,wish_ids,wish_free:$('wishFree').value,han_choices:hanChoices,personal_dict:store.personal_dict})})).json();
+ drawPreview();
+}
+function markUnknown(s){return s.replace(/⟦([^⟧]+)⟧/g,'<span class="unknown" title="Chưa có trong từ điển chuyển đổi">⟦$1⟧</span>')}
+function drawPreview(){
+ if(!lastRender)return;
+ const miss=lastRender.missing||[],unk=lastRender.unknown||[];
+ $('missing').innerHTML=miss.length?`<div class="err">Còn thiếu thông tin bắt buộc: <b>${miss.join(', ')}</b>. Điền đủ mới in được.</div>`:'';
+ $('unknownBox').innerHTML=unk.length?`<div class="warn"><b>Chữ chưa chuyển được sang Hán tự</b> (chưa có trong từ điển, phần mềm không tự đoán): ${unk.join(', ')}. Các chữ này được tô đỏ trong bản xem trước — kiểm tra chính tả, chọn chữ ở panel dưới nếu có gợi ý, hoặc thêm vào Từ điển cá nhân.</div>`:'';
+ $('printBtn').disabled=miss.length>0;$('docxBtn').disabled=miss.length>0;
+ drawChoices(lastRender.choice_needed||[]);
+ const yellow=$('yellow').checked,phien=$('showPhien').checked;
+ const pv=$('preview');pv.className=yellow?'yellow':'';
+ const pp=paper();const bw=Math.min(860,Math.max(340,pp.w_mm*3.4));
+ pv.style.width=bw+'px';pv.style.maxWidth='100%';pv.style.minHeight=Math.min(1400,bw*pp.h_mm/pp.w_mm)+'px';
+ let ps=$('pageStyle');if(!ps){ps=document.createElement('style');ps.id='pageStyle';document.head.appendChild(ps)}
+ ps.textContent=`@media print{@page{size:${pp.w_mm}mm ${pp.h_mm}mm;margin:10mm}#preview{width:auto!important;min-height:auto!important}}`;
+ if(yellow){
+   const han=lastRender.segments.map(s=>s.han).join('');
+   pv.innerHTML=`<div class="vertical" style="height:${Math.max(420,Math.min(1200,bw*pp.h_mm/pp.w_mm-70))}px">${markUnknown(han)}</div>`;
+ }else{
+   pv.innerHTML=`<h3>${cur.ten}</h3>`+lastRender.segments.map(s=>{
+     let h='';
+     if(mode!=='vi'&&s.han)h+=`<div class="han">${markUnknown(s.han)}</div>`;
+     if(phien&&mode!=='vi'&&s.phien_am)h+=`<div class="phien">${s.phien_am}</div>`;
+     if(mode!=='han'&&s.dich_nghia)h+=`<div class="vi">${s.dich_nghia}</div>`;
+     return `<div class="seg">${h}</div>`}).join('');
+ }
+ $('printArea').innerHTML=pv.outerHTML;
+}
+function doPrint(){
+ if(licInfo&&!licInfo.status.can_write&&!fromHistory){alert(licInfo.status.message);return}
+ drawPreview();window.print();if(!fromHistory)saveHistory(true)}
+async function persist(){await fetch('/api/store',{method:'POST',body:JSON.stringify(store)});drawStore()}
+function saveProfile(){
+ const v=values();if(!v.ho_ten){alert('Nhập họ tên tín chủ trước đã.');return}
+ v.han_choices={...hanChoices};
+ store.profiles=store.profiles.filter(p=>p.ho_ten!==v.ho_ten);store.profiles.unshift(v);persist();alert('Đã lưu hồ sơ '+v.ho_ten+' (kèm chữ Hán đã chọn).');
+}
+function saveHistory(silent){
+ if(licInfo&&!licInfo.status.can_write&&!fromHistory){if(!silent)alert(licInfo.status.message);return}
+ if(!cur)return;const v=values();
+ store.history.unshift({time:new Date().toLocaleString('vi-VN'),template_id:cur.id,ten:cur.ten,values:v,wish_ids:[...document.querySelectorAll('.wish:checked')].map(x=>x.value),wish_free:$('wishFree').value,mode,han_choices:{...hanChoices},paper:paper(),yellow:$('yellow').checked,show_phien:$('showPhien').checked});
+ persist();if(!silent)alert('Đã lưu vào lịch sử.');
+}
+function drawStore(){
+ $('profiles').innerHTML=store.profiles.map((p,i)=>`<div><span><b>${p.ho_ten||''}</b> <span class="small">${p.nam_sinh||''} · ${p.dia_chi||''}</span></span><button class="alt" onclick="useProfile(${i})">Dùng</button></div>`).join('')||'<p class="small">Chưa có hồ sơ nào.</p>';
+ $('profilePick').innerHTML='<option value="">— Hồ sơ mới —</option>'+store.profiles.map((p,i)=>`<option value="${i}">${p.ho_ten}</option>`).join('');
+ $('profilePick').onchange=e=>{if(e.target.value!=='')useProfile(+e.target.value)};
+ $('history').innerHTML=store.history.map((h,i)=>`<div><span><b>${h.ten}</b> <span class="small">${h.time} · ${h.values.ho_ten||''}</span></span><button class="alt" onclick="useHistory(${i})">Mở lại</button></div>`).join('')||'<p class="small">Chưa có sớ nào.</p>';
+}
+function fillValues(v){document.querySelectorAll('#form input').forEach(i=>{if(v[i.dataset.k]!==undefined)i.value=v[i.dataset.k]});refresh()}
+function useProfile(i){if(!cur){alert('Chọn một mẫu sớ trước, rồi chọn hồ sơ.');return}hanChoices={...(store.profiles[i].han_choices||{})};fillValues(store.profiles[i])}
+function useHistory(i){const h=store.history[i];hanChoices={...(h.han_choices||{})};pick(h.template_id,true);fillValues(h.values);
+ document.querySelectorAll('.wish').forEach(x=>x.checked=(h.wish_ids||[]).includes(x.value));$('wishFree').value=h.wish_free||'';
+ if(h.paper){setPaper(h.paper)}$('yellow').checked=!!h.yellow;if(h.show_phien!==undefined)$('showPhien').checked=h.show_phien;
+ if(h.mode){mode=h.mode;document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.toggle('on',x.dataset.mode===mode))}
+ refresh()}
+function exportBackup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,1)],{type:'application/json'}));
+ a.download='quangdev-so-sao-luu.json';a.click();
+}
+async function importBackup(e){
+ const f=e.target.files[0];if(!f)return;
+ try{store=JSON.parse(await f.text());await persist();alert('Đã khôi phục dữ liệu.')}catch(err){alert('File không đúng định dạng sao lưu.')}
+}
+// ---------- Khổ giấy ----------
+function paper(){
+ const sel=$('paperSel').value;
+ if(sel==='custom')return{w_mm:+$('paperW').value||210,h_mm:+$('paperH').value||297};
+ const[w,h]=sel.split('x').map(Number);return{w_mm:w,h_mm:h};
+}
+function paperChanged(){
+ const custom=$('paperSel').value==='custom';
+ $('paperW').disabled=!custom;$('paperH').disabled=!custom;
+ if(!custom){const p=paper();$('paperW').value=p.w_mm;$('paperH').value=p.h_mm}
+ drawPreview();
+}
+function setPaper(p){
+ const key=p.w_mm+'x'+p.h_mm;
+ const opts=[...$('paperSel').options].map(o=>o.value);
+ $('paperSel').value=opts.includes(key)?key:'custom';
+ $('paperW').value=p.w_mm;$('paperH').value=p.h_mm;paperChanged();
+}
+// ---------- Chọn chữ Hán ----------
+function drawChoices(list){
+ const box=$('choiceBox');
+ if(!list.length){box.innerHTML='';return}
+ box.innerHTML='<div class="panel"><h3>Chọn chữ Hán đúng cho tên / địa danh</h3>'+
+ '<p class="small">Một âm tiếng Việt có thể ứng nhiều chữ Hán. Bấm chữ đúng nghĩa tên của bạn — lựa chọn áp dụng ngay vào bản sớ và được nhớ khi lưu hồ sơ tín chủ.</p>'+
+ list.map(c=>`<div class="choiceRow"><b>“${c.am}”</b> <span class="small">đang dùng: ${c.chon||'(chưa có chữ)'}</span>
+ <div class="choiceBtns">${c.options.map(o=>`<button class="${o.han===c.chon?'on':''}" onclick="chooseHan('${c.khoa}','${o.han}')">${o.han}<small>${o.nghia}</small></button>`).join('')}</div></div>`).join('')+'</div>';
+}
+function chooseHan(khoa,han){hanChoices[khoa]=han;refresh()}
+// ---------- Xuất Word ----------
+async function exportDocx(){
+ if(!cur)return;
+ const v=values();
+ const body={template_id:cur.id,values:v,wish_ids:[...document.querySelectorAll('.wish:checked')].map(x=>x.value),
+  wish_free:$('wishFree').value,han_choices:hanChoices,personal_dict:store.personal_dict,
+  mode,show_phien:$('showPhien').checked,yellow:$('yellow').checked,paper:paper(),from_history:fromHistory};
+ const r=await fetch('/api/export-docx',{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){alert('Không xuất được Word: '+await r.text());return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+ a.download=cur.id+'.docx';a.click();saveHistory(true);
+}
+// ---------- Trình sửa mẫu ----------
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function drawEditorList(keepId){
+ $('edPick').innerHTML=T.map(t=>`<option value="${t.id}">${esc(t.ten)}${t.tu_tao?' (tự tạo)':' (tích hợp)'}</option>`).join('');
+ if(keepId)$('edPick').value=keepId;
+ edLoad($('edPick').value);
+}
+function edLoad(id){
+ const t=T.find(x=>x.id===id);if(!t)return;
+ $('edId').value=t.id;$('edTen').value=t.ten;$('edNhom').value=t.nhom;$('edTang').value=t.tang||1;
+ $('edSuKien').value=t.su_kien||'';$('edPhienBan').value=t.phien_ban||'1.0.0';
+ $('edTrangThai').value=t.trang_thai||'nhap';$('edNguon').value=t.nguon||'';$('edNguoiDuyet').value=t.nguoi_duyet||'';
+ $('edDelete').disabled=!t.tu_tao;
+ $('edMsg').textContent=t.tu_tao?'Đây là mẫu tự tạo của bạn — lưu sẽ cập nhật chính mẫu này.':'Đây là mẫu tích hợp — lưu sẽ tạo bản sao riêng của bạn, mẫu gốc không bị thay đổi.';
+ $('edFields').innerHTML='';(t.truong||[]).forEach(f=>edAddField(f));
+ $('edSegments').innerHTML='';(t.doan||[]).forEach(sg=>edAddSegment(sg));
+ if(!(t.doan||[]).length)edAddSegment();
+}
+function edNew(){
+ $('edId').value='mau-moi';$('edTen').value='Mẫu sớ mới';$('edNhom').value='Phật giáo';$('edTang').value=1;
+ $('edSuKien').value='';$('edPhienBan').value='1.0.0';$('edTrangThai').value='nhap';
+ $('edNguon').value='';$('edNguoiDuyet').value='Chưa duyệt';$('edDelete').disabled=true;
+ $('edFields').innerHTML='';
+ [['ho_ten','Họ tên tín chủ','text',true],['nam_sinh','Năm sinh','number',true],
+  ['dia_chi','Địa chỉ','text',true],['ngay_cung','Ngày cúng (dương lịch)','date',true],
+  ['noi_cung','Nơi cúng','text',false]].forEach(a=>edAddField({khoa:a[0],nhan:a[1],kieu:a[2],bat_buoc:a[3]}));
+ $('edSegments').innerHTML='';
+ edAddSegment({han:'南無阿彌陀佛',phien_am:'Nam mô A Di Đà Phật',dich_nghia:'Kính lễ đức Phật A Di Đà.'});
+ edAddSegment({han:'今有信主{{ho_ten}}，居於{{dia_chi}}。',phien_am:'Kim hữu tín chủ {{ho_ten}}, cư ư {{dia_chi}}.',dich_nghia:'Nay có tín chủ {{ho_ten}}, ngụ tại {{dia_chi}}.'});
+ edAddSegment({han:'{{nguyen_vong}}',phien_am:'{{nguyen_vong}}',dich_nghia:'{{nguyen_vong}}'});
+ edAddSegment({han:'謹疏。{{ngay_am}}',phien_am:'Cẩn sớ. {{ngay_am}}',dich_nghia:'Kính cẩn dâng sớ. {{ngay_am}}'});
+ $('edMsg').textContent='Mẫu mới: sửa nội dung 3 lớp, ghi nguồn và trạng thái duyệt rồi bấm Lưu mẫu.';
+ $('editor').scrollIntoView({behavior:'smooth'});
+}
+function edAddField(f){
+ f=f||{khoa:'',nhan:'',kieu:'text',bat_buoc:false,goi_y:''};
+ const d=document.createElement('div');d.className='edRow edField';
+ d.innerHTML=`<div class="row"><input class="fKhoa" placeholder="khóa (ho_ten)" value="${esc(f.khoa)}" style="flex:1">
+ <input class="fNhan" placeholder="Nhãn hiển thị" value="${esc(f.nhan)}" style="flex:2">
+ <select class="fKieu" style="flex:1"><option value="text">Chữ</option><option value="number">Số</option><option value="date">Ngày</option></select>
+ <label class="chk"><input type="checkbox" class="fBat" ${f.bat_buoc?'checked':''}> Bắt buộc</label>
+ <button class="alt" onclick="this.closest('.edRow').remove()">Xóa</button></div>`;
+ d.querySelector('.fKieu').value=f.kieu||'text';
+ $('edFields').appendChild(d);
+}
+function edAddSegment(sg){
+ sg=sg||{han:'',phien_am:'',dich_nghia:''};
+ const d=document.createElement('div');d.className='edRow edSeg';
+ d.innerHTML=`<label>Hán tự</label><textarea class="sHan">${esc(sg.han)}</textarea>
+ <label>Phiên âm Hán Việt</label><textarea class="sPhien">${esc(sg.phien_am)}</textarea>
+ <label>Dịch nghĩa tiếng Việt</label><textarea class="sVi">${esc(sg.dich_nghia)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="alt" onclick="this.closest('.edRow').remove()">Xóa đoạn</button></div>`;
+ $('edSegments').appendChild(d);
+}
+async function reloadTemplates(keepId){
+ const r=await (await fetch('/api/templates')).json();T=r.templates;W=r.wishes;
+ store=await (await fetch('/api/store')).json();
+ store.profiles=store.profiles||[];store.history=store.history||[];store.user_templates=store.user_templates||[];store.personal_dict=store.personal_dict||{};
+ drawStore();drawPersonalDict();
+ const g=$('groupFilter').value;
+ $('groupFilter').innerHTML='<option value="">Tất cả nhóm sự kiện</option>'+
+  [...new Set(T.map(t=>t.nhom))].map(x=>`<option>${esc(x)}</option>`).join('');
+ $('groupFilter').value=g;drawTemplates();drawEditorList(keepId);
+}
+async function edSave(){
+ const t={id:$('edId').value.trim(),ten:$('edTen').value.trim(),nhom:$('edNhom').value.trim()||'Khác',
+  tang:+$('edTang').value||1,su_kien:$('edSuKien').value.trim(),phien_ban:$('edPhienBan').value.trim()||'1.0.0',
+  trang_thai:$('edTrangThai').value,nguon:$('edNguon').value.trim(),nguoi_duyet:$('edNguoiDuyet').value.trim(),
+  truong:[...document.querySelectorAll('.edField')].map(d=>({khoa:d.querySelector('.fKhoa').value.trim(),
+   nhan:d.querySelector('.fNhan').value.trim(),kieu:d.querySelector('.fKieu').value,
+   bat_buoc:d.querySelector('.fBat').checked,goi_y:''})).filter(f=>f.khoa),
+  doan:[...document.querySelectorAll('.edSeg')].map(d=>({han:d.querySelector('.sHan').value,
+   phien_am:d.querySelector('.sPhien').value,dich_nghia:d.querySelector('.sVi').value}))
+   .filter(sg=>sg.han.trim()||sg.phien_am.trim()||sg.dich_nghia.trim())};
+ const r=await fetch('/api/templates/save',{method:'POST',headers:adminHeaders(),body:JSON.stringify(t)});
+ if(!r.ok){alert('Không lưu được mẫu: '+await r.text());return}
+ const out=await r.json();
+ await reloadTemplates(out.template.id);
+ $('edMsg').textContent='Đã lưu mẫu “'+out.template.ten+'” (mã: '+out.template.id+'). Mẫu đã xuất hiện trong thư viện ở Bước 1.';
+ alert('Đã lưu mẫu “'+out.template.ten+'”.');
+}
+async function edDelete(){
+ const id=$('edPick').value;const t=T.find(x=>x.id===id);
+ if(!t||!t.tu_tao){alert('Chỉ xóa được mẫu tự tạo. Mẫu tích hợp luôn được giữ.');return}
+ if(!confirm('Xóa mẫu tự tạo “'+t.ten+'”?'))return;
+ const r=await fetch('/api/templates/delete',{method:'POST',headers:adminHeaders(),body:JSON.stringify({id})});
+ if(!r.ok){alert('Không xóa được: '+await r.text());return}
+ await reloadTemplates();$('edMsg').textContent='Đã xóa mẫu “'+t.ten+'”.';
+}
+async function edImportPack(e){
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const pack=JSON.parse(await f.text());
+  const r=await fetch('/api/templates/import',{method:'POST',headers:adminHeaders(),body:JSON.stringify(pack)});
+  if(!r.ok){alert('Không nhập được gói mẫu: '+await r.text());return}
+  const out=await r.json();await reloadTemplates();
+  $('edMsg').textContent=`Đã nhập gói thư viện mẫu: thêm ${out.added}, cập nhật ${out.updated}, bỏ qua ${out.skipped} mẫu không hợp lệ.`;
+  alert($('edMsg').textContent);
+ }catch(err){alert('File không đúng định dạng gói thư viện mẫu JSON.')}
+ e.target.value='';
+}
+// ---------- Từ điển cá nhân ----------
+function drawPersonalDict(){
+ const entries=Object.entries(store.personal_dict||{});
+ $('pdList').innerHTML=entries.map(([k,v])=>`<div><span><b>${esc(k)}</b> → <span style="font-family:'QuangDev Han','Noto Serif TC',serif;font-size:20px">${esc(v)}</span></span><button class="alt" onclick="pdDel('${esc(k)}')">Xóa</button></div>`).join('')
+  ||'<p class="small">Chưa có mục nào trong từ điển cá nhân.</p>';
+}
+async function pdAdd(){
+ const am=norm($('pdAm').value.trim()),han=$('pdHan').value.trim();
+ if(!am||!han){alert('Nhập đủ âm tiếng Việt và chữ Hán.');return}
+ store.personal_dict[am]=han;await persist();drawPersonalDict();
+ $('pdAm').value='';$('pdHan').value='';refresh();
+}
+async function pdDel(k){delete store.personal_dict[k];await persist();drawPersonalDict();refresh()}
+
+// ---------- Giai đoạn 3: bản quyền, cập nhật mẫu, quản trị ----------
+function adminHeaders(){return adminToken?{'X-Admin-Token':adminToken}:{}}
+function fmtVND(n){return n.toLocaleString('vi-VN')+'đ'}
+function fmtDate(unix){return unix?new Date(unix*1000).toLocaleDateString('vi-VN'):'trọn đời'}
+async function loadLicense(){
+ try{licInfo=await (await fetch('/api/license/status')).json()}catch(e){return}
+ const st=licInfo.status;
+ const cls=st.can_write?(st.state==='grace'?'warn':''):'err';
+ $('licStatus').innerHTML=`<div class="${cls||'warn'}" style="${st.can_write&&st.state!=='grace'?'background:#e6f4d7;border-color:#9dc47a':''}">
+ <b>${st.plan_name||'Bản quyền'}</b>${st.customer?' · Khách: '+esc(st.customer):''}
+ ${st.expires_at?' · Hết hạn: '+fmtDate(st.expires_at):''}
+ ${st.days_left>=0?' · Còn '+st.days_left+' ngày':''}<br>${esc(st.message)}</div>`;
+ $('machineId').textContent=licInfo.machine_id;
+ $('licPlans').innerHTML='<b>Gói bản quyền</b> <span class="small">('+esc(licInfo.price_note)+')</span>'+
+  licInfo.plans.map(p=>`<div class="list"><div><span>${esc(p.name)}</span><b>${fmtVND(p.price_vnd)}</b></div></div>`).join('');
+ const pu=licInfo.purchase;
+ $('licPurchase').innerHTML=`Mua/gia hạn: <b>${esc(pu.seller||'')}</b> · Zalo ${esc(pu.zalo||'')} · ${esc(pu.email||'')}<br>Chuyển khoản: ${esc(pu.bank||'')}`;
+ $('libInfo').innerHTML=`Phiên bản thư viện mẫu hiện tại: <b>${esc(licInfo.library_version)}</b>`+
+  (licInfo.has_backup?' · có bản sao lưu để khôi phục':'')+
+  (licInfo.update_url_set?' · đã cấu hình URL cập nhật online':' · chưa cấu hình URL cập nhật online (chưa có máy chủ thật — nhập gói từ file/USB vẫn được)');
+ $('libRollback').disabled=!licInfo.has_backup;
+ const hist=licInfo.library_history||[];
+ $('libHistory').innerHTML=hist.slice().reverse().map(h=>
+  `<div><span><b>Thư viện ${esc(h.version)}</b> <span class="small">${new Date(h.at*1000).toLocaleString('vi-VN')} · ${h.count} mẫu · nguồn: ${esc(h.source||'')} ${h.note?'· '+esc(h.note):''}</span></span></div>`).join('')
+  ||'<p class="small">Chưa có lần cập nhật mẫu nào.</p>';
+ if(adminToken)loadAdminData();
+}
+async function activateKey(){
+ const key=$('licKey').value.trim();if(!key){alert('Dán chuỗi key hoặc chọn file bản quyền trước.');return}
+ const r=await fetch('/api/license/activate',{method:'POST',body:JSON.stringify({key})});
+ if(!r.ok){alert('Không kích hoạt được: '+await r.text());return}
+ $('licKey').value='';await loadLicense();alert('Kích hoạt bản quyền thành công.');
+}
+async function activateFromFile(e){
+ const f=e.target.files[0];if(!f)return;
+ $('licKey').value=(await f.text()).trim();e.target.value='';activateKey();
+}
+async function importRevocation(e){
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const sr=JSON.parse(await f.text());
+  const r=await fetch('/api/license/revocation/import',{method:'POST',body:JSON.stringify(sr)});
+  if(!r.ok){alert('Không nạp được danh sách thu hồi: '+await r.text());return}
+  const out=await r.json();await loadLicense();
+  alert('Đã nạp danh sách thu hồi (thêm '+out.added+' key bị thu hồi).');
+ }catch(err){alert('File không đúng định dạng danh sách thu hồi.')}
+ e.target.value='';
+}
+async function checkRevocationOnline(){
+ const r=await fetch('/api/license/revocation/check-online',{method:'POST'});
+ if(!r.ok){alert(await r.text());return}
+ const out=await r.json();await loadLicense();
+ alert('Đã kiểm tra thu hồi online (thêm '+out.added+' key bị thu hồi).');
+}
+async function checkLibraryOnline(){
+ const r=await fetch('/api/library/check-online',{method:'POST'});
+ if(!r.ok){alert(await r.text());return}
+ const out=await r.json();
+ alert(out.has_update?('Có thư viện mẫu mới: phiên bản '+out.new_version+' ('+out.count+' mẫu, phát hành '+out.released_at+').\n'+(out.note||'')+'\nBấm “Tải và nạp cập nhật online” để cập nhật.')
+  :'Thư viện mẫu đã ở phiên bản mới nhất ('+out.current_version+').');
+}
+async function applyLibraryOnline(){
+ const r=await fetch('/api/library/apply-online',{method:'POST'});
+ if(!r.ok){alert('Không cập nhật được: '+await r.text());return}
+ const out=await r.json();await reloadTemplates();await loadLicense();
+ alert('Đã cập nhật thư viện mẫu lên phiên bản '+out.library_version+' (thêm '+out.added+', cập nhật '+out.updated+' mẫu).');
+}
+async function applyLibraryFile(e){
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const pack=JSON.parse(await f.text());
+  const r=await fetch('/api/library/apply-file',{method:'POST',body:JSON.stringify(pack)});
+  if(!r.ok){alert('Không nạp được gói cập nhật: '+await r.text());return}
+  const out=await r.json();await reloadTemplates();await loadLicense();
+  alert('Đã nạp gói cập nhật thư viện '+out.library_version+' (thêm '+out.added+', cập nhật '+out.updated+' mẫu).');
+ }catch(err){alert('File không đúng định dạng gói cập nhật mẫu.')}
+ e.target.value='';
+}
+async function rollbackLibrary(){
+ if(!confirm('Khôi phục thư viện mẫu về bản trước lần cập nhật gần nhất?'))return;
+ const r=await fetch('/api/library/rollback',{method:'POST'});
+ if(!r.ok){alert('Không khôi phục được: '+await r.text());return}
+ const out=await r.json();await reloadTemplates();await loadLicense();
+ alert('Đã khôi phục thư viện mẫu về phiên bản '+out.library_version+'.');
+}
+// ----- Quản trị -----
+async function adminLogin(){
+ const r=await fetch('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('adminPass').value})});
+ if(!r.ok){$('adminMsg').textContent='Mật khẩu admin không đúng.';return}
+ const out=await r.json();adminToken=out.token;sessionStorage.setItem('qds_admin',adminToken);
+ $('adminPass').value='';$('adminKeyLabel').textContent='Khóa ký: '+out.key_label;
+ showAdminPanel();
+}
+async function adminLogout(){
+ await fetch('/api/admin/logout',{method:'POST',headers:adminHeaders()});
+ adminToken='';sessionStorage.removeItem('qds_admin');
+ $('adminPanel').style.display='none';$('adminLogin').style.display='';
+}
+function showAdminPanel(){
+ $('adminLogin').style.display='none';$('adminPanel').style.display='';
+ loadAdminData();
+}
+async function adminFetch(url,opts){
+ opts=opts||{};opts.headers={...(opts.headers||{}),...adminHeaders()};
+ const r=await fetch(url,opts);
+ if(r.status===401){alert('Phiên quản trị đã hết hạn, đăng nhập lại giúp mình.');adminLogout()}
+ return r;
+}
+async function loadAdminData(){
+ if(!adminToken||!licInfo)return;
+ $('keyPlan').innerHTML=licInfo.plans.map(p=>`<option value="${p.id}">${esc(p.name)} — ${fmtVND(p.price_vnd)}</option>`).join('');
+ const cs=await (await adminFetch('/api/admin/customers')).json();
+ const customers=cs.customers||[];
+ $('custList').innerHTML=customers.map(c=>`<div><span><b>${esc(c.name)}</b> <span class="small">${esc(c.phone||'')} ${esc(c.email||'')} ${esc(c.note||'')}</span></span>
+ <button class="alt" onclick="delCustomer('${c.id}')">Xóa</button></div>`).join('')||'<p class="small">Chưa có khách hàng nào.</p>';
+ $('keyCustomer').innerHTML='<option value="">— Nhập tên tay ở dưới nếu chưa có —</option>'+
+  customers.map(c=>`<option value="${c.id}" data-name="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+ const ks=await (await adminFetch('/api/admin/keys')).json();
+ const keys=ks.keys||[];
+ $('keyList').innerHTML=keys.slice().reverse().map(k=>`<div><span><b>${esc(k.customer)}</b>
+  <span class="small">${esc(k.plan)} · máy ${esc(k.machine_id)} · cấp ${fmtDate(k.issued_at)} · hết hạn ${fmtDate(k.expires_at)}${k.revoked?' · <b>ĐÃ THU HỒI</b>':''}${k.transfer_count?' · đã chuyển máy':''}</span></span>
+  <span class="row"><button class="alt" onclick="showKey('${k.license_id}')">Xem key</button>
+  ${k.revoked?'':`<button class="alt" onclick="revokeKey('${k.license_id}')">Thu hồi</button>`}
+  ${k.transfer_count?'':`<button class="alt" onclick="transferKey('${k.license_id}')">Chuyển máy</button>`}</span></div>`).join('')
+  ||'<p class="small">Chưa cấp key nào.</p>';
+ window._issuedKeys=keys;
+ const st=await (await adminFetch('/api/admin/settings')).json();
+ const set=st.settings||{},pu=st.purchase||{};
+ $('priceRows').innerHTML=st.plans.map(p=>`<label>Giá ${esc(p.name)} (đồng, giá tạm)</label>
+  <input type="number" min="0" step="1000" id="price_${p.id}" value="${p.price_vnd}">`).join('');
+ $('setSeller').value=pu.seller||'';$('setZalo').value=pu.zalo||'';
+ $('setEmail').value=pu.email||'';$('setBank').value=pu.bank||'';
+ $('setUpdateUrl').value=set.update_url||'';$('setRevUrl').value=set.revocation_url||'';
+}
+async function addCustomer(){
+ const body={name:$('custName').value.trim(),phone:$('custPhone').value.trim(),
+  email:$('custEmail').value.trim(),note:$('custNote').value.trim()};
+ if(!body.name){alert('Nhập tên khách hàng.');return}
+ const r=await adminFetch('/api/admin/customers',{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){alert('Không thêm được: '+await r.text());return}
+ $('custName').value=$('custPhone').value=$('custEmail').value=$('custNote').value='';
+ loadAdminData();
+}
+async function delCustomer(id){
+ if(!confirm('Xóa khách hàng này khỏi sổ? Key đã cấp vẫn giữ trong sổ key.'))return;
+ await adminFetch('/api/admin/customers/delete',{method:'POST',body:JSON.stringify({id})});
+ loadAdminData();
+}
+function keyResultHTML(rec){
+ const file='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({key:rec.key},null,1));
+ return `<div class="warn"><b>Key cho ${esc(rec.customer)}</b> (${esc(rec.plan)}, máy ${esc(rec.machine_id)}, hết hạn ${fmtDate(rec.expires_at)})<br>
+ <textarea rows="3" readonly onclick="this.select()">${esc(rec.key)}</textarea>
+ <div class="row" style="margin-top:8px">
+ <a href="${file}" download="quangdev-so-ban-quyen.json"><button class="alt" type="button">Tải file bản quyền</button></a>
+ <button class="alt" onclick="downloadQR('${esc(rec.key)}')">Tải mã QR key</button></div>
+ <p class="small">Gửi khách chuỗi key, file bản quyền hoặc mã QR; khách dán/chọn file ở mục Bản quyền để kích hoạt offline.</p></div>`;
+}
+async function createKey(){
+ const sel=$('keyCustomer');
+ const customer=sel.value?sel.options[sel.selectedIndex].dataset.name:prompt('Tên khách hàng:','');
+ if(!customer)return;
+ const body={customer_id:sel.value,customer,plan:$('keyPlan').value,machine_id:$('keyMachine').value.trim()};
+ if(!body.machine_id){alert('Nhập mã máy của khách (khách xem ở mục Bản quyền trên máy của họ).');return}
+ const r=await adminFetch('/api/admin/keys',{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){alert('Không tạo được key: '+await r.text());return}
+ const out=await r.json();$('keyResult').innerHTML=keyResultHTML(out.issued);
+ loadAdminData();
+}
+function showKey(id){
+ const k=(window._issuedKeys||[]).find(x=>x.license_id===id);
+ if(k)$('keyResult').innerHTML=keyResultHTML(k);
+}
+async function downloadQR(key){
+ const r=await adminFetch('/api/admin/qr?key='+encodeURIComponent(key));
+ if(!r.ok){alert('Không tạo được QR: '+await r.text());return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+ a.download='quangdev-so-key-qr.png';a.click();
+}
+async function revokeKey(id){
+ if(!confirm('Thu hồi key này? Khách sẽ bị khóa viết sớ mới khi máy họ nạp danh sách thu hồi.'))return;
+ const r=await adminFetch('/api/admin/keys/revoke',{method:'POST',body:JSON.stringify({license_id:id})});
+ if(!r.ok){alert('Không thu hồi được: '+await r.text());return}
+ alert('Đã thu hồi. Nhớ xuất danh sách thu hồi và gửi/đưa lên máy chủ để máy khách cập nhật.');
+ loadAdminData();loadLicense();
+}
+async function transferKey(id){
+ const machine=prompt('Mã máy MỚI của khách (dạng QDS-…):','');
+ if(!machine)return;
+ const r=await adminFetch('/api/admin/keys/transfer',{method:'POST',
+  body:JSON.stringify({license_id:id,machine_id:machine.trim()})});
+ if(!r.ok){alert('Không chuyển được: '+await r.text());return}
+ const out=await r.json();$('keyResult').innerHTML=keyResultHTML(out.issued);
+ alert('Đã chuyển key sang máy mới; key cũ đã bị thu hồi.');
+ loadAdminData();
+}
+async function exportRevocation(){
+ const r=await adminFetch('/api/admin/revocation/export');
+ if(!r.ok){alert('Không xuất được: '+await r.text());return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+ a.download='quangdev-so-thu-hoi.json';a.click();
+}
+async function createPack(){
+ const ids=$('packIds').value.split(',').map(x=>x.trim()).filter(Boolean);
+ const body={library_version:$('packVersion').value.trim(),note:$('packNote').value.trim(),template_ids:ids};
+ if(!body.library_version){alert('Nhập phiên bản thư viện mới, ví dụ 1.1.0.');return}
+ const r=await adminFetch('/api/admin/library/create-pack',{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){alert('Không đóng gói được: '+await r.text());return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+ a.download='quangdev-so-cap-nhat-mau-'+body.library_version+'.json';a.click();
+ alert('Đã đóng gói + ký số. Đưa file này lên máy chủ cập nhật (URL trong Cài đặt) hoặc gửi khách nhập từ file/USB.');
+}
+async function saveSettings(){
+ const prices={};
+ (licInfo.plans||[]).forEach(p=>{const el=$('price_'+p.id);if(el)prices[p.id]=+el.value||0});
+ const body={plan_prices:prices,
+  purchase_info:{seller:$('setSeller').value.trim(),zalo:$('setZalo').value.trim(),
+   email:$('setEmail').value.trim(),bank:$('setBank').value.trim()},
+  update_url:$('setUpdateUrl').value.trim(),revocation_url:$('setRevUrl').value.trim()};
+ const r=await adminFetch('/api/admin/settings',{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){alert('Không lưu được cài đặt: '+await r.text());return}
+ await loadLicense();alert('Đã lưu cài đặt.');
+}
+async function edExportPack(){
+ const r=await adminFetch('/api/templates/export');
+ if(!r.ok){alert('Cần đăng nhập quản trị trước (mục Khu quản trị bên dưới).');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+ a.download='quangdev-so-thu-vien-mau.json';a.click();
+}
+
+load();
+</script></body></html>

@@ -1,1 +1,84 @@
-# quangdev-so
+# QuangDev Sớ v0.3 — giai đoạn 3: bản quyền + cập nhật mẫu online
+
+Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập tiếng Việt**, phần mềm tự chuyển sang bản song ngữ và bật/tắt được chế độ hiển thị/in: **Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt** (kèm bật/tắt lớp phiên âm Hán Việt).
+
+**Logo mới:** hình một ngôi chùa cổ (mái cong ba tầng, tông đỏ trầm/vàng đồng), dùng ở giao diện, favicon và icon của file `.exe`.
+
+## Cách dùng
+
+1. Giải nén file zip, bấm đúp `QuangDevSo.exe`. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
+   - Nếu Windows SmartScreen cảnh báo (phần mềm chưa ký số): bấm **More info → Run anyway**.
+2. **Bước 1:** chọn mẫu sớ. Mẫu ghi “chờ nội dung chuẩn” chưa viết được; mẫu “nháp — chờ duyệt” dùng thử trọn vẹn; mẫu “tự tạo” là mẫu của riêng bạn.
+3. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
+4. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
+5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
+6. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
+
+Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu không ghi được sẽ lưu trong `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2 dùng tiếp được nguyên vẹn.
+
+## Chọn chữ Hán cho tên riêng (mới ở v0.2)
+
+Một âm tiếng Việt có thể ứng nhiều chữ Hán (ví dụ “Thanh” là 清 trong sạch / 青 xanh, tuổi trẻ / 誠 thành thật / 成 thành tựu). Khi tên hoặc địa danh có âm như vậy, phần mềm hiện panel **Chọn chữ Hán đúng** ở Bước 3: bấm chữ đúng nghĩa tên của bạn, bản sớ đổi ngay. Lựa chọn được **nhớ theo hồ sơ tín chủ** khi bạn bấm “Lưu hồ sơ tín chủ”, lần sau chọn hồ sơ là chữ đã chọn tự áp dụng.
+
+Ngoài ra có mục **Từ điển cá nhân Việt → Hán tự**: tự thêm cặp âm → chữ Hán cho tên riêng, địa danh quê nhà; từ điển cá nhân được ưu tiên hơn từ điển tích hợp (đã mở rộng ở v0.2: hơn 580 âm họ/tên/địa danh, 140 cụm địa danh, 111 âm có danh sách chữ để chọn kèm nghĩa).
+
+## Quản trị thư viện mẫu (mới ở v0.2)
+
+Mục **Quản trị thư viện mẫu** ở cuối trang:
+
+- **Sửa/thêm mẫu:** sửa từng đoạn 3 lớp (Hán tự/phiên âm/dịch nghĩa), thêm/bớt trường thông tin (biến viết dạng `{{ho_ten}}`), đặt trạng thái nháp/đã duyệt/chính thức, ghi nguồn mẫu và người duyệt. Mẫu mới tạo có sẵn khung trường và đoạn mẫu để sửa tiếp.
+- **Mẫu gốc luôn an toàn:** sửa một mẫu tích hợp rồi lưu sẽ tạo **bản sao riêng của bạn** (gắn nhãn “Tự tạo” trong thư viện), không ghi đè mẫu gốc; chỉ xóa được mẫu tự tạo.
+- **Xuất/nhập gói thư viện mẫu (JSON):** xuất các mẫu tự tạo thành một file để sao lưu hoặc chuyển sang máy khác; nhập gói vào máy khác sẽ gộp vào thư viện, giữ nguyên nguồn/người duyệt/trạng thái, mẫu trùng mã tích hợp thành bản sao riêng.
+
+## Cách chuyển đổi Việt → Hán tự (không bịa chữ)
+
+- Nội dung cố định của mẫu là các đoạn song ngữ định sẵn: Hán tự + phiên âm Hán Việt + dịch nghĩa.
+- Họ tên, địa danh, số, ngày tháng, can chi, tuổi chuyển bằng từ điển tích hợp + chữ bạn đã chọn + từ điển cá nhân.
+- Nguyện vọng: câu mẫu song ngữ định sẵn; phần nhập tự do chỉ hiện ở lớp tiếng Việt, lớp Hán đánh dấu “chờ bổ sung bản Hán” — phần mềm **không dịch máy văn sớ cổ**.
+- Âm/chữ chưa có trong từ điển được **tô đỏ và liệt kê** trong bản xem trước; phần mềm tuyệt đối không đoán chữ.
+
+## Trạng thái mẫu trong v0.2
+
+- Thư viện nạp đủ **20 mẫu tầng 1** theo danh mục.
+- **3 mẫu dùng được trọn vẹn** (bản nháp — chờ duyệt): Sớ cầu an, Sớ cúng gia tiên, Sớ cúng rằm — mùng một. Cấu trúc tham khảo *Pháp Sự Khoa Nghi* (HT. Thích Huyền Quang soạn dịch); nguồn và trạng thái duyệt ghi ngay trong phần mềm. **Chưa phải văn sớ chính thức** — cần Phùng/thầy duyệt nội dung trước khi dùng thật.
+- **17 mẫu còn lại:** trạng thái “chờ nội dung chuẩn”, chưa mở viết sớ để tránh bịa văn sớ. Bạn có thể tự bổ sung nội dung cho các mẫu này bằng trình sửa mẫu (lưu thành bản sao riêng) khi có mẫu chuẩn.
+
+## Bản quyền (mới ở v0.3)
+
+- **Dùng thử 30 ngày đầy đủ tính năng** từ lần chạy đầu (nâng cấp từ v0.1/v0.2 cũng tính từ lần chạy v0.3 đầu tiên). Hết hạn có **5 ngày ân hạn** vẫn viết sớ được kèm nhắc mua bản quyền; sau ân hạn phần mềm **khóa viết sớ mới** nhưng vẫn **xem/in lại lịch sử, xuất dữ liệu** bình thường — kích hoạt key mới là mở lại ngay, dữ liệu không mất.
+- **Key gắn một máy tính:** mã máy (dạng `QDS-…`) hiện ở mục **Bản quyền** trong phần mềm, gửi mã này cho QuangDev khi mua. Kích hoạt offline bằng chuỗi key, file bản quyền hoặc mã QR. Gói: **3 tháng / 6 tháng / 1 năm / trọn đời**. Giá hiển thị hiện là **giá tạm** (100.000đ / 150.000đ / 200.000đ / 1.000.000đ), Phùng chốt giá bán chính thức sau và sửa được trong khu quản trị.
+- Key bị thu hồi hoặc key của máy khác sẽ bị từ chối; chuyển key sang máy mới được **một lần** (key cũ bị thu hồi), liên hệ QuangDev để chuyển.
+- Danh sách thu hồi nạp được từ file (offline) hoặc kiểm tra online qua URL cấu hình trong khu quản trị.
+
+## Khu quản trị — mật khẩu admin (mới ở v0.3)
+
+Mục **Khu quản trị** ở cuối trang, mở bằng mật khẩu admin. Tại đây Phùng: quản lý khách hàng, tạo key (chuỗi + file bản quyền + mã QR), thu hồi key, chuyển key sang máy mới một lần, xuất danh sách thu hồi ký số, đóng gói cập nhật mẫu ký số, cài đặt giá/liên hệ mua bản quyền/URL cập nhật. **Trình sửa mẫu cũng cần đăng nhập quản trị** kể từ v0.3.
+
+> **Mật khẩu admin DEV tạm của bản v0.3: `quangdev-so-dev-2026`**
+>
+> ⚠️ Đây là mật khẩu tạm của cặp khóa DEV. **Trước khi bán hoặc phát hành chính thức, bắt buộc tạo cặp khóa chính thức bằng mật khẩu thật của Phùng rồi build lại phần mềm** (xem mục “Đổi khóa trước khi bán” dưới đây). Ai biết mật khẩu DEV đều tạo được key cho bản DEV này, nên không bán/phát hành rộng rãi bản v0.3 DEV. Key và gói cập nhật ký bằng khóa DEV sẽ hết hiệu lực sau khi đổi khóa — đổi khóa trước lần bán đầu tiên.
+
+### Đổi khóa trước khi bán
+
+Trong thư mục mã nguồn, chạy:
+
+```
+go run ./cmd/keysetup -password '<mật khẩu admin thật, nên dài>' -label PRODUCTION
+```
+
+Lệnh này ghi đè `assets/public_key.txt` (khóa công khai ghim trong exe) và `assets/admin_key.enc.json` (khóa riêng mã hóa bằng mật khẩu admin). Sau đó build lại `QuangDevSo.exe`. Từ đó đăng nhập quản trị bằng mật khẩu thật; key/gói mẫu ký bằng khóa cũ không còn xác minh được.
+
+## Cập nhật thư viện mẫu online (mới ở v0.3)
+
+- Mục **Cập nhật thư viện mẫu** hiện phiên bản thư viện hiện tại và lịch sử cập nhật.
+- **Online:** bấm “Kiểm tra cập nhật online” / “Tải và nạp cập nhật online” — phần mềm tải gói từ URL đã cấu hình trong khu quản trị. **Chưa có máy chủ thật**; Phùng cần đưa file gói cập nhật lên một địa chỉ web (https) rồi dán URL vào Cài đặt quản trị. Chưa cấu hình URL thì phần mềm báo rõ, không lỗi ngầm.
+- **Offline:** “Nhập gói cập nhật từ file/USB” cho máy không mạng.
+- Gói cập nhật có **chữ ký số**: phần mềm kiểm tra chữ ký trước khi nạp, gói bị sửa/hỏng bị từ chối. Mẫu tự tạo của người dùng **không bị ghi đè**; trước khi cập nhật phần mềm tự sao lưu thư viện, bấm **“Khôi phục thư viện bản trước”** để rollback.
+- **Quy trình phát hành mẫu mới cho Phùng:** duyệt mẫu (nguồn + người duyệt + trạng thái) trong trình sửa mẫu → khu quản trị → “Đóng gói cập nhật mẫu ký số” (nhập phiên bản thư viện mới, ví dụ 1.1.0; để trống danh sách mã = đóng gói toàn bộ mẫu tự tạo) → đưa file `quangdev-so-cap-nhat-mau-<phiên bản>.json` lên máy chủ cập nhật hoặc gửi khách nhập từ file/USB. Danh sách thu hồi cũng vậy: xuất file ký số rồi đưa lên URL thu hồi hoặc gửi file.
+
+## Giới hạn đã biết
+
+- Phông Hán rút gọn (Noto Serif CJK TC, giấy phép SIL OFL) đã nhúng sẵn trong exe cho các chữ đang dùng trong mẫu/từ điển; chữ hiếm ngoài bộ rút gọn (tên riêng đặc biệt, mẫu tự thêm) sẽ dùng phông Hán sẵn trên máy (Microsoft JhengHei trên Windows).
+- In giấy vàng chữ dọc và khổ giấy tùy chỉnh qua hộp thoại in của trình duyệt; chưa kiểm chứng trên máy in/giấy vàng thật. File Word đã kiểm chứng mở được bằng LibreOffice; chưa kiểm chứng trên Microsoft Word thật.
+- Bản v0.3 dùng cặp khóa DEV + mật khẩu admin tạm (ở trên): phải đổi khóa chính thức trước khi bán. Chưa có máy chủ cập nhật/thu hồi thật — client, định dạng gói ký số và nhập file offline đã sẵn sàng, chờ Phùng chốt máy chủ và dán URL vào cài đặt.
+- 3 mẫu dùng trọn vẹn vẫn là nháp chờ duyệt, 17 mẫu chờ nội dung chuẩn; cập nhật mẫu online chỉ phát hành mẫu đã duyệt, phần mềm không tự bịa văn sớ.

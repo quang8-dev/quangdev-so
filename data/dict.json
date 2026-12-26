@@ -1,0 +1,2330 @@
+{
+ "phrases": {
+  "an giang": "安江",
+  "ba ria": "巴地",
+  "bac giang": "北江",
+  "bac lieu": "薄寮",
+  "bac ninh": "北寧",
+  "ben tre": "檳椥",
+  "binh an": "平安",
+  "binh dinh": "平定",
+  "binh duong": "平陽",
+  "binh thuan": "平順",
+  "ca mau": "金甌",
+  "can tho": "芹苴",
+  "cao bang": "高平",
+  "da nang": "峴港",
+  "dak lak": "多樂",
+  "dak nong": "得農",
+  "dien bien": "奠邊",
+  "dong nai": "同奈",
+  "dong thap": "同塔",
+  "gia dinh": "家庭",
+  "gia lai": "嘉萊",
+  "ha giang": "河江",
+  "ha nam": "河南",
+  "ha noi": "河內",
+  "ha tinh": "河靜",
+  "hai duong": "海陽",
+  "hai phong": "海防",
+  "ho chi minh": "胡志明",
+  "hoa binh": "和平",
+  "hung yen": "興安",
+  "khanh hoa": "慶和",
+  "kien giang": "堅江",
+  "kon tum": "崑嵩",
+  "lai chau": "萊州",
+  "lam dong": "林同",
+  "lang son": "諒山",
+  "lao cai": "老街",
+  "long an": "隆安",
+  "nam dinh": "南定",
+  "nghe an": "乂安",
+  "ninh binh": "寧平",
+  "ninh thuan": "寧順",
+  "phu tho": "富壽",
+  "phu yen": "富安",
+  "quang binh": "廣平",
+  "quang nam": "廣南",
+  "quang ngai": "廣義",
+  "quang ninh": "廣寧",
+  "quang tri": "廣治",
+  "sai gon": "西貢",
+  "soc trang": "朔莊",
+  "son la": "山羅",
+  "suc khoe": "健康",
+  "tay ninh": "西寧",
+  "thai binh": "太平",
+  "thai nguyen": "太原",
+  "thanh hoa": "清化",
+  "thanh pho": "城市",
+  "thi tran": "市鎮",
+  "thua thien hue": "承天順化",
+  "tien giang": "前江",
+  "tra vinh": "茶榮",
+  "tuyen quang": "宣光",
+  "viet nam": "越南",
+  "vinh long": "永隆",
+  "vinh phuc": "永福",
+  "vung tau": "頭頓",
+  "yen bai": "安沛",
+  "ben nghe": "檳藝",
+  "ben thanh": "檳城",
+  "tai gia": "家中",
+  "tai nha": "家中",
+  "tai chua": "寺中",
+  "tai den": "殿中",
+  "tai dinh": "亭中",
+  "thi xa": "市社",
+  "thanh pho ho chi minh": "胡志明市",
+  "phuong xa": "坊社",
+  "ha long": "下龍",
+  "nha trang": "芽莊",
+  "da lat": "大叻",
+  "phan thiet": "潘切",
+  "quy nhon": "歸仁",
+  "hue": "順化",
+  "vinh": "榮市",
+  "bien hoa": "邊和",
+  "thu dau mot": "土龍木",
+  "buon ma thuot": "邦美蜀",
+  "pleiku": "波來古",
+  "my tho": "美湫",
+  "rach gia": "迪石",
+  "long xuyen": "龍川",
+  "chau doc": "朱篤",
+  "sa dec": "沙瀝",
+  "cao lanh": "高嶺",
+  "ha tien": "河仙",
+  "phu quoc": "富國",
+  "con dao": "崑崙",
+  "cat ba": "吉婆",
+  "do son": "塗山",
+  "sam son": "岑山",
+  "cua lo": "爐門",
+  "dong hoi": "洞海",
+  "dong ha": "東河",
+  "hoi an": "會安",
+  "tam ky": "三岐",
+  "tuy hoa": "綏和",
+  "phan rang": "潘郎",
+  "bao loc": "保祿",
+  "di linh": "夷靈",
+  "duc trong": "德重",
+  "lam ha": "林河",
+  "tan an": "新安",
+  "my an": "美安",
+  "an lac": "安樂",
+  "phuc loc": "福祿",
+  "thoai son": "話山",
+  "tri ton": "知尊",
+  "tinh bien": "淨邊",
+  "hau giang": "後江",
+  "ben luc": "濱瀝",
+  "can duoc": "芹得",
+  "can giuoc": "芹約",
+  "duc hoa": "德和",
+  "trang bang": "莊榜",
+  "go dau": "鵝油",
+  "hoa thanh": "和成",
+  "chau thanh": "周城",
+  "tan chau": "新洲",
+  "hong ngu": "鴻御",
+  "sa rai": "沙萊",
+  "thap muoi": "十畝",
+  "lap vo": "立和",
+  "thanh binh": "清平",
+  "tam nong": "三農",
+  "phu tan": "富新",
+  "cho moi": "新市",
+  "an phu": "安富",
+  "chau phu": "周富",
+  "phu hoa": "富和"
+ },
+ "syllables": {
+  "an": "安",
+  "anh": "英",
+  "ap": "邑",
+  "bac": "北",
+  "bach": "白",
+  "bai": "沛",
+  "bao": "保",
+  "ben": "檳",
+  "bien": "邊",
+  "binh": "平",
+  "bui": "裴",
+  "ca": "金",
+  "cai": "街",
+  "can": "芹",
+  "cao": "高",
+  "cau": "橋",
+  "chau": "州",
+  "chien": "戰",
+  "cho": "市",
+  "chu": "朱",
+  "cong": "公",
+  "cuc": "菊",
+  "cuong": "強",
+  "dak": "多",
+  "dan": "民",
+  "dang": "鄧",
+  "dao": "島",
+  "dat": "達",
+  "dien": "田",
+  "dinh": "定",
+  "do": "杜",
+  "doan": "團",
+  "doi": "隊",
+  "dong": "東",
+  "duc": "德",
+  "dung": "勇",
+  "duoi": "下",
+  "duong": "路",
+  "duy": "維",
+  "duyen": "緣",
+  "gia": "嘉",
+  "giang": "江",
+  "ha": "何",
+  "hai": "海",
+  "hanh": "幸",
+  "hau": "後",
+  "hem": "巷",
+  "hieu": "孝",
+  "ho": "湖",
+  "hoa": "華",
+  "hoang": "黃",
+  "hong": "紅",
+  "hop": "合",
+  "hue": "順化",
+  "hung": "雄",
+  "huong": "香",
+  "huyen": "縣",
+  "huynh": "黃",
+  "ket": "結",
+  "khang": "康",
+  "khanh": "慶",
+  "khoa": "科",
+  "khu": "區",
+  "khuat": "屈",
+  "kien": "堅",
+  "kim": "金",
+  "kon": "崑",
+  "ky": "奇",
+  "lai": "萊",
+  "lak": "樂",
+  "lam": "林",
+  "lan": "蘭",
+  "lang": "諒",
+  "lao": "老",
+  "le": "黎",
+  "lieu": "寮",
+  "linh": "靈",
+  "loc": "祿",
+  "loi": "雷",
+  "long": "隆",
+  "luong": "梁",
+  "luu": "劉",
+  "ly": "李",
+  "mac": "莫",
+  "mai": "梅",
+  "mau": "甌",
+  "minh": "明",
+  "moc": "木",
+  "nam": "南",
+  "ngach": "巷",
+  "ngai": "義",
+  "nghia": "義",
+  "nghiem": "嚴",
+  "ngo": "吳",
+  "ngoai": "外",
+  "ngoc": "玉",
+  "nguyen": "阮",
+  "nguyet": "月",
+  "nha": "家",
+  "nhan": "仁",
+  "nhat": "日",
+  "nhung": "絨",
+  "ninh": "寧",
+  "nong": "農",
+  "ong": "翁",
+  "pham": "范",
+  "phan": "潘",
+  "phat": "佛",
+  "pho": "街",
+  "phong": "風",
+  "phu": "富",
+  "phuc": "福",
+  "phung": "馮",
+  "phuoc": "福",
+  "phuong": "芳",
+  "quach": "郭",
+  "quan": "郡",
+  "quang": "光",
+  "quoc": "國",
+  "quy": "貴",
+  "quyen": "娟",
+  "sang": "創",
+  "sau": "後",
+  "sen": "蓮",
+  "so": "號",
+  "soc": "朔",
+  "son": "山",
+  "song": "河",
+  "suong": "霜",
+  "ta": "謝",
+  "tai": "財",
+  "tam": "心",
+  "tang": "曾",
+  "tay": "西",
+  "thach": "石",
+  "thai": "蔡",
+  "thang": "勝",
+  "thanh": "清",
+  "thao": "草",
+  "thap": "塔",
+  "thi": "氏",
+  "thinh": "盛",
+  "tho": "壽",
+  "thon": "村",
+  "thu": "秋",
+  "thuan": "順",
+  "thuong": "商",
+  "thuy": "水",
+  "tien": "進",
+  "tin": "信",
+  "tinh": "省",
+  "to": "蘇",
+  "tra": "茶",
+  "tran": "陳",
+  "trang": "莊",
+  "tre": "椥",
+  "tren": "上",
+  "tri": "治",
+  "trieu": "趙",
+  "trinh": "鄭",
+  "trong": "中",
+  "truc": "竹",
+  "trung": "忠",
+  "truoc": "前",
+  "truong": "張",
+  "tuan": "俊",
+  "tum": "嵩",
+  "tung": "松",
+  "tuyen": "宣",
+  "tuyet": "雪",
+  "uyen": "鴛",
+  "van": "文",
+  "ve": "衛",
+  "vinh": "永",
+  "vo": "武",
+  "vu": "武",
+  "xa": "社",
+  "xom": "村",
+  "xuan": "春",
+  "yen": "安",
+  "yeu": "愛",
+  "ai": "愛",
+  "am": "庵",
+  "bang": "邦",
+  "bich": "碧",
+  "bieu": "表",
+  "bin": "彬",
+  "cam": "錦",
+  "canh": "庚",
+  "cat": "吉",
+  "cham": "簪",
+  "chan": "真",
+  "chanh": "正",
+  "chi": "芝",
+  "chieu": "昭",
+  "chinh": "政",
+  "chuc": "職",
+  "chung": "鍾",
+  "chuong": "章",
+  "co": "古",
+  "con": "崑",
+  "cu": "瞿",
+  "cung": "宮",
+  "cuu": "九",
+  "dai": "大",
+  "dam": "譚",
+  "dau": "斗",
+  "diem": "艷",
+  "diep": "葉",
+  "dieu": "妙",
+  "giai": "佳",
+  "giam": "監",
+  "gian": "簡",
+  "giao": "交",
+  "gioi": "戒",
+  "hach": "赫",
+  "ham": "咸",
+  "han": "韓",
+  "hang": "姮",
+  "hao": "豪",
+  "hap": "合",
+  "hien": "賢",
+  "hiep": "協",
+  "hinh": "形",
+  "hoai": "懷",
+  "hoan": "歡",
+  "hoc": "學",
+  "hoi": "會",
+  "hu": "胡",
+  "huu": "友",
+  "huy": "輝",
+  "ich": "益",
+  "kha": "可",
+  "khai": "開",
+  "kham": "欽",
+  "khao": "考",
+  "khe": "溪",
+  "khiem": "謙",
+  "khiet": "潔",
+  "khieu": "曉",
+  "khoi": "魁",
+  "khue": "奎",
+  "khuyen": "勸",
+  "khuong": "姜",
+  "kiep": "劫",
+  "kiet": "傑",
+  "kieu": "嬌",
+  "kinh": "京",
+  "lac": "樂",
+  "lanh": "嶺",
+  "lap": "立",
+  "lenh": "令",
+  "lien": "蓮",
+  "liet": "烈",
+  "lo": "盧",
+  "lu": "呂",
+  "luan": "倫",
+  "luat": "律",
+  "luc": "陸",
+  "lung": "隆",
+  "luyen": "戀",
+  "ma": "馬",
+  "mach": "脈",
+  "man": "滿",
+  "manh": "孟",
+  "mao": "卯",
+  "mat": "密",
+  "me": "米",
+  "mo": "莫",
+  "mong": "夢",
+  "muc": "穆",
+  "mui": "未",
+  "my": "美",
+  "na": "那",
+  "nan": "難",
+  "nang": "能",
+  "nao": "腦",
+  "ngan": "銀",
+  "ngat": "訖",
+  "nghe": "藝",
+  "nghi": "儀",
+  "nghien": "研",
+  "nghiep": "業",
+  "nghich": "逆",
+  "ngon": "言",
+  "ngu": "愚",
+  "nguc": "獄",
+  "nhac": "樂",
+  "nhai": "涯",
+  "nham": "壬",
+  "nhap": "入",
+  "nhau": "饒",
+  "nhe": "輕",
+  "nhi": "兒",
+  "nhiem": "任",
+  "nhien": "然",
+  "nhiet": "熱",
+  "nhin": "忍",
+  "nho": "儒",
+  "nhu": "如",
+  "nhuan": "潤",
+  "nhuc": "肉",
+  "nhuoc": "弱",
+  "nhuong": "讓",
+  "nien": "年",
+  "niem": "念",
+  "no": "奴",
+  "noi": "內",
+  "nu": "女",
+  "oanh": "鶯",
+  "oc": "屋",
+  "on": "溫",
+  "pha": "破",
+  "phai": "派",
+  "phap": "法",
+  "phe": "批",
+  "phi": "飛",
+  "phien": "番",
+  "phiet": "撇",
+  "phieu": "漂",
+  "phut": "分",
+  "quai": "怪",
+  "quat": "刮",
+  "que": "桂",
+  "qui": "歸",
+  "quyet": "決",
+  "quynh": "瓊",
+  "ra": "羅",
+  "rach": "瀝",
+  "ran": "蘭",
+  "rang": "朗",
+  "rao": "繞",
+  "rat": "辣",
+  "ray": "籟",
+  "re": "禮",
+  "ren": "仁",
+  "reo": "嘹",
+  "ret": "冽",
+  "ri": "里",
+  "ria": "哩",
+  "rich": "歷",
+  "riet": "滅",
+  "rinh": "靈",
+  "ro": "盧",
+  "roc": "祿",
+  "roi": "雷",
+  "rom": "藻",
+  "ron": "論",
+  "rong": "龍",
+  "rot": "落",
+  "ru": "如",
+  "ruc": "燭",
+  "rui": "銳",
+  "rum": "林",
+  "run": "潤",
+  "rung": "林",
+  "ruoc": "迎",
+  "ruoi": "蚊",
+  "ruom": "染",
+  "ruong": "田",
+  "ruot": "腸",
+  "sa": "沙",
+  "sac": "色",
+  "sach": "冊",
+  "sai": "才",
+  "sam": "參",
+  "san": "產",
+  "sanh": "生",
+  "sao": "星",
+  "sap": "插",
+  "sat": "殺",
+  "se": "細",
+  "sem": "審",
+  "seo": "削",
+  "sep": "摺",
+  "set": "雷",
+  "si": "士",
+  "sich": "錫",
+  "siem": "諂",
+  "sien": "仙",
+  "siet": "絏",
+  "sieu": "超",
+  "sim": "心",
+  "sinh": "生",
+  "soi": "石",
+  "som": "早",
+  "sot": "熱",
+  "su": "師",
+  "sua": "修",
+  "suc": "力",
+  "sui": "衰",
+  "sum": "森",
+  "sun": "損",
+  "sung": "崇",
+  "suoi": "溪",
+  "suon": "肋",
+  "sup": "塌",
+  "suu": "丑",
+  "tac": "作",
+  "tach": "拆",
+  "tan": "新",
+  "tanh": "性",
+  "tao": "曹",
+  "tap": "集",
+  "tat": "悉",
+  "tau": "奏",
+  "te": "祭",
+  "tec": "席",
+  "tem": "印",
+  "tep": "疊",
+  "tet": "節",
+  "tha": "他",
+  "thac": "拓",
+  "tham": "探",
+  "than": "神",
+  "that": "失",
+  "thau": "透",
+  "thay": "師",
+  "the": "世",
+  "them": "添",
+  "then": "天",
+  "theo": "隨",
+  "thep": "鋼",
+  "thet": "誓",
+  "thia": "匙",
+  "thich": "釋",
+  "thiem": "添",
+  "thien": "天",
+  "thiep": "帖",
+  "thiet": "鐵",
+  "thieu": "少",
+  "thim": "嬸",
+  "thin": "辰",
+  "thip": "十",
+  "thiu": "燒",
+  "thoa": "妥",
+  "thoai": "退",
+  "thoan": "喘",
+  "thoat": "脫",
+  "thoc": "穀",
+  "thoi": "時",
+  "thom": "香",
+  "thong": "通",
+  "thop": "攝",
+  "thot": "突",
+  "thua": "承",
+  "thuat": "術",
+  "thuc": "淑",
+  "thue": "稅",
+  "thui": "推",
+  "thum": "收",
+  "thun": "縮",
+  "thung": "桶",
+  "thuoc": "藥",
+  "thuom": "染",
+  "thuon": "長",
+  "thuot": "脫",
+  "thup": "收",
+  "thut": "縮",
+  "thuyen": "船",
+  "thuyet": "說",
+  "ti": "司",
+  "tia": "絲",
+  "tich": "積",
+  "tiec": "惜",
+  "tiem": "店",
+  "tieng": "聲",
+  "tiep": "接",
+  "tiet": "節",
+  "tieu": "小",
+  "tim": "心",
+  "toa": "座",
+  "toai": "碎",
+  "toan": "全",
+  "toc": "族",
+  "toe": "綻",
+  "toi": "最",
+  "ton": "孫",
+  "tong": "宋",
+  "top": "撮",
+  "tot": "好",
+  "tou": "奏",
+  "trac": "卓",
+  "trach": "宅",
+  "trai": "齋",
+  "tram": "沉",
+  "tranh": "爭",
+  "trao": "潮",
+  "trap": "插",
+  "trat": "紮",
+  "trep": "疊",
+  "tret": "塗",
+  "tria": "哩",
+  "trich": "摘",
+  "triec": "哲",
+  "triem": "瞻",
+  "trien": "展",
+  "triet": "哲",
+  "trit": "秩",
+  "tro": "助",
+  "troc": "捉",
+  "troi": "天",
+  "trom": "盜",
+  "tron": "圓",
+  "trop": "撮",
+  "trot": "滑",
+  "tru": "朱",
+  "trua": "午",
+  "trui": "鎚",
+  "trum": "罩",
+  "trun": "中",
+  "truot": "滑",
+  "trup": "罩",
+  "trut": "倒",
+  "truy": "追",
+  "truyen": "傳",
+  "truyet": "啜",
+  "tu": "修",
+  "tua": "似",
+  "tuat": "戌",
+  "tuc": "俗",
+  "tue": "慧",
+  "tui": "袋",
+  "tun": "屯",
+  "tuoi": "歲",
+  "tuom": "染",
+  "tuon": "湧",
+  "tuong": "相",
+  "tuot": "脫",
+  "tup": "舍",
+  "tuy": "隨",
+  "ty": "子",
+  "ua": "愛",
+  "uc": "鬱",
+  "ue": "穢",
+  "ui": "慰",
+  "um": "擁",
+  "un": "擁",
+  "ung": "應",
+  "uo": "憂",
+  "uoc": "約",
+  "uoi": "懶",
+  "uom": "擁",
+  "uon": "彎",
+  "uong": "央",
+  "uop": "漬",
+  "uot": "濕",
+  "up": "伏",
+  "ut": "幼",
+  "uy": "威",
+  "uyet": "穴",
+  "va": "和",
+  "vac": "扛",
+  "vach": "壁",
+  "vang": "黃",
+  "vanh": "環",
+  "vao": "入",
+  "vap": "撞",
+  "vat": "物",
+  "vay": "圍",
+  "vec": "畫",
+  "vem": "簾",
+  "ven": "邊",
+  "veo": "捏",
+  "vet": "痕",
+  "vi": "為",
+  "viec": "事",
+  "vien": "員",
+  "viet": "越",
+  "vieu": "繆",
+  "vin": "援",
+  "voc": "殼",
+  "vom": "穹",
+  "vong": "望",
+  "vua": "王",
+  "vuc": "域",
+  "vun": "培",
+  "vung": "域",
+  "vuon": "園",
+  "vuong": "王",
+  "vuot": "越",
+  "xanh": "青",
+  "xe": "車",
+  "xuyen": "川"
+ },
+ "alternatives": {
+  "thanh": [
+   {
+    "han": "清",
+    "nghia": "trong sạch, thanh liêm"
+   },
+   {
+    "han": "青",
+    "nghia": "xanh, tuổi trẻ"
+   },
+   {
+    "han": "誠",
+    "nghia": "thành thật, chí thành"
+   },
+   {
+    "han": "成",
+    "nghia": "thành tựu, nên việc"
+   },
+   {
+    "han": "聲",
+    "nghia": "tiếng, danh tiếng"
+   }
+  ],
+  "hoa": [
+   {
+    "han": "華",
+    "nghia": "hoa lệ, tinh hoa (họ/tên)"
+   },
+   {
+    "han": "花",
+    "nghia": "bông hoa"
+   },
+   {
+    "han": "和",
+    "nghia": "hòa thuận"
+   },
+   {
+    "han": "化",
+    "nghia": "biến hóa, giáo hóa"
+   },
+   {
+    "han": "火",
+    "nghia": "lửa"
+   }
+  ],
+  "an": [
+   {
+    "han": "安",
+    "nghia": "bình an, yên ổn"
+   },
+   {
+    "han": "恩",
+    "nghia": "ân đức, ơn nghĩa"
+   },
+   {
+    "han": "鞍",
+    "nghia": "yên ngựa"
+   }
+  ],
+  "anh": [
+   {
+    "han": "英",
+    "nghia": "anh tài, tinh anh"
+   },
+   {
+    "han": "櫻",
+    "nghia": "hoa anh đào"
+   },
+   {
+    "han": "影",
+    "nghia": "hình bóng"
+   },
+   {
+    "han": "映",
+    "nghia": "chiếu sáng"
+   }
+  ],
+  "bao": [
+   {
+    "han": "保",
+    "nghia": "bảo vệ, giữ gìn"
+   },
+   {
+    "han": "寶",
+    "nghia": "báu vật, quý báu"
+   },
+   {
+    "han": "報",
+    "nghia": "báo đáp, thông báo"
+   },
+   {
+    "han": "包",
+    "nghia": "bao bọc"
+   }
+  ],
+  "binh": [
+   {
+    "han": "平",
+    "nghia": "bình an, bằng phẳng"
+   },
+   {
+    "han": "兵",
+    "nghia": "binh lính"
+   },
+   {
+    "han": "丙",
+    "nghia": "can Bính"
+   },
+   {
+    "han": "屏",
+    "nghia": "bình phong"
+   }
+  ],
+  "chau": [
+   {
+    "han": "州",
+    "nghia": "châu, vùng đất"
+   },
+   {
+    "han": "珠",
+    "nghia": "ngọc châu"
+   },
+   {
+    "han": "周",
+    "nghia": "họ Chu, chu toàn"
+   },
+   {
+    "han": "舟",
+    "nghia": "thuyền"
+   }
+  ],
+  "cuong": [
+   {
+    "han": "強",
+    "nghia": "mạnh mẽ"
+   },
+   {
+    "han": "剛",
+    "nghia": "cứng cỏi, cương trực"
+   },
+   {
+    "han": "綱",
+    "nghia": "giềng mối, kỷ cương"
+   },
+   {
+    "han": "姜",
+    "nghia": "họ Khương"
+   }
+  ],
+  "dat": [
+   {
+    "han": "達",
+    "nghia": "đạt thành, thông đạt"
+   },
+   {
+    "han": "撻",
+    "nghia": "đánh, thúc giục"
+   }
+  ],
+  "duc": [
+   {
+    "han": "德",
+    "nghia": "đức hạnh"
+   },
+   {
+    "han": "育",
+    "nghia": "nuôi dưỡng, giáo dục"
+   },
+   {
+    "han": "督",
+    "nghia": "đốc thúc, giám sát"
+   }
+  ],
+  "dung": [
+   {
+    "han": "勇",
+    "nghia": "dũng cảm"
+   },
+   {
+    "han": "容",
+    "nghia": "dung mạo, bao dung"
+   },
+   {
+    "han": "融",
+    "nghia": "hòa hợp, dung hòa"
+   },
+   {
+    "han": "用",
+    "nghia": "dùng, hữu dụng"
+   }
+  ],
+  "duy": [
+   {
+    "han": "維",
+    "nghia": "gìn giữ, duy trì"
+   },
+   {
+    "han": "唯",
+    "nghia": "chỉ một, duy nhất"
+   },
+   {
+    "han": "惟",
+    "nghia": "suy nghĩ, chỉ"
+   }
+  ],
+  "duyen": [
+   {
+    "han": "緣",
+    "nghia": "duyên phận"
+   },
+   {
+    "han": "娟",
+    "nghia": "xinh đẹp (tên nữ)"
+   },
+   {
+    "han": "沿",
+    "nghia": "dọc theo"
+   }
+  ],
+  "gia": [
+   {
+    "han": "嘉",
+    "nghia": "tốt đẹp, khen ngợi"
+   },
+   {
+    "han": "家",
+    "nghia": "gia đình, nhà"
+   },
+   {
+    "han": "加",
+    "nghia": "thêm vào"
+   },
+   {
+    "han": "佳",
+    "nghia": "đẹp, tốt lành"
+   }
+  ],
+  "giang": [
+   {
+    "han": "江",
+    "nghia": "sông lớn"
+   },
+   {
+    "han": "姜",
+    "nghia": "họ Khương, gừng"
+   },
+   {
+    "han": "講",
+    "nghia": "giảng giải"
+   }
+  ],
+  "ha": [
+   {
+    "han": "何",
+    "nghia": "họ Hà"
+   },
+   {
+    "han": "河",
+    "nghia": "sông"
+   },
+   {
+    "han": "夏",
+    "nghia": "mùa hè"
+   },
+   {
+    "han": "賀",
+    "nghia": "chúc mừng"
+   }
+  ],
+  "hai": [
+   {
+    "han": "海",
+    "nghia": "biển"
+   },
+   {
+    "han": "亥",
+    "nghia": "chi Hợi"
+   },
+   {
+    "han": "害",
+    "nghia": "hại (tránh dùng cho tên)"
+   }
+  ],
+  "hanh": [
+   {
+    "han": "幸",
+    "nghia": "may mắn, hạnh phúc"
+   },
+   {
+    "han": "行",
+    "nghia": "hành động, đi"
+   },
+   {
+    "han": "杏",
+    "nghia": "hoa hạnh"
+   },
+   {
+    "han": "衡",
+    "nghia": "cân bằng"
+   }
+  ],
+  "hieu": [
+   {
+    "han": "孝",
+    "nghia": "hiếu thảo"
+   },
+   {
+    "han": "曉",
+    "nghia": "hiểu rõ, rạng sáng"
+   },
+   {
+    "han": "效",
+    "nghia": "hiệu quả"
+   },
+   {
+    "han": "校",
+    "nghia": "trường học"
+   }
+  ],
+  "hoang": [
+   {
+    "han": "黃",
+    "nghia": "họ Hoàng, màu vàng"
+   },
+   {
+    "han": "皇",
+    "nghia": "hoàng đế, huy hoàng"
+   },
+   {
+    "han": "荒",
+    "nghia": "hoang vắng"
+   }
+  ],
+  "hong": [
+   {
+    "han": "紅",
+    "nghia": "màu hồng/đỏ"
+   },
+   {
+    "han": "洪",
+    "nghia": "họ Hồng, lớn lao"
+   },
+   {
+    "han": "鴻",
+    "nghia": "chim hồng, lớn"
+   }
+  ],
+  "hung": [
+   {
+    "han": "雄",
+    "nghia": "anh hùng, mạnh"
+   },
+   {
+    "han": "興",
+    "nghia": "hưng thịnh, khởi phát"
+   },
+   {
+    "han": "熊",
+    "nghia": "gấu (họ)"
+   }
+  ],
+  "huong": [
+   {
+    "han": "香",
+    "nghia": "hương thơm"
+   },
+   {
+    "han": "鄉",
+    "nghia": "quê hương, làng"
+   },
+   {
+    "han": "向",
+    "nghia": "hướng về"
+   },
+   {
+    "han": "享",
+    "nghia": "hưởng, thụ hưởng"
+   }
+  ],
+  "khanh": [
+   {
+    "han": "慶",
+    "nghia": "khánh hỷ, chúc mừng"
+   },
+   {
+    "han": "卿",
+    "nghia": "khanh tướng"
+   },
+   {
+    "han": "磬",
+    "nghia": "khánh đá (nhạc khí)"
+   }
+  ],
+  "khoa": [
+   {
+    "han": "科",
+    "nghia": "khoa học, khoa bảng"
+   },
+   {
+    "han": "誇",
+    "nghia": "khen ngợi"
+   }
+  ],
+  "kien": [
+   {
+    "han": "堅",
+    "nghia": "kiên định, bền vững"
+   },
+   {
+    "han": "建",
+    "nghia": "xây dựng, kiến lập"
+   },
+   {
+    "han": "乾",
+    "nghia": "trời, quẻ Càn"
+   }
+  ],
+  "kim": [
+   {
+    "han": "金",
+    "nghia": "vàng, kim loại"
+   },
+   {
+    "han": "今",
+    "nghia": "hiện nay"
+   }
+  ],
+  "lam": [
+   {
+    "han": "林",
+    "nghia": "họ Lâm, rừng"
+   },
+   {
+    "han": "藍",
+    "nghia": "màu lam"
+   },
+   {
+    "han": "嵐",
+    "nghia": "sương núi"
+   }
+  ],
+  "lan": [
+   {
+    "han": "蘭",
+    "nghia": "hoa lan"
+   },
+   {
+    "han": "瀾",
+    "nghia": "sóng lớn"
+   },
+   {
+    "han": "欄",
+    "nghia": "lan can"
+   }
+  ],
+  "le": [
+   {
+    "han": "黎",
+    "nghia": "họ Lê"
+   },
+   {
+    "han": "禮",
+    "nghia": "lễ nghi, lễ phép"
+   },
+   {
+    "han": "麗",
+    "nghia": "xinh đẹp, mỹ lệ"
+   },
+   {
+    "han": "梨",
+    "nghia": "quả lê"
+   }
+  ],
+  "linh": [
+   {
+    "han": "靈",
+    "nghia": "linh thiêng, linh hoạt"
+   },
+   {
+    "han": "玲",
+    "nghia": "lung linh (tên nữ)"
+   },
+   {
+    "han": "嶺",
+    "nghia": "đỉnh núi"
+   },
+   {
+    "han": "鈴",
+    "nghia": "chuông nhỏ"
+   }
+  ],
+  "loc": [
+   {
+    "han": "祿",
+    "nghia": "lộc, phúc lộc"
+   },
+   {
+    "han": "鹿",
+    "nghia": "con nai"
+   },
+   {
+    "han": "錄",
+    "nghia": "ghi chép"
+   }
+  ],
+  "long": [
+   {
+    "han": "隆",
+    "nghia": "hưng thịnh, long trọng"
+   },
+   {
+    "han": "龍",
+    "nghia": "con rồng"
+   },
+   {
+    "han": "朗",
+    "nghia": "sáng sủa, trong trẻo"
+   }
+  ],
+  "luong": [
+   {
+    "han": "梁",
+    "nghia": "họ Lương, xà nhà"
+   },
+   {
+    "han": "良",
+    "nghia": "lương thiện, tốt"
+   },
+   {
+    "han": "涼",
+    "nghia": "mát mẻ"
+   }
+  ],
+  "minh": [
+   {
+    "han": "明",
+    "nghia": "sáng suốt, minh bạch"
+   },
+   {
+    "han": "銘",
+    "nghia": "ghi khắc, minh ghi"
+   },
+   {
+    "han": "鳴",
+    "nghia": "tiếng kêu, vang danh"
+   }
+  ],
+  "nam": [
+   {
+    "han": "南",
+    "nghia": "phương nam"
+   },
+   {
+    "han": "男",
+    "nghia": "con trai, nam giới"
+   },
+   {
+    "han": "楠",
+    "nghia": "gỗ nam (quý)"
+   }
+  ],
+  "ngoc": [
+   {
+    "han": "玉",
+    "nghia": "ngọc quý"
+   },
+   {
+    "han": "獄",
+    "nghia": "ngục tù (tránh dùng cho tên)"
+   }
+  ],
+  "nhan": [
+   {
+    "han": "仁",
+    "nghia": "nhân ái, nhân đức"
+   },
+   {
+    "han": "人",
+    "nghia": "con người"
+   },
+   {
+    "han": "顏",
+    "nghia": "dung nhan, họ Nhan"
+   },
+   {
+    "han": "眼",
+    "nghia": "con mắt"
+   }
+  ],
+  "nhat": [
+   {
+    "han": "日",
+    "nghia": "mặt trời, ngày"
+   },
+   {
+    "han": "一",
+    "nghia": "một, nhất"
+   },
+   {
+    "han": "壹",
+    "nghia": "một (chữ dùng trong văn khế)"
+   }
+  ],
+  "phuong": [
+   {
+    "han": "芳",
+    "nghia": "hương thơm, phương danh"
+   },
+   {
+    "han": "方",
+    "nghia": "phương hướng, họ Phương"
+   },
+   {
+    "han": "鳳",
+    "nghia": "chim phượng"
+   },
+   {
+    "han": "凰",
+    "nghia": "hoàng (phượng cái)"
+   },
+   {
+    "han": "坊",
+    "nghia": "phường (địa chỉ)"
+   }
+  ],
+  "quang": [
+   {
+    "han": "光",
+    "nghia": "ánh sáng, quang vinh"
+   },
+   {
+    "han": "廣",
+    "nghia": "rộng lớn"
+   },
+   {
+    "han": "匡",
+    "nghia": "phò tá, chỉnh đốn"
+   }
+  ],
+  "quoc": [
+   {
+    "han": "國",
+    "nghia": "quốc gia, đất nước"
+   },
+   {
+    "han": "菊",
+    "nghia": "hoa cúc"
+   }
+  ],
+  "son": [
+   {
+    "han": "山",
+    "nghia": "núi"
+   },
+   {
+    "han": "孫",
+    "nghia": "họ Tôn, cháu"
+   },
+   {
+    "han": "珊",
+    "nghia": "san hô (tên nữ)"
+   }
+  ],
+  "tai": [
+   {
+    "han": "財",
+    "nghia": "tài lộc, tiền tài"
+   },
+   {
+    "han": "才",
+    "nghia": "tài năng"
+   },
+   {
+    "han": "載",
+    "nghia": "chở, ghi chép"
+   }
+  ],
+  "tam": [
+   {
+    "han": "心",
+    "nghia": "tâm, trái tim"
+   },
+   {
+    "han": "三",
+    "nghia": "ba"
+   },
+   {
+    "han": "參",
+    "nghia": "tham dự, sâm"
+   }
+  ],
+  "thang": [
+   {
+    "han": "勝",
+    "nghia": "thắng lợi"
+   },
+   {
+    "han": "升",
+    "nghia": "thăng tiến, lên cao"
+   },
+   {
+    "han": "湯",
+    "nghia": "họ Thang, nước nóng"
+   }
+  ],
+  "thao": [
+   {
+    "han": "草",
+    "nghia": "cỏ, thảo mộc"
+   },
+   {
+    "han": "滔",
+    "nghia": "sóng lớn"
+   },
+   {
+    "han": "韜",
+    "nghia": "thao lược, mưu lược"
+   }
+  ],
+  "thi": [
+   {
+    "han": "氏",
+    "nghia": "thị (họ, đệm nữ)"
+   },
+   {
+    "han": "詩",
+    "nghia": "thơ ca"
+   },
+   {
+    "han": "施",
+    "nghia": "bố thí, thi hành"
+   }
+  ],
+  "thinh": [
+   {
+    "han": "盛",
+    "nghia": "thịnh vượng"
+   },
+   {
+    "han": "誠",
+    "nghia": "thành thật"
+   },
+   {
+    "han": "聲",
+    "nghia": "tiếng, danh tiếng"
+   }
+  ],
+  "tho": [
+   {
+    "han": "壽",
+    "nghia": "thọ, sống lâu"
+   },
+   {
+    "han": "土",
+    "nghia": "đất, thổ địa"
+   },
+   {
+    "han": "兔",
+    "nghia": "con thỏ"
+   }
+  ],
+  "thu": [
+   {
+    "han": "秋",
+    "nghia": "mùa thu"
+   },
+   {
+    "han": "書",
+    "nghia": "sách, thư văn"
+   },
+   {
+    "han": "收",
+    "nghia": "thu nhận, gặt hái"
+   }
+  ],
+  "thuan": [
+   {
+    "han": "順",
+    "nghia": "thuận hòa, thuận lợi"
+   },
+   {
+    "han": "淳",
+    "nghia": "thuần hậu"
+   },
+   {
+    "han": "醇",
+    "nghia": "thuần khiết"
+   }
+  ],
+  "thuy": [
+   {
+    "han": "水",
+    "nghia": "nước"
+   },
+   {
+    "han": "翠",
+    "nghia": "xanh biếc, ngọc thúy"
+   },
+   {
+    "han": "瑞",
+    "nghia": "điềm lành, thụy tường"
+   }
+  ],
+  "tien": [
+   {
+    "han": "進",
+    "nghia": "tiến lên, tiến bộ"
+   },
+   {
+    "han": "仙",
+    "nghia": "tiên, thần tiên"
+   },
+   {
+    "han": "錢",
+    "nghia": "tiền, họ Tiền"
+   },
+   {
+    "han": "前",
+    "nghia": "phía trước, tiền nhân"
+   }
+  ],
+  "trang": [
+   {
+    "han": "莊",
+    "nghia": "trang nghiêm, thôn trang"
+   },
+   {
+    "han": "妝",
+    "nghia": "trang điểm"
+   },
+   {
+    "han": "壯",
+    "nghia": "tráng kiện, mạnh khỏe"
+   }
+  ],
+  "tri": [
+   {
+    "han": "智",
+    "nghia": "trí tuệ"
+   },
+   {
+    "han": "治",
+    "nghia": "trị vì, cai trị"
+   },
+   {
+    "han": "志",
+    "nghia": "chí hướng, ý chí"
+   },
+   {
+    "han": "致",
+    "nghia": "đạt tới, gửi tới"
+   }
+  ],
+  "trung": [
+   {
+    "han": "忠",
+    "nghia": "trung thành"
+   },
+   {
+    "han": "中",
+    "nghia": "ở giữa, trung tâm"
+   },
+   {
+    "han": "鍾",
+    "nghia": "chuông, họ Chung"
+   }
+  ],
+  "tuan": [
+   {
+    "han": "俊",
+    "nghia": "tuấn tú, tài giỏi"
+   },
+   {
+    "han": "峻",
+    "nghia": "cao lớn, nghiêm khắc"
+   },
+   {
+    "han": "旬",
+    "nghia": "tuần (mười ngày)"
+   }
+  ],
+  "tung": [
+   {
+    "han": "松",
+    "nghia": "cây tùng"
+   },
+   {
+    "han": "從",
+    "nghia": "theo, tòng"
+   },
+   {
+    "han": "頌",
+    "nghia": "ca tụng"
+   }
+  ],
+  "van": [
+   {
+    "han": "文",
+    "nghia": "văn chương, văn hóa"
+   },
+   {
+    "han": "雲",
+    "nghia": "mây"
+   },
+   {
+    "han": "萬",
+    "nghia": "vạn, muôn"
+   }
+  ],
+  "vinh": [
+   {
+    "han": "永",
+    "nghia": "vĩnh cửu, lâu dài"
+   },
+   {
+    "han": "榮",
+    "nghia": "vinh quang, vinh hiển"
+   },
+   {
+    "han": "詠",
+    "nghia": "vịnh thơ, ca vịnh"
+   }
+  ],
+  "vu": [
+   {
+    "han": "武",
+    "nghia": "họ Vũ/Võ, võ nghiệp"
+   },
+   {
+    "han": "宇",
+    "nghia": "vũ trụ, mái nhà"
+   },
+   {
+    "han": "雨",
+    "nghia": "mưa"
+   },
+   {
+    "han": "羽",
+    "nghia": "lông vũ"
+   }
+  ],
+  "xuan": [
+   {
+    "han": "春",
+    "nghia": "mùa xuân"
+   },
+   {
+    "han": "宣",
+    "nghia": "tuyên dương, tuyên bố"
+   },
+   {
+    "han": "璇",
+    "nghia": "ngọc tuyền (tên nữ)"
+   }
+  ],
+  "yen": [
+   {
+    "han": "安",
+    "nghia": "yên ổn, bình an"
+   },
+   {
+    "han": "燕",
+    "nghia": "chim én, họ Yên"
+   },
+   {
+    "han": "煙",
+    "nghia": "khói"
+   }
+  ],
+  "khang": [
+   {
+    "han": "康",
+    "nghia": "khang kiện, khỏe mạnh"
+   },
+   {
+    "han": "慷",
+    "nghia": "khảng khái"
+   }
+  ],
+  "phuc": [
+   {
+    "han": "福",
+    "nghia": "phúc đức, hạnh phúc"
+   },
+   {
+    "han": "複",
+    "nghia": "lặp lại, phức tạp"
+   },
+   {
+    "han": "馥",
+    "nghia": "hương thơm nồng"
+   }
+  ],
+  "quy": [
+   {
+    "han": "貴",
+    "nghia": "quý giá, phú quý"
+   },
+   {
+    "han": "龜",
+    "nghia": "con rùa (linh vật)"
+   },
+   {
+    "han": "季",
+    "nghia": "mùa, quý (thời gian)"
+   }
+  ],
+  "quyen": [
+   {
+    "han": "娟",
+    "nghia": "xinh đẹp (tên nữ)"
+   },
+   {
+    "han": "權",
+    "nghia": "quyền lực, quyền hạn"
+   },
+   {
+    "han": "卷",
+    "nghia": "cuốn, quyển sách"
+   }
+  ],
+  "sang": [
+   {
+    "han": "創",
+    "nghia": "sáng tạo, khởi đầu"
+   },
+   {
+    "han": "爽",
+    "nghia": "sảng khoái, sáng rõ"
+   },
+   {
+    "han": "桑",
+    "nghia": "cây dâu"
+   }
+  ],
+  "thien": [
+   {
+    "han": "天",
+    "nghia": "trời, thiên nhiên"
+   },
+   {
+    "han": "善",
+    "nghia": "thiện lương, tốt lành"
+   },
+   {
+    "han": "禪",
+    "nghia": "thiền định"
+   },
+   {
+    "han": "千",
+    "nghia": "nghìn"
+   }
+  ],
+  "huyen": [
+   {
+    "han": "玄",
+    "nghia": "huyền diệu, sâu xa"
+   },
+   {
+    "han": "縣",
+    "nghia": "huyện (địa chỉ)"
+   },
+   {
+    "han": "賢",
+    "nghia": "hiền đức"
+   }
+  ],
+  "dinh": [
+   {
+    "han": "定",
+    "nghia": "định, yên định"
+   },
+   {
+    "han": "丁",
+    "nghia": "họ Đinh, can Đinh"
+   },
+   {
+    "han": "廷",
+    "nghia": "triều đình"
+   },
+   {
+    "han": "亭",
+    "nghia": "đình làng"
+   }
+  ],
+  "dong": [
+   {
+    "han": "東",
+    "nghia": "phương đông"
+   },
+   {
+    "han": "同",
+    "nghia": "cùng, đồng lòng"
+   },
+   {
+    "han": "冬",
+    "nghia": "mùa đông"
+   },
+   {
+    "han": "董",
+    "nghia": "họ Đổng"
+   }
+  ],
+  "duong": [
+   {
+    "han": "楊",
+    "nghia": "họ Dương, cây dương"
+   },
+   {
+    "han": "陽",
+    "nghia": "dương, mặt trời"
+   },
+   {
+    "han": "洋",
+    "nghia": "đại dương"
+   },
+   {
+    "han": "養",
+    "nghia": "nuôi dưỡng"
+   },
+   {
+    "han": "路",
+    "nghia": "đường đi (địa chỉ)"
+   }
+  ],
+  "ho": [
+   {
+    "han": "胡",
+    "nghia": "họ Hồ"
+   },
+   {
+    "han": "湖",
+    "nghia": "hồ nước"
+   },
+   {
+    "han": "虎",
+    "nghia": "con hổ"
+   }
+  ],
+  "ly": [
+   {
+    "han": "李",
+    "nghia": "họ Lý, quả lý"
+   },
+   {
+    "han": "理",
+    "nghia": "lý lẽ, đạo lý"
+   },
+   {
+    "han": "里",
+    "nghia": "dặm, làng xóm"
+   }
+  ],
+  "mac": [
+   {
+    "han": "莫",
+    "nghia": "họ Mạc"
+   },
+   {
+    "han": "漠",
+    "nghia": "sa mạc, mênh mông"
+   }
+  ],
+  "ngo": [
+   {
+    "han": "吳",
+    "nghia": "họ Ngô"
+   },
+   {
+    "han": "午",
+    "nghia": "chi Ngọ, buổi trưa"
+   },
+   {
+    "han": "悟",
+    "nghia": "giác ngộ"
+   }
+  ],
+  "pham": [
+   {
+    "han": "范",
+    "nghia": "họ Phạm"
+   },
+   {
+    "han": "犯",
+    "nghia": "phạm (tránh dùng cho tên)"
+   },
+   {
+    "han": "梵",
+    "nghia": "phạm thiên (Phật giáo)"
+   }
+  ],
+  "phan": [
+   {
+    "han": "潘",
+    "nghia": "họ Phan"
+   },
+   {
+    "han": "分",
+    "nghia": "phân chia, phận"
+   },
+   {
+    "han": "粉",
+    "nghia": "phấn"
+   }
+  ],
+  "tang": [
+   {
+    "han": "曾",
+    "nghia": "họ Tăng"
+   },
+   {
+    "han": "僧",
+    "nghia": "tăng sĩ (Phật giáo)"
+   },
+   {
+    "han": "增",
+    "nghia": "tăng thêm"
+   }
+  ],
+  "trinh": [
+   {
+    "han": "鄭",
+    "nghia": "họ Trịnh"
+   },
+   {
+    "han": "貞",
+    "nghia": "trinh bạch, bền vững"
+   },
+   {
+    "han": "程",
+    "nghia": "trình tự, hành trình"
+   }
+  ],
+  "truong": [
+   {
+    "han": "張",
+    "nghia": "họ Trương"
+   },
+   {
+    "han": "長",
+    "nghia": "trưởng, dài, lớn"
+   },
+   {
+    "han": "章",
+    "nghia": "chương, văn chương"
+   },
+   {
+    "han": "場",
+    "nghia": "trường, bãi"
+   }
+  ],
+  "vo": [
+   {
+    "han": "武",
+    "nghia": "họ Võ/Vũ"
+   },
+   {
+    "han": "無",
+    "nghia": "không, vô"
+   },
+   {
+    "han": "吾",
+    "nghia": "ta, tôi"
+   }
+  ],
+  "bui": [
+   {
+    "han": "裴",
+    "nghia": "họ Bùi"
+   },
+   {
+    "han": "培",
+    "nghia": "bồi đắp, vun bồi"
+   }
+  ],
+  "dang": [
+   {
+    "han": "鄧",
+    "nghia": "họ Đặng"
+   },
+   {
+    "han": "登",
+    "nghia": "đăng, lên cao"
+   },
+   {
+    "han": "燈",
+    "nghia": "đèn"
+   }
+  ],
+  "do": [
+   {
+    "han": "杜",
+    "nghia": "họ Đỗ"
+   },
+   {
+    "han": "度",
+    "nghia": "độ lượng, mức độ"
+   },
+   {
+    "han": "渡",
+    "nghia": "qua sông, độ thoát"
+   }
+  ],
+  "doan": [
+   {
+    "han": "段",
+    "nghia": "họ Đoàn, đoạn"
+   },
+   {
+    "han": "團",
+    "nghia": "đoàn kết, đoàn viên"
+   },
+   {
+    "han": "斷",
+    "nghia": "đoạn tuyệt (tránh cho tên)"
+   }
+  ],
+  "huynh": [
+   {
+    "han": "黃",
+    "nghia": "họ Huỳnh/Hoàng"
+   },
+   {
+    "han": "兄",
+    "nghia": "anh, huynh trưởng"
+   }
+  ],
+  "luu": [
+   {
+    "han": "劉",
+    "nghia": "họ Lưu"
+   },
+   {
+    "han": "留",
+    "nghia": "lưu giữ, ở lại"
+   },
+   {
+    "han": "流",
+    "nghia": "dòng chảy"
+   }
+  ],
+  "ta": [
+   {
+    "han": "謝",
+    "nghia": "họ Tạ, cảm tạ"
+   },
+   {
+    "han": "左",
+    "nghia": "bên trái"
+   }
+  ],
+  "thach": [
+   {
+    "han": "石",
+    "nghia": "đá, họ Thạch"
+   },
+   {
+    "han": "碩",
+    "nghia": "to lớn, thạc sĩ"
+   }
+  ],
+  "thai": [
+   {
+    "han": "泰",
+    "nghia": "thái bình, yên ổn"
+   },
+   {
+    "han": "蔡",
+    "nghia": "họ Thái"
+   },
+   {
+    "han": "太",
+    "nghia": "rất, thái cực"
+   }
+  ],
+  "trieu": [
+   {
+    "han": "趙",
+    "nghia": "họ Triệu"
+   },
+   {
+    "han": "朝",
+    "nghia": "triều đại, buổi sáng"
+   },
+   {
+    "han": "兆",
+    "nghia": "điềm báo, triệu"
+   }
+  ],
+  "chu": [
+   {
+    "han": "朱",
+    "nghia": "họ Chu, màu đỏ son"
+   },
+   {
+    "han": "周",
+    "nghia": "họ Chu, chu toàn"
+   },
+   {
+    "han": "主",
+    "nghia": "chủ nhân"
+   }
+  ],
+  "khuat": [
+   {
+    "han": "屈",
+    "nghia": "họ Khuất"
+   },
+   {
+    "han": "掘",
+    "nghia": "đào bới"
+   }
+  ],
+  "quach": [
+   {
+    "han": "郭",
+    "nghia": "họ Quách"
+   },
+   {
+    "han": "廓",
+    "nghia": "rộng lớn"
+   }
+  ],
+  "to": [
+   {
+    "han": "蘇",
+    "nghia": "họ Tô"
+   },
+   {
+    "han": "祖",
+    "nghia": "tổ tiên"
+   },
+   {
+    "han": "素",
+    "nghia": "mộc mạc, nguyên tố"
+   }
+  ],
+  "cong": [
+   {
+    "han": "公",
+    "nghia": "công cộng, công bằng"
+   },
+   {
+    "han": "功",
+    "nghia": "công lao, thành công"
+   },
+   {
+    "han": "恭",
+    "nghia": "cung kính"
+   }
+  ],
+  "sen": [
+   {
+    "han": "蓮",
+    "nghia": "hoa sen"
+   },
+   {
+    "han": "仙",
+    "nghia": "tiên"
+   }
+  ],
+  "dao": [
+   {
+    "han": "桃",
+    "nghia": "hoa đào, quả đào"
+   },
+   {
+    "han": "道",
+    "nghia": "đạo, con đường"
+   },
+   {
+    "han": "島",
+    "nghia": "đảo"
+   }
+  ],
+  "cuc": [
+   {
+    "han": "菊",
+    "nghia": "hoa cúc"
+   },
+   {
+    "han": "局",
+    "nghia": "cục, ván cờ"
+   },
+   {
+    "han": "極",
+    "nghia": "cực điểm"
+   }
+  ],
+  "mai": [
+   {
+    "han": "梅",
+    "nghia": "hoa mai"
+   },
+   {
+    "han": "枚",
+    "nghia": "mai (đơn vị)"
+   },
+   {
+    "han": "埋",
+    "nghia": "chôn vùi (tránh cho tên)"
+   }
+  ],
+  "truc": [
+   {
+    "han": "竹",
+    "nghia": "tre trúc, ngay thẳng"
+   },
+   {
+    "han": "祝",
+    "nghia": "chúc phúc"
+   },
+   {
+    "han": "築",
+    "nghia": "xây dựng"
+   }
+  ],
+  "tuyet": [
+   {
+    "han": "雪",
+    "nghia": "tuyết trắng"
+   },
+   {
+    "han": "絕",
+    "nghia": "tuyệt vời, dứt khoát"
+   }
+  ],
+  "nguyet": [
+   {
+    "han": "月",
+    "nghia": "mặt trăng, tháng"
+   },
+   {
+    "han": "悅",
+    "nghia": "vui vẻ, hoan duyệt"
+   }
+  ],
+  "hang": [
+   {
+    "han": "姮",
+    "nghia": "Hằng Nga"
+   },
+   {
+    "han": "恆",
+    "nghia": "vĩnh hằng, bền bỉ"
+   },
+   {
+    "han": "行",
+    "nghia": "hàng, dòng"
+   }
+  ],
+  "nga": [
+   {
+    "han": "娥",
+    "nghia": "nữ thần, xinh đẹp"
+   },
+   {
+    "han": "俄",
+    "nghia": "nước Nga"
+   },
+   {
+    "han": "我",
+    "nghia": "ta, tôi"
+   }
+  ],
+  "oanh": [
+   {
+    "han": "鶯",
+    "nghia": "chim oanh"
+   },
+   {
+    "han": "英",
+    "nghia": "anh tài"
+   }
+  ],
+  "loan": [
+   {
+    "han": "鸞",
+    "nghia": "chim loan"
+   },
+   {
+    "han": "鑾",
+    "nghia": "loan giá, chuông xe"
+   }
+  ],
+  "phung": [
+   {
+    "han": "馮",
+    "nghia": "họ Phùng"
+   },
+   {
+    "han": "鳳",
+    "nghia": "chim phượng"
+   },
+   {
+    "han": "奉",
+    "nghia": "phụng sự, kính dâng"
+   }
+  ]
+ }
+}

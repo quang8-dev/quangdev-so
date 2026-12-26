@@ -1,0 +1,38 @@
+[
+ {
+  "id": "binh-an",
+  "vi": "Cầu cho gia đình bình an, mạnh khỏe.",
+  "han": "願家庭平安健康。",
+  "phien_am": "Nguyện gia đình bình an khang kiện."
+ },
+ {
+  "id": "tai-loc",
+  "vi": "Cầu tài lộc hanh thông, công việc thuận lợi.",
+  "han": "願財祿亨通，事業順利。",
+  "phien_am": "Nguyện tài lộc hanh thông, sự nghiệp thuận lợi."
+ },
+ {
+  "id": "hoc-hanh",
+  "vi": "Cầu học hành tiến bộ, thi cử đỗ đạt.",
+  "han": "願學業進步，考試及第。",
+  "phien_am": "Nguyện học nghiệp tiến bộ, khảo thí cập đệ."
+ },
+ {
+  "id": "truong-tho",
+  "vi": "Cầu ông bà cha mẹ trường thọ, an khang.",
+  "han": "願祖父母父母長壽安康。",
+  "phien_am": "Nguyện tổ phụ mẫu phụ mẫu trường thọ an khang."
+ },
+ {
+  "id": "tieu-tai",
+  "vi": "Cầu tiêu trừ tai ương, hóa giải vận hạn.",
+  "han": "願消災解厄，化除運限。",
+  "phien_am": "Nguyện tiêu tai giải ách, hóa trừ vận hạn."
+ },
+ {
+  "id": "con-cai",
+  "vi": "Cầu con cái ngoan ngoãn, hiếu thuận.",
+  "han": "願子女乖巧孝順。",
+  "phien_am": "Nguyện tử nữ quai xảo hiếu thuận."
+ }
+]
