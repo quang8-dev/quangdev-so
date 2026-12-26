@@ -1,0 +1,125 @@
+<!--
+  Mảnh giao diện v0.6.0 (nhóm B): Quy trình duyệt mẫu 99 mẫu.
+  Điều phối: dán nguyên khối này vào web/index.html trong khu quản trị
+  (sau đăng nhập admin), rồi gọi v06rLoad() khi mở khu quản trị.
+  Cần backend registerV06Review(mux). Dùng biến adminToken sẵn có của
+  index.html nếu có; không có thì vẫn xem được danh sách/tiến độ,
+  thao tác duyệt sẽ báo cần đăng nhập quản trị.
+-->
+<section id="v06Review">
+  <h2>Duyệt mẫu sớ — nháp → đã duyệt → chính thức</h2>
+  <p class="small">Cả 99 mẫu hiện là <b>nháp chờ duyệt</b>. Thầy/chùa/đền duyệt từng mẫu:
+    ghi tên người duyệt + ghi chú dị bản (nếu bản địa phương đọc khác), chuyển
+    <b>Đã duyệt</b>, rồi <b>Chính thức</b> khi đã chốt. Mẫu đã duyệt/chính thức bị
+    <b>khóa sửa nội dung</b> — muốn sửa phải trả về nháp trước. Trạng thái duyệt đi kèm
+    gói cập nhật mẫu ký số khi phát hành.</p>
+  <div id="v06rProgress" class="warn">Đang tải tiến độ duyệt…</div>
+  <div class="row">
+    <select id="v06rFilterStatus" style="flex:1" onchange="v06rLoad()">
+      <option value="">Tất cả trạng thái duyệt</option>
+      <option value="nhap">Nháp — chờ duyệt</option>
+      <option value="da-duyet">Đã duyệt</option>
+      <option value="chinh-thuc">Chính thức</option>
+    </select>
+    <select id="v06rFilterTang" style="flex:1" onchange="v06rLoad()">
+      <option value="">Tất cả các tầng</option>
+      <option value="1">Tầng 1 (20 mẫu)</option>
+      <option value="2">Tầng 2 (61 mẫu)</option>
+      <option value="3">Tầng 3 (18 mẫu)</option>
+    </select>
+    <input id="v06rSearch" placeholder="Tìm mẫu…" style="flex:2" oninput="v06rLoad()">
+  </div>
+  <div class="row" style="margin-top:10px">
+    <input id="v06rReviewer" placeholder="Tên người duyệt (ví dụ: Thầy … / chùa …)" style="flex:2">
+    <input id="v06rNote" placeholder="Ghi chú dị bản (nếu có)" style="flex:2">
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="v06rBulk('da-duyet')">Duyệt các mẫu đã chọn</button>
+    <button onclick="v06rBulk('chinh-thuc')">Chuyển chính thức</button>
+    <button class="alt" onclick="v06rBulk('nhap')">Trả về nháp (mở khóa sửa)</button>
+    <button class="alt" onclick="v06rExport()">Xuất trạng thái duyệt (JSON)</button>
+    <label class="small" style="margin:0">Nhập trạng thái duyệt
+      <input type="file" accept=".json,application/json" style="width:auto" onchange="v06rImport(event)">
+    </label>
+  </div>
+  <p class="small" id="v06rMsg"></p>
+  <div id="v06rList" class="list"></div>
+</section>
+<script>
+function v06rEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06rHeaders(){return (typeof adminToken!=='undefined'&&adminToken)?{'X-Admin-Token':adminToken}:{}}
+let v06rItems=[];
+async function v06rLoad(){
+  const q=new URLSearchParams();
+  const st=document.getElementById('v06rFilterStatus').value;
+  const tang=document.getElementById('v06rFilterTang').value;
+  const search=document.getElementById('v06rSearch').value.trim();
+  if(st)q.set('trang_thai',st);
+  if(tang)q.set('tang',tang);
+  if(search)q.set('q',search);
+  let out;
+  try{out=await (await fetch('/api/v06/review?'+q)).json()}catch(e){
+    document.getElementById('v06rProgress').textContent='Không tải được danh sách duyệt mẫu.';return}
+  const p=out.progress;
+  document.getElementById('v06rProgress').innerHTML=
+    '<b>Tiến độ duyệt: '+p.da_duyet+' đã duyệt + '+p.chinh_thuc+' chính thức / '+p.tong+' mẫu ('+
+    p.phan_tram_xong.toFixed(1)+'%)</b> · còn '+p.nhap+' mẫu nháp chờ duyệt'+
+    ' · tầng 1: '+p.theo_tang['1'].da_xong+'/'+p.theo_tang['1'].tong+
+    ' · tầng 2: '+p.theo_tang['2'].da_xong+'/'+p.theo_tang['2'].tong+
+    ' · tầng 3: '+p.theo_tang['3'].da_xong+'/'+p.theo_tang['3'].tong+
+    '<div style="height:12px;background:#e8e2d2;border-radius:6px;margin-top:8px">'+
+    '<div style="height:12px;border-radius:6px;background:var(--red,#7b1e1e);width:'+p.phan_tram_xong+'%"></div></div>';
+  v06rItems=out.items||[];
+  document.getElementById('v06rList').innerHTML=v06rItems.map(it=>
+    '<div><span><label class="chk" style="margin:0"><input type="checkbox" class="v06rPick" value="'+v06rEsc(it.id)+'"> '+
+    '<span><b>'+v06rEsc(it.ten)+'</b> <span class="badge">tầng '+it.tang+'</span> '+
+    '<span class="badge'+(it.trang_thai_duyet==='nhap'?' draft':'')+'">'+v06rEsc(it.trang_thai_duyet_nhan)+'</span>'+
+    (it.khoa_sua?' <span class="badge">🔒 khóa sửa</span>':'')+
+    '<br><span class="small">'+v06rEsc(it.nhom)+' · '+v06rEsc(it.su_kien)+
+    (it.nguoi_duyet?' · duyệt bởi '+v06rEsc(it.nguoi_duyet)+(it.ngay_duyet?' ngày '+v06rEsc(it.ngay_duyet):''):'')+
+    (it.ghi_chu_di_ban?' · dị bản: '+v06rEsc(it.ghi_chu_di_ban):'')+'</span></span></label></span>'+
+    '<span class="row">'+
+    (it.trang_thai_duyet==='nhap'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'da-duyet\')">Duyệt</button>':'')+
+    (it.trang_thai_duyet==='da-duyet'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'chinh-thuc\')">Chính thức</button>'+
+      '<button class="alt" onclick="v06rOne(\''+it.id+'\',\'nhap\')">Trả về nháp</button>':'')+
+    (it.trang_thai_duyet==='chinh-thuc'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'da-duyet\')">Hạ xuống đã duyệt</button>':'')+
+    '</span></div>').join('')
+    ||'<p class="small">Không có mẫu nào khớp bộ lọc.</p>';
+}
+async function v06rUpdate(ids,status){
+  const reviewer=document.getElementById('v06rReviewer').value.trim();
+  const note=document.getElementById('v06rNote').value.trim();
+  if(status!=='nhap'&&!reviewer){alert('Ghi tên người duyệt trước đã.');return}
+  const r=await fetch('/api/v06/review/update',{method:'POST',headers:v06rHeaders(),
+    body:JSON.stringify({ids:ids,trang_thai:status,nguoi_duyet:reviewer,ghi_chu_di_ban:note})});
+  if(!r.ok){alert('Không cập nhật được duyệt mẫu: '+await r.text());return}
+  const out=await r.json();
+  document.getElementById('v06rMsg').textContent='Đã cập nhật '+out.updated.length+' mẫu'+
+    ((out.skipped&&out.skipped.length)?(' · bỏ qua '+out.skipped.length+': '+out.skipped.map(s=>s.id+' ('+s.ly_do+')').join('; ')):'')+'.';
+  v06rLoad();
+}
+function v06rOne(id,status){v06rUpdate([id],status)}
+function v06rBulk(status){
+  const ids=[...document.querySelectorAll('.v06rPick:checked')].map(x=>x.value);
+  if(!ids.length){alert('Chọn ít nhất một mẫu (tick ô trước tên mẫu).');return}
+  v06rUpdate(ids,status);
+}
+async function v06rExport(){
+  const r=await fetch('/api/v06/review/export',{headers:v06rHeaders()});
+  if(!r.ok){alert('Cần đăng nhập quản trị để xuất trạng thái duyệt.');return}
+  const blob=await r.blob();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='quangdev-so-trang-thai-duyet.json';a.click();
+  URL.revokeObjectURL(a.href);
+}
+async function v06rImport(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=await fetch('/api/v06/review/import',{method:'POST',headers:v06rHeaders(),body:await f.text()});
+  e.target.value='';
+  if(!r.ok){alert('Không nhập được trạng thái duyệt: '+await r.text());return}
+  const out=await r.json();
+  alert('Đã nhập trạng thái duyệt: thêm '+out.added+', cập nhật '+out.updated+', bỏ qua '+out.skipped+'.');
+  v06rLoad();
+}
+if(document.readyState!=='loading')v06rLoad();else document.addEventListener('DOMContentLoaded',v06rLoad);
+</script>

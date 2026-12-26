@@ -1,0 +1,218 @@
+<!-- v0.6.0 hạng mục 6: nhắc lịch lễ tự động. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (gợi ý: ngay sau section hồ sơ/lịch sử,
+     trước section sách văn khấn). Dùng API /api/v06/reminders* (v06_reminders.go).
+     Cần đăng ký registerV06Reminders(mux) trong main.go.
+     Khi mở trang, mảnh tự gọi /api/v06/reminders/due để hiện nhắc đến hạn.
+     Nút "Mở mẫu sớ" dùng pick()/fillValues() sẵn có của trang chính;
+     nút "Văn khấn" tích sẵn bài trong sách văn khấn (#bookBox). -->
+<section id="v06RemSection">
+<h2>Nhắc lịch lễ — giỗ, rằm mùng một, lễ hội sắp tới</h2>
+<p class="small">Phần mềm tự nhắc <b>giỗ</b> theo ngày mất âm lịch đã ghi trong hồ sơ/lịch sử,
+cúng <b>49/100 ngày</b> cho người mới mất, <b>rằm — mùng một</b> hằng tháng, lễ Tết cố định
+(Đoan ngọ, ông Công ông Táo, giao thừa) và <b>lễ hội điểm tâm linh</b> đọc được ngày cụ thể.
+Bấm một nhắc để mở sẵn mẫu sớ/văn khấn gợi ý với thông tin đã điền.
+Ngày mất ghi dạng <b>15/8/2020 âm lịch</b> (hoặc dương lịch) trong hồ sơ là phần mềm đọc được.</p>
+<div id="v06RemDue"></div>
+<div id="v06RemWarn"></div>
+<div class="row">
+<label style="margin:0">Xem trước
+<select id="v06RemDays" style="width:auto;display:inline-block">
+<option value="30">30 ngày</option>
+<option value="60" selected>60 ngày</option>
+<option value="90">90 ngày</option>
+</select></label>
+<button class="alt" onclick="v06RemLoad()">Tải lại danh sách nhắc</button>
+<span class="small" id="v06RemToday"></span>
+</div>
+<div class="list" id="v06RemList" style="margin-top:8px"></div>
+
+<div class="cols" style="margin-top:14px">
+<div class="panel"><h3>Nhắc thủ công của gia đình</h3>
+<div class="list" id="v06RemManualList"></div>
+<p class="small">Ví dụ: giỗ tổ dòng họ, lễ hội làng, ngày kỵ riêng. Nhắc thủ công lưu riêng
+trong máy (file v06-reminders.json), không lẫn với hồ sơ sớ.</p>
+</div>
+<div class="panel"><h3 id="v06RemFormTitle">Thêm nhắc thủ công</h3>
+<input type="hidden" id="v06RemId">
+<label>Tiêu đề nhắc *</label><input id="v06RemTitle" placeholder="Ví dụ: Giỗ tổ họ Nguyễn">
+<div class="row">
+<div style="flex:1"><label>Kiểu ngày</label>
+<select id="v06RemKieu"><option value="am">Âm lịch</option><option value="duong">Dương lịch</option></select></div>
+<div style="flex:1"><label>Lặp lại</label>
+<select id="v06RemLap" onchange="v06RemLapChanged()">
+<option value="hang-nam">Hằng năm</option>
+<option value="hang-thang">Hằng tháng</option>
+<option value="mot-lan">Một lần</option>
+</select></div>
+</div>
+<div class="row">
+<div style="flex:1"><label>Ngày *</label><input id="v06RemNgay" type="number" min="1" max="31" placeholder="10"></div>
+<div style="flex:1" id="v06RemThangWrap"><label>Tháng *</label><input id="v06RemThang" type="number" min="1" max="12" placeholder="3"></div>
+<div style="flex:1;display:none" id="v06RemNamWrap"><label>Năm *</label><input id="v06RemNam" type="number" placeholder="2027"></div>
+<div style="flex:1"><label>Nhắc trước (ngày)</label><input id="v06RemTruoc" type="number" min="0" max="90" value="7"></div>
+</div>
+<label>Mẫu sớ gợi ý khi bấm nhắc (mã mẫu, để trống nếu không)</label>
+<input id="v06RemTemplate" placeholder="Ví dụ: so-le-ho-gio-to">
+<label>Ghi chú</label><input id="v06RemNote" placeholder="Ví dụ: tại nhà thờ họ, mang theo lễ vật">
+<label class="chk"><input type="checkbox" id="v06RemTat"> Tạm tắt nhắc này</label>
+<div class="row" style="margin-top:10px">
+<button onclick="v06RemSave()">Lưu nhắc</button>
+<button class="alt" onclick="v06RemClearForm()">Tạo mới</button>
+</div>
+<div id="v06RemMsg"></div>
+</div>
+</div>
+</section>
+<script>
+let v06RemData={reminders:[],manual:[]};
+function v06Esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06RemWhen(r){
+ if(r.con_bao_nhieu_ngay===0)return '<b style="color:var(--red)">Hôm nay</b>';
+ if(r.con_bao_nhieu_ngay===1)return '<b>Ngày mai</b>';
+ if(r.con_bao_nhieu_ngay>1)return 'Còn '+r.con_bao_nhieu_ngay+' ngày';
+ return 'Đã qua '+(-r.con_bao_nhieu_ngay)+' ngày';
+}
+const v06RemLoai={gio:'Giỗ','cung-49':'49 ngày','cung-100':'100 ngày','ram-mung-mot':'Rằm/mùng một','le-tet':'Lễ Tết','diem-tam-linh':'Điểm tâm linh','thu-cong':'Thủ công'};
+function v06RemRow(r,i){
+ return '<div style="display:block"><span><b>'+v06Esc(r.tieu_de)+'</b> '+
+  '<span class="badge">'+v06Esc(v06RemLoai[r.loai]||r.loai)+'</span>'+
+  (r.den_han?' <span class="badge draft">Đến hạn nhắc</span>':'')+'<br>'+
+  '<span class="small">'+v06RemWhen(r)+' · '+v06Esc(r.ngay_duong_vn)+' dương lịch · '+v06Esc(r.ngay_am)+
+  (r.ghi_chu?'<br>'+v06Esc(r.ghi_chu):'')+'</span></span>'+
+  '<span class="row" style="margin-top:6px">'+
+  (r.template_id?'<button onclick="v06RemOpenTemplate('+i+')">Mở mẫu sớ</button>':'')+
+  (r.vankhan_id?'<button class="alt" onclick="v06RemOpenVanKhan('+i+')">Văn khấn</button>':'')+
+  '<button class="alt" onclick="v06RemDismiss('+i+')">Đã biết, tắt lần này</button>'+
+  '</span></div>';
+}
+async function v06RemLoad(){
+ const days=document.getElementById('v06RemDays').value;
+ try{
+  const due=await (await fetch('/api/v06/reminders/due')).json();
+  const box=document.getElementById('v06RemDue');
+  if(due.so_luong>0){
+   box.innerHTML='<div class="warn"><b>Nhắc lễ đến hạn:</b> '+v06Esc(due.message)+'</div>';
+  }else box.innerHTML='';
+  const r=await fetch('/api/v06/reminders?days='+days);
+  if(!r.ok)throw new Error(await r.text());
+  v06RemData=await r.json();
+  document.getElementById('v06RemToday').textContent='Hôm nay '+v06RemData.today+' · '+v06RemData.today_am;
+  const warn=(v06RemData.canh_bao||[]);
+  document.getElementById('v06RemWarn').innerHTML=warn.length?
+   '<div class="warn">'+warn.map(v06Esc).join('<br>')+'</div>':'';
+  document.getElementById('v06RemList').innerHTML=
+   v06RemData.reminders.map(v06RemRow).join('')||
+   '<p class="small">Không có lễ nào trong khoảng đã chọn.</p>';
+  v06RemDrawManual();
+ }catch(e){
+  document.getElementById('v06RemList').innerHTML=
+   '<div class="err">Chưa tải được nhắc lịch lễ: '+v06Esc(e.message)+'</div>';
+ }
+}
+function v06RemDrawManual(){
+ const list=v06RemData.manual||[];
+ document.getElementById('v06RemManualList').innerHTML=list.map((m,i)=>{
+  const lap=m.lap_lai==='hang-thang'?'hằng tháng ngày '+m.ngay:
+   m.lap_lai==='mot-lan'?'một lần '+m.ngay+'/'+m.thang+'/'+m.nam:
+   'hằng năm '+m.ngay+'/'+m.thang;
+  return '<div><span><b>'+v06Esc(m.tieu_de)+'</b>'+(m.tat?' <span class="badge wait">Đang tắt</span>':'')+
+   '<br><span class="small">'+lap+' '+(m.kieu_ngay==='am'?'âm lịch':'dương lịch')+
+   ' · nhắc trước '+m.nhac_truoc_ngay+' ngày</span></span>'+
+   '<span class="row"><button class="alt" onclick="v06RemEdit('+i+')">Sửa</button>'+
+   '<button class="alt" onclick="v06RemDelete('+i+')">Xóa</button></span></div>';
+ }).join('')||'<p class="small">Chưa có nhắc thủ công nào.</p>';
+}
+function v06RemOpenTemplate(i){
+ const r=v06RemData.reminders[i];
+ if(typeof pick==='function'&&r.template_id){
+  pick(r.template_id);
+  if(typeof fillValues==='function'&&r.values)fillValues(r.values);
+ }else{
+  document.dispatchEvent(new CustomEvent('v06:open-template',{detail:r}));
+  alert('Mẫu sớ gợi ý: '+r.template_id+'\nNgày cúng: '+r.ngay_duong_vn);
+ }
+}
+function v06RemOpenVanKhan(i){
+ const r=v06RemData.reminders[i];
+ const boxes=document.querySelectorAll('.bkPick');
+ if(boxes.length&&r.vankhan_id){
+  boxes.forEach(b=>{b.checked=(b.value===r.vankhan_id)});
+  if(typeof bkExtraFields==='function')bkExtraFields();
+  const v=r.values||{};
+  const set=(id,val)=>{const el=document.getElementById(id);if(el&&val)el.value=val};
+  set('bkHoTen',v.ho_ten);set('bkDiaChi',v.dia_chi);set('bkNgay',r.ngay_duong);
+  const book=document.getElementById('bookBox');
+  if(book)book.scrollIntoView({behavior:'smooth'});
+  if(typeof renderBook==='function')renderBook();
+ }else{
+  document.dispatchEvent(new CustomEvent('v06:open-vankhan',{detail:r}));
+  alert('Bài văn khấn gợi ý: '+r.vankhan_id);
+ }
+}
+async function v06RemDismiss(i){
+ const r=v06RemData.reminders[i];
+ await fetch('/api/v06/reminders/dismiss',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({key:r.key})});
+ v06RemLoad();
+}
+function v06RemLapChanged(){
+ const lap=document.getElementById('v06RemLap').value;
+ document.getElementById('v06RemThangWrap').style.display=lap==='hang-thang'?'none':'';
+ document.getElementById('v06RemNamWrap').style.display=lap==='mot-lan'?'':'none';
+}
+function v06RemClearForm(){
+ ['v06RemId','v06RemTitle','v06RemNgay','v06RemThang','v06RemNam','v06RemTemplate','v06RemNote']
+  .forEach(id=>document.getElementById(id).value='');
+ document.getElementById('v06RemTruoc').value=7;
+ document.getElementById('v06RemTat').checked=false;
+ document.getElementById('v06RemFormTitle').textContent='Thêm nhắc thủ công';
+ document.getElementById('v06RemMsg').innerHTML='';
+}
+function v06RemEdit(i){
+ const m=v06RemData.manual[i];
+ document.getElementById('v06RemId').value=m.id;
+ document.getElementById('v06RemTitle').value=m.tieu_de;
+ document.getElementById('v06RemKieu').value=m.kieu_ngay;
+ document.getElementById('v06RemLap').value=m.lap_lai;
+ document.getElementById('v06RemNgay').value=m.ngay;
+ document.getElementById('v06RemThang').value=m.thang||'';
+ document.getElementById('v06RemNam').value=m.nam||'';
+ document.getElementById('v06RemTruoc').value=m.nhac_truoc_ngay;
+ document.getElementById('v06RemTemplate').value=m.template_id||'';
+ document.getElementById('v06RemNote').value=m.ghi_chu||'';
+ document.getElementById('v06RemTat').checked=!!m.tat;
+ document.getElementById('v06RemFormTitle').textContent='Sửa nhắc thủ công';
+ v06RemLapChanged();
+ document.getElementById('v06RemTitle').focus();
+}
+async function v06RemSave(){
+ const body={
+  id:document.getElementById('v06RemId').value,
+  tieu_de:document.getElementById('v06RemTitle').value.trim(),
+  kieu_ngay:document.getElementById('v06RemKieu').value,
+  lap_lai:document.getElementById('v06RemLap').value,
+  ngay:+document.getElementById('v06RemNgay').value,
+  thang:+document.getElementById('v06RemThang').value,
+  nam:+document.getElementById('v06RemNam').value,
+  nhac_truoc_ngay:+document.getElementById('v06RemTruoc').value,
+  template_id:document.getElementById('v06RemTemplate').value.trim(),
+  ghi_chu:document.getElementById('v06RemNote').value.trim(),
+  tat:document.getElementById('v06RemTat').checked
+ };
+ const r=await fetch('/api/v06/reminders/manual/save',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const msg=document.getElementById('v06RemMsg');
+ if(!r.ok){msg.innerHTML='<div class="err">'+v06Esc(await r.text())+'</div>';return}
+ msg.innerHTML='<div class="warn">Đã lưu nhắc thủ công.</div>';
+ v06RemClearForm();v06RemLoad();
+}
+async function v06RemDelete(i){
+ const m=v06RemData.manual[i];
+ if(!confirm('Xóa nhắc "'+m.tieu_de+'"?'))return;
+ await fetch('/api/v06/reminders/manual/delete',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id})});
+ v06RemLoad();
+}
+document.addEventListener('DOMContentLoaded',v06RemLoad);
+if(document.readyState!=='loading')v06RemLoad();
+</script>

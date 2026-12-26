@@ -214,6 +214,7 @@ func registerPhase3(mux *http.ServeMux) {
 			return
 		}
 		syncGlobals(store)
+		_, _, _, _ = importReviewStateJSON(pack.Update.ReviewState)
 		writeJSON(w, map[string]any{"ok": true, "added": added, "updated": updated,
 			"library_version": store.LibraryVersion})
 	}
@@ -620,11 +621,17 @@ func registerPhase3(mux *http.ServeMux) {
 				return
 			}
 		}
+		ids := make([]string, 0, len(tpls))
+		for _, t := range tpls {
+			ids = append(ids, t.ID)
+		}
+		reviewJSON, _ := exportReviewStateJSONFor(ids)
 		pack, err := SignLibraryUpdate(sess.priv, LibraryUpdate{
 			LibraryVersion: strings.TrimSpace(in.LibraryVersion),
 			ReleasedAt:     time.Now().Format("2006-01-02"),
 			Note:           in.Note,
 			Templates:      tpls,
+			ReviewState:    reviewJSON,
 		})
 		if err != nil {
 			http.Error(w, err.Error(), 500)

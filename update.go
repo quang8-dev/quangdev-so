@@ -22,11 +22,12 @@ import (
 const builtinLibraryVersion = "1.0.0"
 
 type LibraryUpdate struct {
-	Loai           string     `json:"loai"` // "quangdev-so-cap-nhat-mau"
-	LibraryVersion string     `json:"library_version"`
-	ReleasedAt     string     `json:"released_at"` // YYYY-MM-DD
-	Note           string     `json:"note,omitempty"`
-	Templates      []Template `json:"templates"`
+	Loai           string          `json:"loai"` // "quangdev-so-cap-nhat-mau"
+	LibraryVersion string          `json:"library_version"`
+	ReleasedAt     string          `json:"released_at"` // YYYY-MM-DD
+	Note           string          `json:"note,omitempty"`
+	Templates      []Template      `json:"templates"`
+	ReviewState    json.RawMessage `json:"trang_thai_duyet,omitempty"`
 }
 
 type SignedLibraryUpdate struct {

@@ -343,6 +343,1055 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 <div class="row" style="margin-top:12px"><button class="alt" onclick="exportBackup()">Sao lưu dữ liệu (file JSON)</button>
 <label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">Khôi phục từ file<input type="file" id="importFile" accept=".json" style="display:none"></label></div>
 </section>
+<!-- v0.6.0 hạng mục 6: nhắc lịch lễ tự động. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (gợi ý: ngay sau section hồ sơ/lịch sử,
+     trước section sách văn khấn). Dùng API /api/v06/reminders* (v06_reminders.go).
+     Cần đăng ký registerV06Reminders(mux) trong main.go.
+     Khi mở trang, mảnh tự gọi /api/v06/reminders/due để hiện nhắc đến hạn.
+     Nút "Mở mẫu sớ" dùng pick()/fillValues() sẵn có của trang chính;
+     nút "Văn khấn" tích sẵn bài trong sách văn khấn (#bookBox). -->
+<section id="v06RemSection">
+<h2>Nhắc lịch lễ — giỗ, rằm mùng một, lễ hội sắp tới</h2>
+<p class="small">Phần mềm tự nhắc <b>giỗ</b> theo ngày mất âm lịch đã ghi trong hồ sơ/lịch sử,
+cúng <b>49/100 ngày</b> cho người mới mất, <b>rằm — mùng một</b> hằng tháng, lễ Tết cố định
+(Đoan ngọ, ông Công ông Táo, giao thừa) và <b>lễ hội điểm tâm linh</b> đọc được ngày cụ thể.
+Bấm một nhắc để mở sẵn mẫu sớ/văn khấn gợi ý với thông tin đã điền.
+Ngày mất ghi dạng <b>15/8/2020 âm lịch</b> (hoặc dương lịch) trong hồ sơ là phần mềm đọc được.</p>
+<div id="v06RemDue"></div>
+<div id="v06RemWarn"></div>
+<div class="row">
+<label style="margin:0">Xem trước
+<select id="v06RemDays" style="width:auto;display:inline-block">
+<option value="30">30 ngày</option>
+<option value="60" selected>60 ngày</option>
+<option value="90">90 ngày</option>
+</select></label>
+<button class="alt" onclick="v06RemLoad()">Tải lại danh sách nhắc</button>
+<span class="small" id="v06RemToday"></span>
+</div>
+<div class="list" id="v06RemList" style="margin-top:8px"></div>
+
+<div class="cols" style="margin-top:14px">
+<div class="panel"><h3>Nhắc thủ công của gia đình</h3>
+<div class="list" id="v06RemManualList"></div>
+<p class="small">Ví dụ: giỗ tổ dòng họ, lễ hội làng, ngày kỵ riêng. Nhắc thủ công lưu riêng
+trong máy (file v06-reminders.json), không lẫn với hồ sơ sớ.</p>
+</div>
+<div class="panel"><h3 id="v06RemFormTitle">Thêm nhắc thủ công</h3>
+<input type="hidden" id="v06RemId">
+<label>Tiêu đề nhắc *</label><input id="v06RemTitle" placeholder="Ví dụ: Giỗ tổ họ Nguyễn">
+<div class="row">
+<div style="flex:1"><label>Kiểu ngày</label>
+<select id="v06RemKieu"><option value="am">Âm lịch</option><option value="duong">Dương lịch</option></select></div>
+<div style="flex:1"><label>Lặp lại</label>
+<select id="v06RemLap" onchange="v06RemLapChanged()">
+<option value="hang-nam">Hằng năm</option>
+<option value="hang-thang">Hằng tháng</option>
+<option value="mot-lan">Một lần</option>
+</select></div>
+</div>
+<div class="row">
+<div style="flex:1"><label>Ngày *</label><input id="v06RemNgay" type="number" min="1" max="31" placeholder="10"></div>
+<div style="flex:1" id="v06RemThangWrap"><label>Tháng *</label><input id="v06RemThang" type="number" min="1" max="12" placeholder="3"></div>
+<div style="flex:1;display:none" id="v06RemNamWrap"><label>Năm *</label><input id="v06RemNam" type="number" placeholder="2027"></div>
+<div style="flex:1"><label>Nhắc trước (ngày)</label><input id="v06RemTruoc" type="number" min="0" max="90" value="7"></div>
+</div>
+<label>Mẫu sớ gợi ý khi bấm nhắc (mã mẫu, để trống nếu không)</label>
+<input id="v06RemTemplate" placeholder="Ví dụ: so-le-ho-gio-to">
+<label>Ghi chú</label><input id="v06RemNote" placeholder="Ví dụ: tại nhà thờ họ, mang theo lễ vật">
+<label class="chk"><input type="checkbox" id="v06RemTat"> Tạm tắt nhắc này</label>
+<div class="row" style="margin-top:10px">
+<button onclick="v06RemSave()">Lưu nhắc</button>
+<button class="alt" onclick="v06RemClearForm()">Tạo mới</button>
+</div>
+<div id="v06RemMsg"></div>
+</div>
+</div>
+</section>
+<script>
+let v06RemData={reminders:[],manual:[]};
+function v06Esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06RemWhen(r){
+ if(r.con_bao_nhieu_ngay===0)return '<b style="color:var(--red)">Hôm nay</b>';
+ if(r.con_bao_nhieu_ngay===1)return '<b>Ngày mai</b>';
+ if(r.con_bao_nhieu_ngay>1)return 'Còn '+r.con_bao_nhieu_ngay+' ngày';
+ return 'Đã qua '+(-r.con_bao_nhieu_ngay)+' ngày';
+}
+const v06RemLoai={gio:'Giỗ','cung-49':'49 ngày','cung-100':'100 ngày','ram-mung-mot':'Rằm/mùng một','le-tet':'Lễ Tết','diem-tam-linh':'Điểm tâm linh','thu-cong':'Thủ công'};
+function v06RemRow(r,i){
+ return '<div style="display:block"><span><b>'+v06Esc(r.tieu_de)+'</b> '+
+  '<span class="badge">'+v06Esc(v06RemLoai[r.loai]||r.loai)+'</span>'+
+  (r.den_han?' <span class="badge draft">Đến hạn nhắc</span>':'')+'<br>'+
+  '<span class="small">'+v06RemWhen(r)+' · '+v06Esc(r.ngay_duong_vn)+' dương lịch · '+v06Esc(r.ngay_am)+
+  (r.ghi_chu?'<br>'+v06Esc(r.ghi_chu):'')+'</span></span>'+
+  '<span class="row" style="margin-top:6px">'+
+  (r.template_id?'<button onclick="v06RemOpenTemplate('+i+')">Mở mẫu sớ</button>':'')+
+  (r.vankhan_id?'<button class="alt" onclick="v06RemOpenVanKhan('+i+')">Văn khấn</button>':'')+
+  '<button class="alt" onclick="v06RemDismiss('+i+')">Đã biết, tắt lần này</button>'+
+  '</span></div>';
+}
+async function v06RemLoad(){
+ const days=document.getElementById('v06RemDays').value;
+ try{
+  const due=await (await fetch('/api/v06/reminders/due')).json();
+  const box=document.getElementById('v06RemDue');
+  if(due.so_luong>0){
+   box.innerHTML='<div class="warn"><b>Nhắc lễ đến hạn:</b> '+v06Esc(due.message)+'</div>';
+  }else box.innerHTML='';
+  const r=await fetch('/api/v06/reminders?days='+days);
+  if(!r.ok)throw new Error(await r.text());
+  v06RemData=await r.json();
+  document.getElementById('v06RemToday').textContent='Hôm nay '+v06RemData.today+' · '+v06RemData.today_am;
+  const warn=(v06RemData.canh_bao||[]);
+  document.getElementById('v06RemWarn').innerHTML=warn.length?
+   '<div class="warn">'+warn.map(v06Esc).join('<br>')+'</div>':'';
+  document.getElementById('v06RemList').innerHTML=
+   v06RemData.reminders.map(v06RemRow).join('')||
+   '<p class="small">Không có lễ nào trong khoảng đã chọn.</p>';
+  v06RemDrawManual();
+ }catch(e){
+  document.getElementById('v06RemList').innerHTML=
+   '<div class="err">Chưa tải được nhắc lịch lễ: '+v06Esc(e.message)+'</div>';
+ }
+}
+function v06RemDrawManual(){
+ const list=v06RemData.manual||[];
+ document.getElementById('v06RemManualList').innerHTML=list.map((m,i)=>{
+  const lap=m.lap_lai==='hang-thang'?'hằng tháng ngày '+m.ngay:
+   m.lap_lai==='mot-lan'?'một lần '+m.ngay+'/'+m.thang+'/'+m.nam:
+   'hằng năm '+m.ngay+'/'+m.thang;
+  return '<div><span><b>'+v06Esc(m.tieu_de)+'</b>'+(m.tat?' <span class="badge wait">Đang tắt</span>':'')+
+   '<br><span class="small">'+lap+' '+(m.kieu_ngay==='am'?'âm lịch':'dương lịch')+
+   ' · nhắc trước '+m.nhac_truoc_ngay+' ngày</span></span>'+
+   '<span class="row"><button class="alt" onclick="v06RemEdit('+i+')">Sửa</button>'+
+   '<button class="alt" onclick="v06RemDelete('+i+')">Xóa</button></span></div>';
+ }).join('')||'<p class="small">Chưa có nhắc thủ công nào.</p>';
+}
+function v06RemOpenTemplate(i){
+ const r=v06RemData.reminders[i];
+ if(typeof pick==='function'&&r.template_id){
+  pick(r.template_id);
+  if(typeof fillValues==='function'&&r.values)fillValues(r.values);
+ }else{
+  document.dispatchEvent(new CustomEvent('v06:open-template',{detail:r}));
+  alert('Mẫu sớ gợi ý: '+r.template_id+'\nNgày cúng: '+r.ngay_duong_vn);
+ }
+}
+function v06RemOpenVanKhan(i){
+ const r=v06RemData.reminders[i];
+ const boxes=document.querySelectorAll('.bkPick');
+ if(boxes.length&&r.vankhan_id){
+  boxes.forEach(b=>{b.checked=(b.value===r.vankhan_id)});
+  if(typeof bkExtraFields==='function')bkExtraFields();
+  const v=r.values||{};
+  const set=(id,val)=>{const el=document.getElementById(id);if(el&&val)el.value=val};
+  set('bkHoTen',v.ho_ten);set('bkDiaChi',v.dia_chi);set('bkNgay',r.ngay_duong);
+  const book=document.getElementById('bookBox');
+  if(book)book.scrollIntoView({behavior:'smooth'});
+  if(typeof renderBook==='function')renderBook();
+ }else{
+  document.dispatchEvent(new CustomEvent('v06:open-vankhan',{detail:r}));
+  alert('Bài văn khấn gợi ý: '+r.vankhan_id);
+ }
+}
+async function v06RemDismiss(i){
+ const r=v06RemData.reminders[i];
+ await fetch('/api/v06/reminders/dismiss',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({key:r.key})});
+ v06RemLoad();
+}
+function v06RemLapChanged(){
+ const lap=document.getElementById('v06RemLap').value;
+ document.getElementById('v06RemThangWrap').style.display=lap==='hang-thang'?'none':'';
+ document.getElementById('v06RemNamWrap').style.display=lap==='mot-lan'?'':'none';
+}
+function v06RemClearForm(){
+ ['v06RemId','v06RemTitle','v06RemNgay','v06RemThang','v06RemNam','v06RemTemplate','v06RemNote']
+  .forEach(id=>document.getElementById(id).value='');
+ document.getElementById('v06RemTruoc').value=7;
+ document.getElementById('v06RemTat').checked=false;
+ document.getElementById('v06RemFormTitle').textContent='Thêm nhắc thủ công';
+ document.getElementById('v06RemMsg').innerHTML='';
+}
+function v06RemEdit(i){
+ const m=v06RemData.manual[i];
+ document.getElementById('v06RemId').value=m.id;
+ document.getElementById('v06RemTitle').value=m.tieu_de;
+ document.getElementById('v06RemKieu').value=m.kieu_ngay;
+ document.getElementById('v06RemLap').value=m.lap_lai;
+ document.getElementById('v06RemNgay').value=m.ngay;
+ document.getElementById('v06RemThang').value=m.thang||'';
+ document.getElementById('v06RemNam').value=m.nam||'';
+ document.getElementById('v06RemTruoc').value=m.nhac_truoc_ngay;
+ document.getElementById('v06RemTemplate').value=m.template_id||'';
+ document.getElementById('v06RemNote').value=m.ghi_chu||'';
+ document.getElementById('v06RemTat').checked=!!m.tat;
+ document.getElementById('v06RemFormTitle').textContent='Sửa nhắc thủ công';
+ v06RemLapChanged();
+ document.getElementById('v06RemTitle').focus();
+}
+async function v06RemSave(){
+ const body={
+  id:document.getElementById('v06RemId').value,
+  tieu_de:document.getElementById('v06RemTitle').value.trim(),
+  kieu_ngay:document.getElementById('v06RemKieu').value,
+  lap_lai:document.getElementById('v06RemLap').value,
+  ngay:+document.getElementById('v06RemNgay').value,
+  thang:+document.getElementById('v06RemThang').value,
+  nam:+document.getElementById('v06RemNam').value,
+  nhac_truoc_ngay:+document.getElementById('v06RemTruoc').value,
+  template_id:document.getElementById('v06RemTemplate').value.trim(),
+  ghi_chu:document.getElementById('v06RemNote').value.trim(),
+  tat:document.getElementById('v06RemTat').checked
+ };
+ const r=await fetch('/api/v06/reminders/manual/save',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const msg=document.getElementById('v06RemMsg');
+ if(!r.ok){msg.innerHTML='<div class="err">'+v06Esc(await r.text())+'</div>';return}
+ msg.innerHTML='<div class="warn">Đã lưu nhắc thủ công.</div>';
+ v06RemClearForm();v06RemLoad();
+}
+async function v06RemDelete(i){
+ const m=v06RemData.manual[i];
+ if(!confirm('Xóa nhắc "'+m.tieu_de+'"?'))return;
+ await fetch('/api/v06/reminders/manual/delete',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.id})});
+ v06RemLoad();
+}
+document.addEventListener('DOMContentLoaded',v06RemLoad);
+if(document.readyState!=='loading')v06RemLoad();
+</script>
+
+<!-- v0.6.0 hạng mục 7: nhập sớ cũ thành mẫu tự tạo. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (gợi ý: sau section thư viện mẫu,
+     cạnh khu sửa mẫu). Dùng API /api/v06/import/* (v06_import.go).
+     Cần đăng ký registerV06Import(mux) trong main.go.
+     Sau khi lưu mẫu, mảnh tự tải lại danh sách mẫu (T/drawTemplates nếu có)
+     và nút "Mở mẫu vừa nhập" dùng pick() sẵn có của trang chính. -->
+<section id="v06ImportSection">
+<h2>Nhập sớ cũ của gia đình thành mẫu riêng</h2>
+<p class="small">Nhập bản sớ cũ từ <b>file Word .docx</b>, <b>văn bản dán trực tiếp</b> hoặc
+<b>ảnh chụp</b> (Gemini chép lại chữ bằng API key của bạn). Nội dung được <b>giữ nguyên văn</b>
+ở lớp nghĩa; lớp Hán/phiên âm để trống kèm dấu cần bổ sung — phần mềm không tự dịch, không tự đoán chữ.
+Mẫu nhập là <b>bản nháp chờ duyệt</b>, hãy đối chiếu bản gốc và nhờ thầy duyệt trước khi dùng chính thức.</p>
+<div id="v06ImportStatus" class="small"></div>
+<div class="cols">
+<div class="panel"><h3>1) Nhập file Word / văn bản</h3>
+<label>Chọn file .docx, .txt hoặc .md (Word tối đa 10 MB, văn bản 2 MB)</label>
+<input type="file" id="v06ImportFile" accept=".docx,.txt,.md,.text">
+<label>Tên mẫu (để trống = lấy theo tên file)</label>
+<input id="v06ImportFileTen" placeholder="Ví dụ: Sớ giỗ cũ của họ Nguyễn">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendFile(true)">Xem trước</button>
+<button onclick="v06ImportSendFile(false)">Nhập và lưu mẫu</button>
+</div>
+<p class="small">File .doc cũ hoặc PDF: mở bằng Word lưu lại .docx, hoặc sao chép chữ dán ở ô bên cạnh.</p>
+</div>
+<div class="panel"><h3>2) Dán văn bản sớ cũ</h3>
+<label>Tên mẫu</label>
+<input id="v06ImportTextTen" placeholder="Ví dụ: Văn khấn giỗ chép tay của cụ">
+<label>Nội dung (mỗi đoạn cách nhau một dòng trống)</label>
+<textarea id="v06ImportText" rows="7" placeholder="Dán nguyên văn bản sớ cũ vào đây..."></textarea>
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendText(true)">Xem trước</button>
+<button onclick="v06ImportSendText(false)">Nhập và lưu mẫu</button>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>3) Nhập ảnh chụp sớ cũ (Gemini đọc ảnh)</h3>
+<p class="small">Ảnh được gửi tới Google Gemini bằng API key đã cấu hình trong mục Trợ lý AI để chép lại chữ;
+ảnh không lưu trong phần mềm. Chụp thẳng trang, đủ sáng, rõ chữ; bản chép tự động có thể sai chữ nên
+bắt buộc đối chiếu ảnh gốc. Hỗ trợ JPG, PNG, WEBP, GIF, HEIC, tối đa 8 MB.</p>
+<label>Chọn ảnh sớ cũ</label>
+<input type="file" id="v06ImportImage" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+<label>Tên mẫu</label>
+<input id="v06ImportImageTen" placeholder="Ví dụ: Sớ giỗ chụp từ bản giấy cũ">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendImage(true)">Đọc ảnh, xem trước</button>
+<button onclick="v06ImportSendImage(false)">Đọc ảnh và lưu mẫu</button>
+</div>
+</div>
+<div id="v06ImportMsg" style="margin-top:12px"></div>
+<div id="v06ImportPreview"></div>
+</section>
+<script>
+let v06ImportLast=null;
+function v06ImpEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function v06ImportLoadStatus(){
+ try{
+  const st=await (await fetch('/api/v06/import/status')).json();
+  document.getElementById('v06ImportStatus').innerHTML=st.gemini_configured?
+   'Gemini đã cấu hình (model '+v06ImpEsc(st.gemini_model)+') — nhập ảnh dùng được.':
+   '<span style="color:var(--red)"><b>Chưa cấu hình Gemini API key</b> nên chưa nhập ảnh được; '+
+   'nhập Word/văn bản vẫn dùng offline. Dán key trong mục Trợ lý AI để bật nhập ảnh.</span>';
+ }catch(e){/* endpoint chưa đăng ký: để trống, lỗi hiện khi bấm nhập */}
+}
+function v06ImportShow(data){
+ v06ImportLast=data;
+ const t=data.template||{};
+ const warn=(data.canh_bao||[]).map(x=>'<div class="warn">'+v06ImpEsc(x)+'</div>').join('');
+ document.getElementById('v06ImportMsg').innerHTML=
+  '<div class="warn"><b>'+v06ImpEsc(data.note||'')+'</b><br>Mẫu: <b>'+v06ImpEsc(t.ten)+'</b> '+
+  '<span class="badge draft">Nháp — chờ duyệt</span><span class="badge">Tự tạo</span> '+
+  data.so_doan+' đoạn · mã mẫu '+v06ImpEsc(t.id)+'</div>'+warn+
+  (data.preview?'':'<div class="row"><button onclick="v06ImportOpen()">Mở mẫu vừa nhập</button></div>');
+ document.getElementById('v06ImportPreview').innerHTML=
+  '<div class="panel" style="margin-top:10px"><h3>Xem trước nội dung nhập</h3>'+
+  (t.doan||[]).map(s=>'<div class="seg">'+
+   (s.han?'<div class="han">'+v06ImpEsc(s.han)+'</div>':'')+
+   (s.phien_am?'<div class="phien">'+v06ImpEsc(s.phien_am)+'</div>':'')+
+   (s.dich_nghia?'<div class="vi">'+v06ImpEsc(s.dich_nghia)+'</div>':'')+
+   '</div>').join('')+'</div>';
+ if(!data.preview)v06ImportRefreshTemplates();
+}
+async function v06ImportRefreshTemplates(){
+ try{
+  const r=await (await fetch('/api/templates')).json();
+  if(typeof T!=='undefined'&&r.templates){T=r.templates}
+  if(typeof drawTemplates==='function')drawTemplates();
+  if(typeof drawEditorList==='function')drawEditorList();
+ }catch(e){/* trang chính tự tải lại khi mở lại */}
+}
+function v06ImportOpen(){
+ if(v06ImportLast&&typeof pick==='function')pick(v06ImportLast.template.id);
+}
+async function v06ImportHandle(resp){
+ if(!resp.ok){
+  document.getElementById('v06ImportMsg').innerHTML=
+   '<div class="err">'+v06ImpEsc(await resp.text())+'</div>';
+  document.getElementById('v06ImportPreview').innerHTML='';
+  return;
+ }
+ v06ImportShow(await resp.json());
+}
+function v06ImportBusy(btnText){
+ document.getElementById('v06ImportMsg').innerHTML='<div class="warn">'+btnText+'</div>';
+}
+async function v06ImportSendFile(preview){
+ const input=document.getElementById('v06ImportFile');
+ if(!input.files.length){alert('Chọn file .docx/.txt/.md trước đã.');return}
+ const fd=new FormData();
+ fd.append('file',input.files[0]);
+ fd.append('ten',document.getElementById('v06ImportFileTen').value.trim());
+ if(preview)fd.append('preview','1');
+ v06ImportBusy('Đang đọc file...');
+ await v06ImportHandle(await fetch('/api/v06/import/file',{method:'POST',body:fd}));
+}
+async function v06ImportSendText(preview){
+ const text=document.getElementById('v06ImportText').value;
+ if(!text.trim()){alert('Dán nội dung sớ cũ vào ô văn bản trước đã.');return}
+ v06ImportBusy('Đang nhập văn bản...');
+ await v06ImportHandle(await fetch('/api/v06/import/text',{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({ten:document.getElementById('v06ImportTextTen').value.trim(),
+   text:text,preview:preview})}));
+}
+async function v06ImportSendImage(preview){
+ const input=document.getElementById('v06ImportImage');
+ if(!input.files.length){alert('Chọn ảnh sớ cũ trước đã.');return}
+ const fd=new FormData();
+ fd.append('file',input.files[0]);
+ fd.append('ten',document.getElementById('v06ImportImageTen').value.trim());
+ if(preview)fd.append('preview','1');
+ v06ImportBusy('Đang gửi ảnh cho Gemini chép lại chữ, chờ ít giây...');
+ await v06ImportHandle(await fetch('/api/v06/import/image',{method:'POST',body:fd}));
+}
+document.addEventListener('DOMContentLoaded',v06ImportLoadStatus);
+if(document.readyState!=='loading')v06ImportLoadStatus();
+</script>
+
+<!--
+  Mảnh giao diện v0.6.0 (nhóm B): Quy trình duyệt mẫu 99 mẫu.
+  Điều phối: dán nguyên khối này vào web/index.html trong khu quản trị
+  (sau đăng nhập admin), rồi gọi v06rLoad() khi mở khu quản trị.
+  Cần backend registerV06Review(mux). Dùng biến adminToken sẵn có của
+  index.html nếu có; không có thì vẫn xem được danh sách/tiến độ,
+  thao tác duyệt sẽ báo cần đăng nhập quản trị.
+-->
+<section id="v06Review">
+  <h2>Duyệt mẫu sớ — nháp → đã duyệt → chính thức</h2>
+  <p class="small">Cả 99 mẫu hiện là <b>nháp chờ duyệt</b>. Thầy/chùa/đền duyệt từng mẫu:
+    ghi tên người duyệt + ghi chú dị bản (nếu bản địa phương đọc khác), chuyển
+    <b>Đã duyệt</b>, rồi <b>Chính thức</b> khi đã chốt. Mẫu đã duyệt/chính thức bị
+    <b>khóa sửa nội dung</b> — muốn sửa phải trả về nháp trước. Trạng thái duyệt đi kèm
+    gói cập nhật mẫu ký số khi phát hành.</p>
+  <div id="v06rProgress" class="warn">Đang tải tiến độ duyệt…</div>
+  <div class="row">
+    <select id="v06rFilterStatus" style="flex:1" onchange="v06rLoad()">
+      <option value="">Tất cả trạng thái duyệt</option>
+      <option value="nhap">Nháp — chờ duyệt</option>
+      <option value="da-duyet">Đã duyệt</option>
+      <option value="chinh-thuc">Chính thức</option>
+    </select>
+    <select id="v06rFilterTang" style="flex:1" onchange="v06rLoad()">
+      <option value="">Tất cả các tầng</option>
+      <option value="1">Tầng 1 (20 mẫu)</option>
+      <option value="2">Tầng 2 (61 mẫu)</option>
+      <option value="3">Tầng 3 (18 mẫu)</option>
+    </select>
+    <input id="v06rSearch" placeholder="Tìm mẫu…" style="flex:2" oninput="v06rLoad()">
+  </div>
+  <div class="row" style="margin-top:10px">
+    <input id="v06rReviewer" placeholder="Tên người duyệt (ví dụ: Thầy … / chùa …)" style="flex:2">
+    <input id="v06rNote" placeholder="Ghi chú dị bản (nếu có)" style="flex:2">
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="v06rBulk('da-duyet')">Duyệt các mẫu đã chọn</button>
+    <button onclick="v06rBulk('chinh-thuc')">Chuyển chính thức</button>
+    <button class="alt" onclick="v06rBulk('nhap')">Trả về nháp (mở khóa sửa)</button>
+    <button class="alt" onclick="v06rExport()">Xuất trạng thái duyệt (JSON)</button>
+    <label class="small" style="margin:0">Nhập trạng thái duyệt
+      <input type="file" accept=".json,application/json" style="width:auto" onchange="v06rImport(event)">
+    </label>
+  </div>
+  <p class="small" id="v06rMsg"></p>
+  <div id="v06rList" class="list"></div>
+</section>
+<script>
+function v06rEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06rHeaders(){return (typeof adminToken!=='undefined'&&adminToken)?{'X-Admin-Token':adminToken}:{}}
+let v06rItems=[];
+async function v06rLoad(){
+  const q=new URLSearchParams();
+  const st=document.getElementById('v06rFilterStatus').value;
+  const tang=document.getElementById('v06rFilterTang').value;
+  const search=document.getElementById('v06rSearch').value.trim();
+  if(st)q.set('trang_thai',st);
+  if(tang)q.set('tang',tang);
+  if(search)q.set('q',search);
+  let out;
+  try{out=await (await fetch('/api/v06/review?'+q)).json()}catch(e){
+    document.getElementById('v06rProgress').textContent='Không tải được danh sách duyệt mẫu.';return}
+  const p=out.progress;
+  document.getElementById('v06rProgress').innerHTML=
+    '<b>Tiến độ duyệt: '+p.da_duyet+' đã duyệt + '+p.chinh_thuc+' chính thức / '+p.tong+' mẫu ('+
+    p.phan_tram_xong.toFixed(1)+'%)</b> · còn '+p.nhap+' mẫu nháp chờ duyệt'+
+    ' · tầng 1: '+p.theo_tang['1'].da_xong+'/'+p.theo_tang['1'].tong+
+    ' · tầng 2: '+p.theo_tang['2'].da_xong+'/'+p.theo_tang['2'].tong+
+    ' · tầng 3: '+p.theo_tang['3'].da_xong+'/'+p.theo_tang['3'].tong+
+    '<div style="height:12px;background:#e8e2d2;border-radius:6px;margin-top:8px">'+
+    '<div style="height:12px;border-radius:6px;background:var(--red,#7b1e1e);width:'+p.phan_tram_xong+'%"></div></div>';
+  v06rItems=out.items||[];
+  document.getElementById('v06rList').innerHTML=v06rItems.map(it=>
+    '<div><span><label class="chk" style="margin:0"><input type="checkbox" class="v06rPick" value="'+v06rEsc(it.id)+'"> '+
+    '<span><b>'+v06rEsc(it.ten)+'</b> <span class="badge">tầng '+it.tang+'</span> '+
+    '<span class="badge'+(it.trang_thai_duyet==='nhap'?' draft':'')+'">'+v06rEsc(it.trang_thai_duyet_nhan)+'</span>'+
+    (it.khoa_sua?' <span class="badge">🔒 khóa sửa</span>':'')+
+    '<br><span class="small">'+v06rEsc(it.nhom)+' · '+v06rEsc(it.su_kien)+
+    (it.nguoi_duyet?' · duyệt bởi '+v06rEsc(it.nguoi_duyet)+(it.ngay_duyet?' ngày '+v06rEsc(it.ngay_duyet):''):'')+
+    (it.ghi_chu_di_ban?' · dị bản: '+v06rEsc(it.ghi_chu_di_ban):'')+'</span></span></label></span>'+
+    '<span class="row">'+
+    (it.trang_thai_duyet==='nhap'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'da-duyet\')">Duyệt</button>':'')+
+    (it.trang_thai_duyet==='da-duyet'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'chinh-thuc\')">Chính thức</button>'+
+      '<button class="alt" onclick="v06rOne(\''+it.id+'\',\'nhap\')">Trả về nháp</button>':'')+
+    (it.trang_thai_duyet==='chinh-thuc'?'<button class="alt" onclick="v06rOne(\''+it.id+'\',\'da-duyet\')">Hạ xuống đã duyệt</button>':'')+
+    '</span></div>').join('')
+    ||'<p class="small">Không có mẫu nào khớp bộ lọc.</p>';
+}
+async function v06rUpdate(ids,status){
+  const reviewer=document.getElementById('v06rReviewer').value.trim();
+  const note=document.getElementById('v06rNote').value.trim();
+  if(status!=='nhap'&&!reviewer){alert('Ghi tên người duyệt trước đã.');return}
+  const r=await fetch('/api/v06/review/update',{method:'POST',headers:v06rHeaders(),
+    body:JSON.stringify({ids:ids,trang_thai:status,nguoi_duyet:reviewer,ghi_chu_di_ban:note})});
+  if(!r.ok){alert('Không cập nhật được duyệt mẫu: '+await r.text());return}
+  const out=await r.json();
+  document.getElementById('v06rMsg').textContent='Đã cập nhật '+out.updated.length+' mẫu'+
+    ((out.skipped&&out.skipped.length)?(' · bỏ qua '+out.skipped.length+': '+out.skipped.map(s=>s.id+' ('+s.ly_do+')').join('; ')):'')+'.';
+  v06rLoad();
+}
+function v06rOne(id,status){v06rUpdate([id],status)}
+function v06rBulk(status){
+  const ids=[...document.querySelectorAll('.v06rPick:checked')].map(x=>x.value);
+  if(!ids.length){alert('Chọn ít nhất một mẫu (tick ô trước tên mẫu).');return}
+  v06rUpdate(ids,status);
+}
+async function v06rExport(){
+  const r=await fetch('/api/v06/review/export',{headers:v06rHeaders()});
+  if(!r.ok){alert('Cần đăng nhập quản trị để xuất trạng thái duyệt.');return}
+  const blob=await r.blob();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='quangdev-so-trang-thai-duyet.json';a.click();
+  URL.revokeObjectURL(a.href);
+}
+async function v06rImport(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=await fetch('/api/v06/review/import',{method:'POST',headers:v06rHeaders(),body:await f.text()});
+  e.target.value='';
+  if(!r.ok){alert('Không nhập được trạng thái duyệt: '+await r.text());return}
+  const out=await r.json();
+  alert('Đã nhập trạng thái duyệt: thêm '+out.added+', cập nhật '+out.updated+', bỏ qua '+out.skipped+'.');
+  v06rLoad();
+}
+if(document.readyState!=='loading')v06rLoad();else document.addEventListener('DOMContentLoaded',v06rLoad);
+</script>
+
+<!--
+  Mảnh giao diện v0.6.0 (nhóm B): Kiểm tra cập nhật mẫu + thu hồi key.
+  Điều phối: dán nguyên khối này vào web/index.html (mục Bản quyền/Cập nhật
+  mẫu hoặc khu quản trị), rồi gọi v06uLoad() khi mở trang. Cần backend
+  registerV06UpdateCheck(mux). Nút "Tải và nạp cập nhật online" gọi hàm
+  applyLibraryOnline() sẵn có của index.html nếu có.
+  Bối cảnh chốt với Phùng: chưa có máy chủ — file/USB là luồng chính,
+  URL để trống sẵn, sau này có máy chủ điền vào Cài đặt là dùng.
+-->
+<div id="v06uBanner" class="warn" style="display:none"></div>
+<section id="v06Update">
+  <h2>Cập nhật mẫu &amp; thu hồi key</h2>
+  <p class="small"><b>Chưa có máy chủ — dùng file/USB là chính:</b> ở máy quản trị xuất
+    <b>gói cập nhật mẫu ký số</b> và <b>danh sách thu hồi</b> ra file, chép USB sang máy
+    khách, nạp ở mục Bản quyền/Cập nhật mẫu. URL cập nhật/thu hồi để trống sẵn trong
+    Khu quản trị → Cài đặt; sau này có máy chủ, điền URL vào là kiểm tra qua mạng
+    (tay + định kỳ) chạy ngay, không cần cài lại phần mềm.</p>
+  <div id="v06uStatus" class="warn">Đang tải trạng thái cập nhật…</div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="v06uCheckNow()">Kiểm tra cập nhật ngay</button>
+    <button class="alt" id="v06uApplyBtn" style="display:none" onclick="v06uApply()">Tải và nạp cập nhật online</button>
+    <button class="alt" id="v06uDismissBtn" style="display:none" onclick="v06uDismiss()">Để sau</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label class="chk" style="margin:0"><input type="checkbox" id="v06uEnabled" onchange="v06uConfig()">
+      Tự kiểm tra định kỳ khi có mạng (chỉ chạy khi đã điền URL máy chủ)</label>
+    <label style="margin:0">Chu kỳ (giờ)
+      <input type="number" id="v06uInterval" min="1" max="720" step="1" style="width:90px" onchange="v06uConfig()">
+    </label>
+  </div>
+  <p class="small">Đổi cấu hình định kỳ cần đăng nhập quản trị. Kiểm tra chỉ <b>báo</b> có bản
+    mẫu mới (bấm nạp mới nạp); danh sách thu hồi tải về sẽ áp dụng luôn vì đã ký số.</p>
+</section>
+<script>
+function v06uEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06uHeaders(){return (typeof adminToken!=='undefined'&&adminToken)?{'X-Admin-Token':adminToken}:{}}
+function v06uWhen(unix){return unix?new Date(unix*1000).toLocaleString('vi-VN'):'chưa kiểm tra lần nào'}
+let v06uState=null;
+function v06uDraw(st){
+  v06uState=st;
+  const banner=document.getElementById('v06uBanner');
+  if(st.notify){
+    banner.style.display='';
+    banner.innerHTML='<b>Có thư viện mẫu mới: phiên bản '+v06uEsc(st.new_version)+'</b> ('+
+      st.template_count+' mẫu'+(st.released_at?', phát hành '+v06uEsc(st.released_at):'')+')'+
+      (st.note?' — '+v06uEsc(st.note):'')+
+      '. Bấm “Tải và nạp cập nhật online” ở mục Cập nhật mẫu để cập nhật, hoặc nạp gói từ file/USB.';
+  }else banner.style.display='none';
+  document.getElementById('v06uApplyBtn').style.display=st.has_update?'':'none';
+  document.getElementById('v06uDismissBtn').style.display=st.notify?'':'none';
+  document.getElementById('v06uEnabled').checked=!!st.enabled;
+  document.getElementById('v06uInterval').value=st.interval_hours||24;
+  let html='';
+  if(st.mode==='file-usb'){
+    html+='<b>Chế độ hiện tại: file/USB</b> (chưa cấu hình URL máy chủ). '+v06uEsc(st.offline_hint)+'<br>';
+  }else{
+    html+='<b>Chế độ hiện tại: qua mạng</b> — URL cập nhật '+(st.update_url_set?'đã cấu hình':'chưa cấu hình')+
+      ', URL thu hồi '+(st.revocation_url_set?'đã cấu hình':'chưa cấu hình')+'.<br>';
+  }
+  html+='Thư viện mẫu hiện tại: <b>'+v06uEsc(st.current_version)+'</b>'+
+    (st.has_update?' · có bản mới <b>'+v06uEsc(st.new_version)+'</b>':'')+'<br>'+
+    'Lần kiểm tra cuối: '+v06uWhen(st.last_check_at)+
+    (st.last_source?' ('+(st.last_source==='dinh-ky'?'tự động định kỳ':'bấm tay')+')':'')+
+    (st.next_check_at&&st.enabled?' · lần định kỳ tới: '+v06uWhen(st.next_check_at):'')+'<br>';
+  if(st.revocation_checked)
+    html+='Thu hồi key: đã kiểm tra, thêm '+st.revocation_added+' key bị thu hồi.<br>';
+  if(st.last_error)
+    html+='<span class="small">Lỗi lần kiểm tra cuối: '+v06uEsc(st.last_error)+'</span>';
+  document.getElementById('v06uStatus').innerHTML=html;
+}
+async function v06uLoad(){
+  try{v06uDraw(await (await fetch('/api/v06/update/status',{headers:v06uHeaders()})).json())}
+  catch(e){document.getElementById('v06uStatus').textContent='Không tải được trạng thái cập nhật.'}
+}
+async function v06uCheckNow(){
+  document.getElementById('v06uStatus').textContent='Đang kiểm tra cập nhật…';
+  try{
+    const st=await (await fetch('/api/v06/update/check-now',{method:'POST',headers:v06uHeaders()})).json();
+    v06uDraw(st);
+    if(st.ok&&!st.has_update)alert('Đã kiểm tra: thư viện mẫu đang ở phiên bản mới nhất ('+st.current_version+'), thu hồi đã áp dụng nếu có.');
+    else if(st.ok&&st.has_update)alert('Có thư viện mẫu mới: phiên bản '+st.new_version+'. Bấm “Tải và nạp cập nhật online” để cập nhật.');
+    else alert(st.error||st.last_error||'Kiểm tra cập nhật chưa thành công.');
+  }catch(e){alert('Không kiểm tra được cập nhật (máy chủ phần mềm không phản hồi).');v06uLoad()}
+}
+async function v06uApply(){
+  if(typeof applyLibraryOnline==='function'){await applyLibraryOnline();v06uLoad();return}
+  const r=await fetch('/api/library/apply-online',{method:'POST'});
+  if(!r.ok){alert('Không cập nhật được: '+await r.text());return}
+  const out=await r.json();
+  alert('Đã cập nhật thư viện mẫu lên phiên bản '+out.library_version+'.');
+  v06uLoad();
+}
+async function v06uDismiss(){
+  const st=await (await fetch('/api/v06/update/dismiss',{method:'POST',
+    body:JSON.stringify({version:v06uState?v06uState.new_version:''})})).json();
+  v06uDraw(st);
+}
+async function v06uConfig(){
+  const body={enabled:document.getElementById('v06uEnabled').checked,
+    interval_hours:parseInt(document.getElementById('v06uInterval').value,10)||24};
+  const r=await fetch('/api/v06/update/config',{method:'POST',headers:v06uHeaders(),body:JSON.stringify(body)});
+  if(!r.ok){alert('Cần đăng nhập quản trị để đổi cấu hình kiểm tra định kỳ.');v06uLoad();return}
+  v06uDraw(await r.json());
+}
+if(document.readyState!=='loading')v06uLoad();else document.addEventListener('DOMContentLoaded',v06uLoad);
+setInterval(v06uLoad,5*60*1000); // làm mới thông báo bản mới mỗi 5 phút
+</script>
+
+<!-- v0.6.0 hạng mục 8: in ấn chuyên nghiệp. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (sau section hồ sơ/lịch sử).
+     Dùng API /api/v06/print/* (v06_print.go). Không cần sửa JS cũ;
+     khi in hàng loạt, mảnh này ghi vào #printArea sẵn có của trang chính. -->
+<section id="v06PrintSection">
+<h2>In ấn chuyên nghiệp — hồ sơ máy in &amp; in hàng loạt</h2>
+<p class="small" id="v06PrintLimits"></p>
+<div class="cols">
+<div class="panel"><h3>Hồ sơ máy in</h3>
+<div class="list" id="v06PrintList"></div>
+<label>Tên hồ sơ (vd: Canon G3010 — giấy vàng)</label><input id="v06PrintName">
+<div class="paperRow">
+<div><label>Khổ giấy rộng (mm)</label><input id="v06PrintW" type="number" value="210"></div>
+<div><label>Khổ giấy dài (mm)</label><input id="v06PrintH" type="number" value="297"></div>
+</div>
+<div class="paperRow">
+<div><label>Lề trên (mm)</label><input id="v06PrintMT" type="number" step="0.5" value="10"></div>
+<div><label>Lề phải (mm)</label><input id="v06PrintMR" type="number" step="0.5" value="10"></div>
+<div><label>Lề dưới (mm)</label><input id="v06PrintMB" type="number" step="0.5" value="10"></div>
+<div><label>Lề trái (mm)</label><input id="v06PrintML" type="number" step="0.5" value="10"></div>
+</div>
+<div class="paperRow">
+<div><label>Độ lệch X (mm, + sang phải)</label><input id="v06PrintOX" type="number" step="0.5" value="0"></div>
+<div><label>Độ lệch Y (mm, + xuống dưới)</label><input id="v06PrintOY" type="number" step="0.5" value="0"></div>
+</div>
+<label class="chk"><input type="checkbox" id="v06PrintDefault"> Đặt làm hồ sơ in mặc định</label>
+<div class="row" style="margin-top:10px">
+<button onclick="v06PrintSave()">Lưu hồ sơ in</button>
+<button class="alt" onclick="v06PrintTestPage()">In trang thử căn lề</button>
+<button class="alt" onclick="v06PrintClearForm()">Tạo mới</button>
+</div>
+<p class="small">Cách căn máy in: lưu hồ sơ → in trang thử (có thước mm) → đo độ lệch
+thật bằng thước kẻ → nhập độ lệch X/Y → in thử lại tới khi khung đỏ khớp lề.</p>
+</div>
+
+<div class="panel"><h3>In nhiều bản / in hàng loạt theo hồ sơ gia chủ</h3>
+<label>Mẫu sớ</label><select id="v06BatchTemplate"></select>
+<div class="paperRow">
+<div><label>Ngày cúng (chung)</label><input id="v06BatchDate" type="date"></div>
+<div><label>Nơi cúng (chung)</label><input id="v06BatchPlace" value="tại gia"></div>
+<div><label>Số bản mỗi hồ sơ</label><input id="v06BatchCopies" type="number" min="1" max="50" value="1"></div>
+</div>
+<label>Hồ sơ máy in</label><select id="v06BatchPrinter"></select>
+<label>Chế độ chữ</label>
+<select id="v06BatchMode">
+<option value="both">Song ngữ Hán – Việt</option>
+<option value="han">Chỉ Hán tự</option>
+<option value="vi">Chỉ tiếng Việt</option>
+</select>
+<label class="chk"><input type="checkbox" id="v06BatchPhien" checked> Hiện phiên âm</label>
+<h3 style="margin-top:14px">Chọn hồ sơ gia chủ đã lưu</h3>
+<div class="list" id="v06BatchHouseholds"></div>
+<div class="row" style="margin-top:10px">
+<button onclick="v06BatchPrint()">Xếp trang &amp; mở hộp thoại in</button>
+</div>
+<p class="small">Mỗi hồ sơ thành một trang (nhân theo số bản). Trong hộp thoại in:
+chọn máy in, đặt lề <b>None/Minimum</b>, tỉ lệ <b>100%</b>; muốn PDF thì chọn
+<b>Save as PDF</b>. Không chọn hồ sơ nào = in nhiều bản từ thông tin chung.</p>
+<div id="v06BatchMsg"></div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let profiles=[],editingId='';
+async function loadProfiles(){
+  const r=await (await fetch('/api/v06/print/profiles')).json();
+  profiles=r.profiles||[];
+  $('v06PrintLimits').textContent=r.limits_note||'';
+  $('v06PrintList').innerHTML=profiles.map(p=>
+    `<div><span><b>${esc(p.name)}</b>${p.is_default?' <span class="badge">Mặc định</span>':''}
+     <span class="small">${p.paper.w_mm}×${p.paper.h_mm}mm · lề ${p.margin_top_mm}/${p.margin_right_mm}/${p.margin_bottom_mm}/${p.margin_left_mm} · lệch ${p.offset_x_mm}/${p.offset_y_mm}</span></span>
+     <span><button class="alt" onclick="v06PrintEdit('${p.id}')">Sửa</button>
+     <button class="alt" onclick="v06PrintDelete('${p.id}')">Xoá</button></span></div>`).join('')
+    ||'<p class="small">Chưa có hồ sơ máy in nào — đang dùng mặc định A4, lề 10mm.</p>';
+  $('v06BatchPrinter').innerHTML='<option value="">— Hồ sơ mặc định —</option>'+
+    profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+}
+window.v06PrintEdit=function(id){
+  const p=profiles.find(x=>x.id===id);if(!p)return;editingId=id;
+  $('v06PrintName').value=p.name;$('v06PrintW').value=p.paper.w_mm;$('v06PrintH').value=p.paper.h_mm;
+  $('v06PrintMT').value=p.margin_top_mm;$('v06PrintMR').value=p.margin_right_mm;
+  $('v06PrintMB').value=p.margin_bottom_mm;$('v06PrintML').value=p.margin_left_mm;
+  $('v06PrintOX').value=p.offset_x_mm;$('v06PrintOY').value=p.offset_y_mm;
+  $('v06PrintDefault').checked=!!p.is_default;
+};
+window.v06PrintClearForm=function(){editingId='';$('v06PrintName').value='';};
+window.v06PrintSave=async function(){
+  const body={id:editingId,name:$('v06PrintName').value,
+    paper:{w_mm:+$('v06PrintW').value,h_mm:+$('v06PrintH').value},
+    margin_top_mm:+$('v06PrintMT').value,margin_right_mm:+$('v06PrintMR').value,
+    margin_bottom_mm:+$('v06PrintMB').value,margin_left_mm:+$('v06PrintML').value,
+    offset_x_mm:+$('v06PrintOX').value,offset_y_mm:+$('v06PrintOY').value,
+    is_default:$('v06PrintDefault').checked};
+  const r=await fetch('/api/v06/print/profiles',{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok){alert(await r.text());return}
+  const out=await r.json();editingId=out.profile.id;loadProfiles();
+  alert('Đã lưu hồ sơ in “'+out.profile.name+'”.');
+};
+window.v06PrintDelete=async function(id){
+  if(!confirm('Xoá hồ sơ máy in này?'))return;
+  await fetch('/api/v06/print/profiles/delete',{method:'POST',body:JSON.stringify({id})});
+  if(editingId===id)editingId='';loadProfiles();
+};
+window.v06PrintTestPage=function(){
+  const id=editingId||$('v06BatchPrinter').value;
+  window.open('/api/v06/print/test-page'+(id?'?profile_id='+encodeURIComponent(id):''),'_blank');
+};
+async function loadBatch(){
+  const t=await (await fetch('/api/templates')).json();
+  $('v06BatchTemplate').innerHTML=(t.templates||[]).filter(x=>x.doan&&x.doan.length)
+    .map(x=>`<option value="${x.id}">${esc(x.ten)}</option>`).join('');
+  const s=await (await fetch('/api/store')).json();
+  $('v06BatchHouseholds').innerHTML=(s.profiles||[]).map((p,i)=>
+    `<label class="chk"><input type="checkbox" class="v06Household" value="${i}">
+     <span><b>${esc(p.ho_ten||'')}</b> <span class="small">${esc(p.nam_sinh||'')} · ${esc(p.dia_chi||'')}</span></span></label>`).join('')
+    ||'<p class="small">Chưa có hồ sơ gia chủ nào đã lưu.</p>';
+  $('v06BatchDate').value=new Date().toISOString().slice(0,10);
+}
+window.v06BatchPrint=async function(){
+  const indexes=[...document.querySelectorAll('.v06Household:checked')].map(x=>+x.value);
+  const body={template_id:$('v06BatchTemplate').value,
+    values:{ngay_cung:$('v06BatchDate').value,noi_cung:$('v06BatchPlace').value},
+    copies:+$('v06BatchCopies').value||1,household_indexes:indexes,
+    print_profile_id:$('v06BatchPrinter').value};
+  const r=await fetch('/api/v06/print/batch',{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok){$('v06BatchMsg').innerHTML='<div class="err">'+esc(await r.text())+'</div>';return}
+  const out=await r.json(),p=out.print_profile,mode=$('v06BatchMode').value,phien=$('v06BatchPhien').checked;
+  const missing=out.items.filter(i=>(i.render.missing||[]).length);
+  $('v06BatchMsg').innerHTML=
+    `<div class="${missing.length?'warn':'small'}">Đã xếp ${out.total_items} hồ sơ × ${body.copies} bản = ${out.total_pages} trang, hồ sơ in: ${esc(p.name)}.`+
+    (missing.length?` <b>${missing.length} bản còn thiếu thông tin bắt buộc</b> (${missing.map(i=>esc(i.household_name||'?')).join(', ')}) — kiểm tra trước khi in.`:'')+'</div>';
+  let style=$('v06BatchPageStyle');
+  if(!style){style=document.createElement('style');style.id='v06BatchPageStyle';document.head.appendChild(style)}
+  style.textContent=`@media print{@page{size:${p.paper.w_mm}mm ${p.paper.h_mm}mm;margin:0}
+    .v06Page{page-break-after:always;box-sizing:border-box;height:${p.paper.h_mm}mm;overflow:hidden;
+    padding:${p.margin_top_mm}mm ${p.margin_right_mm}mm ${p.margin_bottom_mm}mm ${p.margin_left_mm}mm}
+    .v06PageInner{transform:translate(${p.offset_x_mm}mm,${p.offset_y_mm}mm)}}`;
+  const segHtml=resp=>resp.segments.map(s=>{
+    let h='';
+    if(mode!=='vi'&&s.han)h+=`<div style="font-family:'QuangDev Han','Noto Serif TC',serif;font-size:24px;line-height:1.7">${esc(s.han)}</div>`;
+    if(phien&&mode!=='vi'&&s.phien_am)h+=`<div style="font-style:italic;color:#6b4e12">${esc(s.phien_am)}</div>`;
+    if(mode!=='han'&&s.dich_nghia)h+=`<div style="font-size:18px;line-height:1.6">${esc(s.dich_nghia)}</div>`;
+    return `<div style="margin-bottom:14px;border-bottom:1px dotted #e0cf9e;padding-bottom:10px">${h}</div>`;
+  }).join('');
+  let pages='';
+  for(const item of out.items)
+    for(let c=0;c<item.copies;c++)
+      pages+=`<div class="v06Page"><div class="v06PageInner"><h3 style="text-align:center;color:#7b1e1e">${esc(item.render.template.ten)}</h3>${segHtml(item.render)}</div></div>`;
+  let area=$('printArea');
+  if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area)}
+  area.innerHTML=pages;
+  window.print();
+};
+loadProfiles();loadBatch();
+})();
+</script>
+
+<!-- v0.6.0 hạng mục 9: quản lý bán hàng (chỉ khu quản trị).
+     Mảnh giao diện độc lập: chèn vào web/index.html trong <main>, nên đặt
+     gần khu quản trị. Dùng API /api/v06/sales/* (v06_sales.go), mọi
+     endpoint đều adminOnly — cần đăng nhập quản trị trước (phiên lưu ở
+     sessionStorage 'qds_admin' như giao diện cũ). -->
+<section id="v06SalesSection">
+<h2>Quản lý bán hàng <span class="small">(chỉ quản trị)</span></h2>
+<p class="small">Sổ bán hàng bổ sung, tách khỏi sổ key. Key đã cấp mà chưa vào sổ
+sẽ được gợi ý tự động bên dưới — kiểm tra số tiền thực thu rồi bấm nhận.</p>
+<div id="v06SalesMsg"></div>
+
+<div class="cols">
+<div class="panel"><h3>Thêm / sửa dòng bán</h3>
+<label>Khách hàng *</label><input id="v06SaleCustomer">
+<label>Gói *</label><select id="v06SalePlan"></select>
+<div class="paperRow">
+<div><label>Ngày mua *</label><input id="v06SaleBuy" type="date"></div>
+<div><label>Ngày hết hạn (trống = trọn đời)</label><input id="v06SaleExpiry" type="date"></div>
+<div><label>Số tiền thực thu (VND)</label><input id="v06SaleAmount" type="number" min="0" step="1000"></div>
+</div>
+<label>Ghi chú</label><input id="v06SaleNote">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SaleSave()">Lưu dòng bán</button>
+<button class="alt" onclick="v06SaleClear()">Tạo mới</button>
+</div>
+<h3 style="margin-top:16px">Gợi ý từ key đã cấp</h3>
+<div class="list" id="v06SaleSuggestions"></div>
+</div>
+
+<div class="panel"><h3>Nhắc gia hạn (30 ngày tới + đã quá hạn)</h3>
+<div class="list" id="v06SaleReminders"></div>
+<h3 style="margin-top:16px">Thống kê doanh thu</h3>
+<div id="v06SaleStats"></div>
+<div class="row" style="margin-top:12px">
+<button class="alt" onclick="v06SalesDownload('/api/v06/sales/export.csv','quangdev-so-ban-hang.csv')">Xuất CSV</button>
+<button class="alt" onclick="v06SalesDownload('/api/v06/sales/key-backup','quangdev-so-sao-luu-so-key.json')">Sao lưu sổ key (JSON)</button>
+</div>
+<p class="small">File sao lưu sổ key chứa key bản quyền đã cấp — giữ kín như mật
+khẩu, không gửi qua kênh công khai.</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:14px"><h3>Sổ bán hàng</h3>
+<div class="list" id="v06SaleList"></div>
+</div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>(+n||0).toLocaleString('vi-VN')+' ₫';
+const headers=()=>{const t=sessionStorage.getItem('qds_admin')||'';return t?{'X-Admin-Token':t}:{}};
+let sales=[],plans=[],editingId='';
+async function api(path,opts){
+  const r=await fetch(path,{...(opts||{}),headers:{...headers(),...((opts||{}).headers||{})}});
+  if(r.status===401)throw new Error('Cần đăng nhập quản trị trước (khu Quản trị ở trên), rồi tải lại mục này.');
+  if(!r.ok)throw new Error(await r.text());
+  return r;
+}
+function msg(html,cls){$('v06SalesMsg').innerHTML=html?`<div class="${cls||'warn'}">${html}</div>`:''}
+window.v06SalesLoad=async function(){
+  try{
+    const out=await (await api('/api/v06/sales')).json();
+    sales=out.sales||[];plans=out.plans||[];msg('');
+    $('v06SalePlan').innerHTML=plans.map(p=>`<option value="${p.id}">${esc(p.name)} — ${vnd(p.price_vnd)}</option>`).join('');
+    $('v06SaleList').innerHTML=sales.map(s=>
+      `<div><span><b>${esc(s.customer)}</b> <span class="small">${esc(planName(s.plan))} · mua ${esc(s.purchase_date)}`+
+      `${s.expiry_date?' · hết hạn '+esc(s.expiry_date):' · trọn đời'} · <b>${vnd(s.amount_vnd)}</b>${s.note?' · '+esc(s.note):''}</span></span>
+       <span><button class="alt" onclick="v06SaleReceipt('${s.id}')">Phiếu thu</button>
+       <button class="alt" onclick="v06SaleEdit('${s.id}')">Sửa</button>
+       <button class="alt" onclick="v06SaleDelete('${s.id}')">Xoá</button></span></div>`).join('')
+      ||'<p class="small">Sổ bán hàng còn trống.</p>';
+    $('v06SaleSuggestions').innerHTML=(out.suggestions||[]).map(s=>
+      `<div><span><b>${esc(s.customer)}</b> <span class="small">${esc(planName(s.plan))} · cấp ${esc(s.purchase_date)}`+
+      `${s.expiry_date?' · hết hạn '+esc(s.expiry_date):''} · giá gợi ý ${vnd(s.amount_vnd)}</span></span>
+       <button class="alt" onclick="v06SaleAccept('${esc(s.license_id)}')">Nhận vào sổ</button></div>`).join('')
+      ||'<p class="small">Không có key nào chờ vào sổ.</p>';
+    const rem=await (await api('/api/v06/sales/reminders?days=30')).json();
+    $('v06SaleReminders').innerHTML=(rem.reminders||[]).map(x=>
+      `<div><span><b>${esc(x.customer)}</b> <span class="small">${esc(planName(x.plan))} · hết hạn ${esc(x.expiry_date)}</span></span>
+       <b style="color:${x.days_left<0?'#b00020':'#7b1e1e'}">${x.days_left<0?'Quá hạn '+(-x.days_left)+' ngày':'Còn '+x.days_left+' ngày'}</b></div>`).join('')
+      ||'<p class="small">Không có khách nào sắp hết hạn trong 30 ngày.</p>';
+    const st=(await (await api('/api/v06/sales/stats')).json()).stats;
+    $('v06SaleStats').innerHTML=
+      `<p>Tổng: <b>${vnd(st.total_vnd)}</b> · ${st.count} dòng bán</p>`+
+      '<p class="small">Theo gói: '+Object.entries(st.by_plan||{}).map(([k,v])=>`${esc(planName(k))}: ${v.count} × = ${vnd(v.total_vnd)}`).join(' · ')+'</p>'+
+      '<p class="small">Theo tháng: '+(st.months||[]).map(m=>`${m}: ${vnd(st.by_month[m].total_vnd)}`).join(' · ')+'</p>';
+  }catch(e){msg(esc(e.message),'err')}
+};
+function planName(id){const p=plans.find(x=>x.id===id);return p?p.name:id}
+window.v06SaleEdit=function(id){
+  const s=sales.find(x=>x.id===id);if(!s)return;editingId=id;
+  $('v06SaleCustomer').value=s.customer;$('v06SalePlan').value=s.plan;
+  $('v06SaleBuy').value=s.purchase_date;$('v06SaleExpiry').value=s.expiry_date||'';
+  $('v06SaleAmount').value=s.amount_vnd;$('v06SaleNote').value=s.note||'';
+};
+window.v06SaleClear=function(){editingId='';$('v06SaleCustomer').value='';$('v06SaleNote').value='';};
+window.v06SaleSave=async function(){
+  const cur=sales.find(x=>x.id===editingId)||{};
+  const body={...cur,id:editingId,customer:$('v06SaleCustomer').value,plan:$('v06SalePlan').value,
+    purchase_date:$('v06SaleBuy').value,expiry_date:$('v06SaleExpiry').value,
+    amount_vnd:+$('v06SaleAmount').value||0,note:$('v06SaleNote').value};
+  try{await api('/api/v06/sales',{method:'POST',body:JSON.stringify(body)});v06SaleClear();v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleDelete=async function(id){
+  if(!confirm('Xoá dòng bán này khỏi sổ? (Key đã cấp không bị ảnh hưởng.)'))return;
+  try{await api('/api/v06/sales/delete',{method:'POST',body:JSON.stringify({id})});v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleAccept=async function(licenseId){
+  try{await api('/api/v06/sales/from-key',{method:'POST',body:JSON.stringify({license_id:licenseId})});v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleReceipt=async function(id){
+  try{
+    const htmlText=await (await api('/api/v06/sales/receipt?id='+encodeURIComponent(id))).text();
+    const win=window.open('','_blank');win.document.write(htmlText);win.document.close();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SalesDownload=async function(path,name){
+  try{
+    const blob=await (await api(path)).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){msg(esc(e.message),'err')}
+};
+$('v06SaleBuy').value=new Date().toISOString().slice(0,10);
+v06SalesLoad();
+})();
+</script>
+
+<!-- v0.6.0 hạng mục 10: đồng bộ nhiều máy — KHÔNG cần máy chủ.
+     Mảnh giao diện độc lập: chèn vào web/index.html trong <main>.
+     Dùng API /api/v06/sync/* (v06_sync.go). Đường chính: file gói mã hoá
+     (USB/Zalo/email) + thư mục dùng chung. WebDAV chỉ là tuỳ chọn để sau
+     này có máy chủ mới dùng. -->
+<section id="v06SyncSection">
+<h2>Đồng bộ nhiều máy — không cần máy chủ</h2>
+<p><b>Không cần máy chủ, không tài khoản đám mây.</b> Dữ liệu (hồ sơ gia chủ,
+lịch sử, mẫu tự tạo, từ điển cá nhân, trạng thái duyệt, cài đặt, hồ sơ máy in)
+được đóng thành <b>một file gói mã hoá bằng mật khẩu bạn tự đặt</b>
+(AES-256-GCM). Gói <b>không chứa</b> API key AI, key bản quyền hay sổ key —
+mỗi máy giữ key riêng của máy đó. Hai cách dùng chính:</p>
+<div class="cols">
+<div class="panel"><h3>Cách 1 — File gói qua USB / Zalo / email</h3>
+<p class="small">Máy A bấm <b>Xuất gói</b> → chép file
+<code>quangdev-so-dong-bo.json</code> qua USB (hoặc gửi Zalo/email) → máy B chọn
+file đó, nhập cùng mật khẩu, bấm <b>Nhập &amp; gộp</b>. Dữ liệu được gộp thêm,
+không ghi đè toàn bộ; mẫu tự tạo trùng mã chỉ cập nhật khi bản trong gói mới
+hơn và luôn báo rõ số thêm/cập nhật/bỏ qua.</p>
+</div>
+<div class="panel"><h3>Cách 2 — Thư mục dùng chung</h3>
+<p class="small">Chọn một thư mục mà cả hai máy cùng thấy: thư mục trên USB,
+ổ mạng nội bộ, hoặc thư mục OneDrive/Google Drive đã cài sẵn trên máy (phần
+mềm của hãng tự đồng bộ thư mục đó — QuangDev Sớ chỉ ghi/đọc một file gói
+trong đó, không cần tài khoản riêng). Máy A bấm <b>Gửi gói lên thư mục</b>,
+máy B bấm <b>Lấy gói từ thư mục &amp; gộp</b>.</p>
+</div>
+</div>
+
+<label>Mật khẩu gói đồng bộ (bạn tự đặt, dùng chung cho các máy của bạn)</label>
+<input id="v06SyncPassword" type="password" autocomplete="new-password"
+  placeholder="Ít nhất 6 ký tự — quên mật khẩu là không mở lại được gói">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SyncExport()">Xuất gói (tải file)</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">
+Nhập gói từ file &amp; gộp<input type="file" id="v06SyncImportFile" accept=".json" style="display:none"></label>
+</div>
+
+<label>Thư mục dùng chung (đường dẫn trên máy này, vd D:\DongBoQuangDevSo hoặc thư mục OneDrive)</label>
+<input id="v06SyncDir" placeholder="D:\DongBoQuangDevSo">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SyncFolderPush()">Gửi gói lên thư mục</button>
+<button class="alt" onclick="v06SyncFolderPull()">Lấy gói từ thư mục &amp; gộp</button>
+<button class="alt" onclick="v06SyncSaveDir()">Chỉ lưu đường dẫn thư mục</button>
+</div>
+<p class="small" id="v06SyncStatus"></p>
+<div id="v06SyncMsg"></div>
+
+<details style="margin-top:14px">
+<summary><b>Tuỳ chọn để sau: WebDAV (chỉ khi sau này có máy chủ — không bắt buộc)</b></summary>
+<p class="small">Hiện tại chưa có máy chủ nên cứ dùng Cách 1 hoặc Cách 2 ở trên.
+Phần này cấu hình sẵn để sau này, nếu có máy chủ WebDAV (Nextcloud, NAS…),
+chỉ cần điền địa chỉ là dùng được. Mật khẩu WebDAV nhập mỗi lần, phần mềm
+<b>không lưu</b> mật khẩu này.</p>
+<label>Địa chỉ WebDAV của file gói</label>
+<input id="v06SyncDavUrl" placeholder="https://…/quangdev-so-dong-bo.json">
+<label>Tên đăng nhập WebDAV</label><input id="v06SyncDavUser">
+<label>Mật khẩu WebDAV (không được lưu)</label>
+<input id="v06SyncDavPass" type="password" autocomplete="off">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06SyncDavPush()">Gửi gói lên WebDAV</button>
+<button class="alt" onclick="v06SyncDavPull()">Lấy gói từ WebDAV &amp; gộp</button>
+</div>
+</details>
+<p class="small">Đồng bộ chỉ chạy khi bạn bấm nút, không chạy nền. Không dùng
+mục này thì phần mềm vẫn offline hoàn toàn như cũ.</p>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(html,cls){$('v06SyncMsg').innerHTML=html?`<div class="${cls||'warn'}">${html}</div>`:''}
+function pass(){
+  const p=$('v06SyncPassword').value;
+  if(p.length<6){msg('Nhập mật khẩu gói đồng bộ (ít nhất 6 ký tự) trước đã.','err');return null}
+  return p;
+}
+function reportText(rep){
+  return `Đã gộp xong: hồ sơ +${rep.profiles_added} mới, ${rep.profiles_updated} cập nhật · `+
+    `lịch sử +${rep.history_added} · mẫu tự tạo +${rep.templates_added} mới, ${rep.templates_updated} cập nhật, `+
+    `${rep.templates_skipped} bỏ qua (giữ bản trên máy này${(rep.skipped_template_ids||[]).length?': '+rep.skipped_template_ids.map(esc).join(', '):''}) · `+
+    `từ điển +${rep.dict_added}/${rep.dict_updated} · hồ sơ in +${rep.print_added}/${rep.print_updated}`+
+    `${rep.settings_updated?' · cài đặt đã cập nhật':''}.`;
+}
+async function post(path,body){
+  const r=await fetch(path,{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(await r.text());
+  return r;
+}
+window.v06SyncExport=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const blob=await (await post('/api/v06/sync/export',{password:p})).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='quangdev-so-dong-bo.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg('Đã xuất gói mã hoá. Chép file qua USB/Zalo/email sang máy kia, ở máy kia chọn “Nhập gói từ file &amp; gộp” và nhập cùng mật khẩu.');
+  }catch(e){msg(esc(e.message),'err')}
+};
+$('v06SyncImportFile').onchange=async function(){
+  const p=pass();const f=this.files[0];this.value='';
+  if(!p||!f)return;
+  try{
+    const text=await f.text();
+    const out=await (await post('/api/v06/sync/import',{password:p,package:text})).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncSaveDir=async function(){
+  try{
+    await post('/api/v06/sync/status',{shared_dir:$('v06SyncDir').value,
+      webdav_url:$('v06SyncDavUrl').value,webdav_user:$('v06SyncDavUser').value});
+    msg('Đã lưu đường dẫn thư mục dùng chung (không lưu mật khẩu nào).');v06SyncLoadStatus();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncFolderPush=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/folder/push',{password:p,dir:$('v06SyncDir').value})).json();
+    msg('Đã ghi gói mã hoá vào thư mục dùng chung: '+esc(out.path)+'. Sang máy kia bấm “Lấy gói từ thư mục &amp; gộp”.');
+    v06SyncLoadStatus();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncFolderPull=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/folder/pull',{password:p,dir:$('v06SyncDir').value})).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+};
+function davBody(p){
+  return {url:$('v06SyncDavUrl').value,username:$('v06SyncDavUser').value,
+    webdav_password:$('v06SyncDavPass').value,sync_password:p,save_config:true};
+}
+window.v06SyncDavPush=async function(){
+  const p=pass();if(!p)return;
+  try{await post('/api/v06/sync/webdav/push',davBody(p));msg('Đã gửi gói mã hoá lên WebDAV.');}
+  catch(e){msg(esc(e.message),'err')}
+  $('v06SyncDavPass').value='';
+};
+window.v06SyncDavPull=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/webdav/pull',davBody(p))).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+  $('v06SyncDavPass').value='';
+};
+window.v06SyncLoadStatus=async function(){
+  try{
+    const out=await (await fetch('/api/v06/sync/status')).json();
+    const cfg=out.config||{};
+    if(cfg.shared_dir)$('v06SyncDir').value=cfg.shared_dir;
+    if(cfg.webdav_url)$('v06SyncDavUrl').value=cfg.webdav_url;
+    if(cfg.webdav_user)$('v06SyncDavUser').value=cfg.webdav_user;
+    $('v06SyncStatus').textContent=out.shared_package_modified
+      ?'Gói trong thư mục dùng chung cập nhật lần cuối: '+new Date(out.shared_package_modified).toLocaleString('vi-VN')
+      :'Chưa có gói nào trong thư mục dùng chung.';
+  }catch(e){/* mục đồng bộ là tuỳ chọn, lỗi trạng thái không chặn việc khác */}
+};
+v06SyncLoadStatus();
+})();
+</script>
+
+<section id="releaseBox"><h2>Chuẩn bị phát hành chính thức (dành cho Phùng)</h2>
+<p class="small">Checklist trước khi bán: chốt tên chính thức và giá bán; tạo khóa ký chính thức bằng mật khẩu thật riêng (nhập qua kênh bảo mật, không qua chat) theo RELEASE.md trong gói mã nguồn; ký số file exe khi có chứng thư để hết cảnh báo SmartScreen; duyệt nội dung 99 mẫu; khi có máy chủ thì điền URL cập nhật/thu hồi trong Cài đặt. Chưa có máy chủ thì cập nhật mẫu và thu hồi key bằng file/USB như mục Cập nhật thư viện mẫu ở trên. Bản hiện tại vẫn là bản thử với khóa DEV và giá tạm.</p></section>
 </main>
 <div id="printArea"></div>
 <script>

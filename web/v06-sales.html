@@ -1,0 +1,131 @@
+<!-- v0.6.0 hạng mục 9: quản lý bán hàng (chỉ khu quản trị).
+     Mảnh giao diện độc lập: chèn vào web/index.html trong <main>, nên đặt
+     gần khu quản trị. Dùng API /api/v06/sales/* (v06_sales.go), mọi
+     endpoint đều adminOnly — cần đăng nhập quản trị trước (phiên lưu ở
+     sessionStorage 'qds_admin' như giao diện cũ). -->
+<section id="v06SalesSection">
+<h2>Quản lý bán hàng <span class="small">(chỉ quản trị)</span></h2>
+<p class="small">Sổ bán hàng bổ sung, tách khỏi sổ key. Key đã cấp mà chưa vào sổ
+sẽ được gợi ý tự động bên dưới — kiểm tra số tiền thực thu rồi bấm nhận.</p>
+<div id="v06SalesMsg"></div>
+
+<div class="cols">
+<div class="panel"><h3>Thêm / sửa dòng bán</h3>
+<label>Khách hàng *</label><input id="v06SaleCustomer">
+<label>Gói *</label><select id="v06SalePlan"></select>
+<div class="paperRow">
+<div><label>Ngày mua *</label><input id="v06SaleBuy" type="date"></div>
+<div><label>Ngày hết hạn (trống = trọn đời)</label><input id="v06SaleExpiry" type="date"></div>
+<div><label>Số tiền thực thu (VND)</label><input id="v06SaleAmount" type="number" min="0" step="1000"></div>
+</div>
+<label>Ghi chú</label><input id="v06SaleNote">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SaleSave()">Lưu dòng bán</button>
+<button class="alt" onclick="v06SaleClear()">Tạo mới</button>
+</div>
+<h3 style="margin-top:16px">Gợi ý từ key đã cấp</h3>
+<div class="list" id="v06SaleSuggestions"></div>
+</div>
+
+<div class="panel"><h3>Nhắc gia hạn (30 ngày tới + đã quá hạn)</h3>
+<div class="list" id="v06SaleReminders"></div>
+<h3 style="margin-top:16px">Thống kê doanh thu</h3>
+<div id="v06SaleStats"></div>
+<div class="row" style="margin-top:12px">
+<button class="alt" onclick="v06SalesDownload('/api/v06/sales/export.csv','quangdev-so-ban-hang.csv')">Xuất CSV</button>
+<button class="alt" onclick="v06SalesDownload('/api/v06/sales/key-backup','quangdev-so-sao-luu-so-key.json')">Sao lưu sổ key (JSON)</button>
+</div>
+<p class="small">File sao lưu sổ key chứa key bản quyền đã cấp — giữ kín như mật
+khẩu, không gửi qua kênh công khai.</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:14px"><h3>Sổ bán hàng</h3>
+<div class="list" id="v06SaleList"></div>
+</div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>(+n||0).toLocaleString('vi-VN')+' ₫';
+const headers=()=>{const t=sessionStorage.getItem('qds_admin')||'';return t?{'X-Admin-Token':t}:{}};
+let sales=[],plans=[],editingId='';
+async function api(path,opts){
+  const r=await fetch(path,{...(opts||{}),headers:{...headers(),...((opts||{}).headers||{})}});
+  if(r.status===401)throw new Error('Cần đăng nhập quản trị trước (khu Quản trị ở trên), rồi tải lại mục này.');
+  if(!r.ok)throw new Error(await r.text());
+  return r;
+}
+function msg(html,cls){$('v06SalesMsg').innerHTML=html?`<div class="${cls||'warn'}">${html}</div>`:''}
+window.v06SalesLoad=async function(){
+  try{
+    const out=await (await api('/api/v06/sales')).json();
+    sales=out.sales||[];plans=out.plans||[];msg('');
+    $('v06SalePlan').innerHTML=plans.map(p=>`<option value="${p.id}">${esc(p.name)} — ${vnd(p.price_vnd)}</option>`).join('');
+    $('v06SaleList').innerHTML=sales.map(s=>
+      `<div><span><b>${esc(s.customer)}</b> <span class="small">${esc(planName(s.plan))} · mua ${esc(s.purchase_date)}`+
+      `${s.expiry_date?' · hết hạn '+esc(s.expiry_date):' · trọn đời'} · <b>${vnd(s.amount_vnd)}</b>${s.note?' · '+esc(s.note):''}</span></span>
+       <span><button class="alt" onclick="v06SaleReceipt('${s.id}')">Phiếu thu</button>
+       <button class="alt" onclick="v06SaleEdit('${s.id}')">Sửa</button>
+       <button class="alt" onclick="v06SaleDelete('${s.id}')">Xoá</button></span></div>`).join('')
+      ||'<p class="small">Sổ bán hàng còn trống.</p>';
+    $('v06SaleSuggestions').innerHTML=(out.suggestions||[]).map(s=>
+      `<div><span><b>${esc(s.customer)}</b> <span class="small">${esc(planName(s.plan))} · cấp ${esc(s.purchase_date)}`+
+      `${s.expiry_date?' · hết hạn '+esc(s.expiry_date):''} · giá gợi ý ${vnd(s.amount_vnd)}</span></span>
+       <button class="alt" onclick="v06SaleAccept('${esc(s.license_id)}')">Nhận vào sổ</button></div>`).join('')
+      ||'<p class="small">Không có key nào chờ vào sổ.</p>';
+    const rem=await (await api('/api/v06/sales/reminders?days=30')).json();
+    $('v06SaleReminders').innerHTML=(rem.reminders||[]).map(x=>
+      `<div><span><b>${esc(x.customer)}</b> <span class="small">${esc(planName(x.plan))} · hết hạn ${esc(x.expiry_date)}</span></span>
+       <b style="color:${x.days_left<0?'#b00020':'#7b1e1e'}">${x.days_left<0?'Quá hạn '+(-x.days_left)+' ngày':'Còn '+x.days_left+' ngày'}</b></div>`).join('')
+      ||'<p class="small">Không có khách nào sắp hết hạn trong 30 ngày.</p>';
+    const st=(await (await api('/api/v06/sales/stats')).json()).stats;
+    $('v06SaleStats').innerHTML=
+      `<p>Tổng: <b>${vnd(st.total_vnd)}</b> · ${st.count} dòng bán</p>`+
+      '<p class="small">Theo gói: '+Object.entries(st.by_plan||{}).map(([k,v])=>`${esc(planName(k))}: ${v.count} × = ${vnd(v.total_vnd)}`).join(' · ')+'</p>'+
+      '<p class="small">Theo tháng: '+(st.months||[]).map(m=>`${m}: ${vnd(st.by_month[m].total_vnd)}`).join(' · ')+'</p>';
+  }catch(e){msg(esc(e.message),'err')}
+};
+function planName(id){const p=plans.find(x=>x.id===id);return p?p.name:id}
+window.v06SaleEdit=function(id){
+  const s=sales.find(x=>x.id===id);if(!s)return;editingId=id;
+  $('v06SaleCustomer').value=s.customer;$('v06SalePlan').value=s.plan;
+  $('v06SaleBuy').value=s.purchase_date;$('v06SaleExpiry').value=s.expiry_date||'';
+  $('v06SaleAmount').value=s.amount_vnd;$('v06SaleNote').value=s.note||'';
+};
+window.v06SaleClear=function(){editingId='';$('v06SaleCustomer').value='';$('v06SaleNote').value='';};
+window.v06SaleSave=async function(){
+  const cur=sales.find(x=>x.id===editingId)||{};
+  const body={...cur,id:editingId,customer:$('v06SaleCustomer').value,plan:$('v06SalePlan').value,
+    purchase_date:$('v06SaleBuy').value,expiry_date:$('v06SaleExpiry').value,
+    amount_vnd:+$('v06SaleAmount').value||0,note:$('v06SaleNote').value};
+  try{await api('/api/v06/sales',{method:'POST',body:JSON.stringify(body)});v06SaleClear();v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleDelete=async function(id){
+  if(!confirm('Xoá dòng bán này khỏi sổ? (Key đã cấp không bị ảnh hưởng.)'))return;
+  try{await api('/api/v06/sales/delete',{method:'POST',body:JSON.stringify({id})});v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleAccept=async function(licenseId){
+  try{await api('/api/v06/sales/from-key',{method:'POST',body:JSON.stringify({license_id:licenseId})});v06SalesLoad();}
+  catch(e){msg(esc(e.message),'err')}
+};
+window.v06SaleReceipt=async function(id){
+  try{
+    const htmlText=await (await api('/api/v06/sales/receipt?id='+encodeURIComponent(id))).text();
+    const win=window.open('','_blank');win.document.write(htmlText);win.document.close();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SalesDownload=async function(path,name){
+  try{
+    const blob=await (await api(path)).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){msg(esc(e.message),'err')}
+};
+$('v06SaleBuy').value=new Date().toISOString().slice(0,10);
+v06SalesLoad();
+})();
+</script>

@@ -1,0 +1,107 @@
+<!--
+  Mảnh giao diện v0.6.0 (nhóm B): Kiểm tra cập nhật mẫu + thu hồi key.
+  Điều phối: dán nguyên khối này vào web/index.html (mục Bản quyền/Cập nhật
+  mẫu hoặc khu quản trị), rồi gọi v06uLoad() khi mở trang. Cần backend
+  registerV06UpdateCheck(mux). Nút "Tải và nạp cập nhật online" gọi hàm
+  applyLibraryOnline() sẵn có của index.html nếu có.
+  Bối cảnh chốt với Phùng: chưa có máy chủ — file/USB là luồng chính,
+  URL để trống sẵn, sau này có máy chủ điền vào Cài đặt là dùng.
+-->
+<div id="v06uBanner" class="warn" style="display:none"></div>
+<section id="v06Update">
+  <h2>Cập nhật mẫu &amp; thu hồi key</h2>
+  <p class="small"><b>Chưa có máy chủ — dùng file/USB là chính:</b> ở máy quản trị xuất
+    <b>gói cập nhật mẫu ký số</b> và <b>danh sách thu hồi</b> ra file, chép USB sang máy
+    khách, nạp ở mục Bản quyền/Cập nhật mẫu. URL cập nhật/thu hồi để trống sẵn trong
+    Khu quản trị → Cài đặt; sau này có máy chủ, điền URL vào là kiểm tra qua mạng
+    (tay + định kỳ) chạy ngay, không cần cài lại phần mềm.</p>
+  <div id="v06uStatus" class="warn">Đang tải trạng thái cập nhật…</div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="v06uCheckNow()">Kiểm tra cập nhật ngay</button>
+    <button class="alt" id="v06uApplyBtn" style="display:none" onclick="v06uApply()">Tải và nạp cập nhật online</button>
+    <button class="alt" id="v06uDismissBtn" style="display:none" onclick="v06uDismiss()">Để sau</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label class="chk" style="margin:0"><input type="checkbox" id="v06uEnabled" onchange="v06uConfig()">
+      Tự kiểm tra định kỳ khi có mạng (chỉ chạy khi đã điền URL máy chủ)</label>
+    <label style="margin:0">Chu kỳ (giờ)
+      <input type="number" id="v06uInterval" min="1" max="720" step="1" style="width:90px" onchange="v06uConfig()">
+    </label>
+  </div>
+  <p class="small">Đổi cấu hình định kỳ cần đăng nhập quản trị. Kiểm tra chỉ <b>báo</b> có bản
+    mẫu mới (bấm nạp mới nạp); danh sách thu hồi tải về sẽ áp dụng luôn vì đã ký số.</p>
+</section>
+<script>
+function v06uEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function v06uHeaders(){return (typeof adminToken!=='undefined'&&adminToken)?{'X-Admin-Token':adminToken}:{}}
+function v06uWhen(unix){return unix?new Date(unix*1000).toLocaleString('vi-VN'):'chưa kiểm tra lần nào'}
+let v06uState=null;
+function v06uDraw(st){
+  v06uState=st;
+  const banner=document.getElementById('v06uBanner');
+  if(st.notify){
+    banner.style.display='';
+    banner.innerHTML='<b>Có thư viện mẫu mới: phiên bản '+v06uEsc(st.new_version)+'</b> ('+
+      st.template_count+' mẫu'+(st.released_at?', phát hành '+v06uEsc(st.released_at):'')+')'+
+      (st.note?' — '+v06uEsc(st.note):'')+
+      '. Bấm “Tải và nạp cập nhật online” ở mục Cập nhật mẫu để cập nhật, hoặc nạp gói từ file/USB.';
+  }else banner.style.display='none';
+  document.getElementById('v06uApplyBtn').style.display=st.has_update?'':'none';
+  document.getElementById('v06uDismissBtn').style.display=st.notify?'':'none';
+  document.getElementById('v06uEnabled').checked=!!st.enabled;
+  document.getElementById('v06uInterval').value=st.interval_hours||24;
+  let html='';
+  if(st.mode==='file-usb'){
+    html+='<b>Chế độ hiện tại: file/USB</b> (chưa cấu hình URL máy chủ). '+v06uEsc(st.offline_hint)+'<br>';
+  }else{
+    html+='<b>Chế độ hiện tại: qua mạng</b> — URL cập nhật '+(st.update_url_set?'đã cấu hình':'chưa cấu hình')+
+      ', URL thu hồi '+(st.revocation_url_set?'đã cấu hình':'chưa cấu hình')+'.<br>';
+  }
+  html+='Thư viện mẫu hiện tại: <b>'+v06uEsc(st.current_version)+'</b>'+
+    (st.has_update?' · có bản mới <b>'+v06uEsc(st.new_version)+'</b>':'')+'<br>'+
+    'Lần kiểm tra cuối: '+v06uWhen(st.last_check_at)+
+    (st.last_source?' ('+(st.last_source==='dinh-ky'?'tự động định kỳ':'bấm tay')+')':'')+
+    (st.next_check_at&&st.enabled?' · lần định kỳ tới: '+v06uWhen(st.next_check_at):'')+'<br>';
+  if(st.revocation_checked)
+    html+='Thu hồi key: đã kiểm tra, thêm '+st.revocation_added+' key bị thu hồi.<br>';
+  if(st.last_error)
+    html+='<span class="small">Lỗi lần kiểm tra cuối: '+v06uEsc(st.last_error)+'</span>';
+  document.getElementById('v06uStatus').innerHTML=html;
+}
+async function v06uLoad(){
+  try{v06uDraw(await (await fetch('/api/v06/update/status',{headers:v06uHeaders()})).json())}
+  catch(e){document.getElementById('v06uStatus').textContent='Không tải được trạng thái cập nhật.'}
+}
+async function v06uCheckNow(){
+  document.getElementById('v06uStatus').textContent='Đang kiểm tra cập nhật…';
+  try{
+    const st=await (await fetch('/api/v06/update/check-now',{method:'POST',headers:v06uHeaders()})).json();
+    v06uDraw(st);
+    if(st.ok&&!st.has_update)alert('Đã kiểm tra: thư viện mẫu đang ở phiên bản mới nhất ('+st.current_version+'), thu hồi đã áp dụng nếu có.');
+    else if(st.ok&&st.has_update)alert('Có thư viện mẫu mới: phiên bản '+st.new_version+'. Bấm “Tải và nạp cập nhật online” để cập nhật.');
+    else alert(st.error||st.last_error||'Kiểm tra cập nhật chưa thành công.');
+  }catch(e){alert('Không kiểm tra được cập nhật (máy chủ phần mềm không phản hồi).');v06uLoad()}
+}
+async function v06uApply(){
+  if(typeof applyLibraryOnline==='function'){await applyLibraryOnline();v06uLoad();return}
+  const r=await fetch('/api/library/apply-online',{method:'POST'});
+  if(!r.ok){alert('Không cập nhật được: '+await r.text());return}
+  const out=await r.json();
+  alert('Đã cập nhật thư viện mẫu lên phiên bản '+out.library_version+'.');
+  v06uLoad();
+}
+async function v06uDismiss(){
+  const st=await (await fetch('/api/v06/update/dismiss',{method:'POST',
+    body:JSON.stringify({version:v06uState?v06uState.new_version:''})})).json();
+  v06uDraw(st);
+}
+async function v06uConfig(){
+  const body={enabled:document.getElementById('v06uEnabled').checked,
+    interval_hours:parseInt(document.getElementById('v06uInterval').value,10)||24};
+  const r=await fetch('/api/v06/update/config',{method:'POST',headers:v06uHeaders(),body:JSON.stringify(body)});
+  if(!r.ok){alert('Cần đăng nhập quản trị để đổi cấu hình kiểm tra định kỳ.');v06uLoad();return}
+  v06uDraw(await r.json());
+}
+if(document.readyState!=='loading')v06uLoad();else document.addEventListener('DOMContentLoaded',v06uLoad);
+setInterval(v06uLoad,5*60*1000); // làm mới thông báo bản mới mỗi 5 phút
+</script>

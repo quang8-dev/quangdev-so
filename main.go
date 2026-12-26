@@ -1113,6 +1113,13 @@ func main() {
 	mux.HandleFunc("/api/shutdown", shutdownHandler)
 	registerPhase3(mux)
 	registerPhase4(mux)
+	registerV06Review(mux)
+	registerV06UpdateCheck(mux)
+	registerV06Reminders(mux)
+	registerV06Import(mux)
+	registerV06Print(mux)
+	registerV06Sales(mux)
+	registerV06Sync(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -1146,6 +1153,10 @@ func main() {
 			http.Error(w, err.Error(), 400)
 			return
 		}
+		if templateReviewLocked(t.ID) {
+			http.Error(w, "Mẫu đã duyệt nên bị khóa sửa. Muốn sửa, quản trị đưa mẫu về trạng thái nháp trong mục Duyệt mẫu trước.", 423)
+			return
+		}
 		storeMu.Lock()
 		defer storeMu.Unlock()
 		store := loadStore()
@@ -1168,6 +1179,10 @@ func main() {
 		_ = json.NewDecoder(r.Body).Decode(&in)
 		if isBuiltinID(in.ID) {
 			http.Error(w, "Không xóa được mẫu tích hợp; mẫu gốc luôn được giữ.", 400)
+			return
+		}
+		if templateReviewLocked(in.ID) {
+			http.Error(w, "Mẫu đã duyệt nên bị khóa xóa. Muốn xóa, quản trị đưa mẫu về trạng thái nháp trong mục Duyệt mẫu trước.", 423)
 			return
 		}
 		storeMu.Lock()

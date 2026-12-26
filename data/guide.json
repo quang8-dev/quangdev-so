@@ -53,5 +53,50 @@
   "id": "sao-luu",
   "ten": "Hồ sơ tín chủ, lịch sử và sao lưu dữ liệu",
   "noi_dung": "Lưu hồ sơ tín chủ để lần sau chọn lại, không phải gõ lại họ tên, địa chỉ và chữ Hán đã chọn. Mỗi lá sớ in xong tự lưu vào lịch sử, mở lại in y hệt được. Nút 'Sao lưu dữ liệu' xuất file JSON chứa hồ sơ, lịch sử, mẫu tự tạo và từ điển cá nhân; 'Khôi phục từ file' nạp lại khi đổi máy. File sao lưu không chứa key bản quyền, sổ khách hàng hay API key AI."
+ },
+ {
+  "id": "v06-cai-dat-setup",
+  "ten": "Mới ở v0.6.0: cài bằng bộ cài Setup, gỡ giữ dữ liệu",
+  "noi_dung": "Bản v0.6.0 cài bằng QuangDevSo-Setup.exe: bấm đúp, chọn Cài đặt trong menu tiếng Việt, không cần quyền admin, không cần mạng. Phần mềm cài vào thư mục của tài khoản Windows của bạn, tạo shortcut trên Desktop và Start Menu, có mục gỡ trong Settings → Apps. Gỡ cài đặt mặc định GIỮ LẠI dữ liệu (hồ sơ, lịch sử, mẫu tự tạo), cài lại thấy dữ liệu cũ; chỉ xóa cả dữ liệu khi bạn chọn rõ ràng và đã sao lưu. Nếu bản cũ đang chạy nền, bộ cài mở bản đang chạy thay vì cài chồng: bấm nút Thoát phần mềm ở bản cũ để thoát hẳn rồi chạy lại bộ cài. Vẫn chạy được bản portable bằng cách giải nén zip ra thư mục thật rồi bấm đúp QuangDevSo.exe, không chạy exe trong file zip chưa giải nén."
+ },
+ {
+  "id": "v06-duyet-mau",
+  "ten": "Mới ở v0.6.0: duyệt mẫu 99 mẫu nháp → đã duyệt → chính thức",
+  "noi_dung": "Cả 99 mẫu (20 tầng 1 + 61 tầng 2 + 18 tầng 3) bắt đầu ở trạng thái nháp — chờ duyệt. Người duyệt đăng nhập quản trị (mật khẩu giấu dạng ***-*-20** trong tài liệu, mật khẩu thật tự nhớ) rồi vào mục Duyệt mẫu sớ: tìm/lọc mẫu, đọc đối chiếu nguồn, ghi tên người duyệt và ghi chú dị bản, bấm Duyệt hoặc Duyệt các mẫu đã chọn; mẫu chuẩn lâu dài bấm Chuyển chính thức. Mẫu đã duyệt bị khóa sửa để bản thầy duyệt không bị sửa lén; muốn sửa bấm Trả về nháp (mở khóa sửa), sửa xong duyệt lại. Xuất trạng thái duyệt (JSON) để sao lưu, Nhập trạng thái duyệt để nạp ở máy khác. Chỉ duyệt/chính thức khi nội dung thật sự đã được người am hiểu duyệt; mẫu tầng 3 là bản khung, cần thầy/chùa/đền địa phương duyệt theo truyền thống nơi dùng."
+ },
+ {
+  "id": "v06-cap-nhat-khong-may-chu",
+  "ten": "Mới ở v0.6.0: cập nhật mẫu, thu hồi key không cần máy chủ",
+  "noi_dung": "Cập nhật thư viện mẫu và danh sách thu hồi key không cần máy chủ: người phát hành gửi file gói ký số qua USB/Zalo/email, bạn nhập file ở mục Cập nhật mẫu & thu hồi key, phần mềm kiểm tra chữ ký rồi nạp; mẫu tự tạo không bị ghi đè, có nút Khôi phục thư viện bản trước. Gói bị sửa/hỏng/ký khóa lạ sẽ bị từ chối. Ô URL cấu hình để sẵn: sau này có máy chủ thật, điền URL https vào Cài đặt quản trị là bấm Kiểm tra cập nhật ngay / Tải và nạp cập nhật online được; chưa cấu hình URL phần mềm báo rõ, cứ nhập file/USB. Máy chủ mẫu server/ trong mã nguồn để triển khai sau, chưa có máy chủ không ảnh hưởng việc dùng file/USB."
+ },
+ {
+  "id": "v06-nhac-lich-le",
+  "ten": "Mới ở v0.6.0: nhắc lịch lễ tự động và thủ công",
+  "noi_dung": "Mục Nhắc lịch lễ tự liệt kê mùng một, ngày rằm, ngày giỗ và lễ hội sắp tới; đặt Nhắc trước (ngày) ví dụ 3 ngày để kịp chuẩn bị, bấm Tải lại danh sách nhắc. Mỗi dòng có nút Mở mẫu sớ, Văn khấn và Đã biết, tắt lần này. Nhắc thủ công của gia đình: bấm Thêm nhắc thủ công, nhập tiêu đề (ví dụ Giỗ tổ họ Nguyễn), chọn kiểu ngày âm lịch hoặc dương lịch, ngày/tháng/năm, lặp lại, nhắc trước mấy ngày, mẫu sớ gợi ý và ghi chú, rồi Lưu nhắc; sửa/xóa ở dòng nhắc. Nhắc giỗ nên chọn âm lịch, lặp hằng năm, nhắc trước 5–7 ngày."
+ },
+ {
+  "id": "v06-nhap-so-cu",
+  "ten": "Mới ở v0.6.0: nhập sớ cũ Word, văn bản, ảnh qua Gemini",
+  "noi_dung": "Mục Nhập sớ cũ của gia đình thành mẫu riêng có 3 cách: (1) chọn file Word .docx hoặc văn bản .txt/.md, đặt tên mẫu, Xem trước rồi Nhập và lưu mẫu; (2) dán văn bản sớ cũ (mỗi đoạn cách nhau một dòng trống), xem trước rồi lưu; (3) chọn ảnh chụp sớ cũ, Gemini đọc ảnh (cần cấu hình Gemini API key của bạn trước), bấm Đọc ảnh, xem trước, đối chiếu từng dòng với bản giấy, sửa chỗ đọc sai rồi mới lưu. Mẫu nhập vào gắn nhãn Tự tạo, bấm Mở mẫu vừa nhập để dùng thử. Kết quả Gemini đọc ảnh là nháp máy đọc, chữ Hán cổ/viết tay dễ sai: luôn đối chiếu bản giấy và nhờ người am hiểu duyệt trước khi dùng cho lễ thật."
+ },
+ {
+  "id": "v06-in-chuyen-nghiep",
+  "ten": "Mới ở v0.6.0: hồ sơ máy in, căn lề, in thử, in hàng loạt",
+  "noi_dung": "Mục In ấn chuyên nghiệp: tạo hồ sơ máy in với tên dễ nhớ (ví dụ Canon G3010 — giấy vàng), khổ giấy rộng × dài (mm), lề trên/dưới/trái/phải, độ lệch X (+ sang phải) và Y (+ xuống dưới), chế độ chữ, rồi Lưu hồ sơ in. Bấm In trang thử căn lề, đo khung lệch bao nhiêu mm thì chỉnh độ lệch ngược lại bấy nhiêu, in thử lại đến khi cân giữa giấy. In hàng loạt: chọn mẫu sớ, ngày cúng và nơi cúng chung, tick các hồ sơ gia chủ đã lưu, nhập số bản mỗi hồ sơ, bấm Xếp trang & mở hộp thoại in. Trước đợt in lớn luôn in thử 1 lá kiểm tra họ tên, ngày âm lịch, lề giấy."
+ },
+ {
+  "id": "v06-so-ban-hang",
+  "ten": "Mới ở v0.6.0: sổ bán hàng, phiếu thu, thống kê, nhắc gia hạn",
+  "noi_dung": "Mục Quản lý bán hàng trong khu quản trị (đăng nhập mật khẩu ***-*-20**, mật khẩu thật tự nhớ): ghi dòng bán gồm khách hàng, gói, ngày mua, ngày hết hạn (trống = trọn đời), số tiền thực thu (VND), ghi chú; dùng Gợi ý từ key đã cấp rồi Nhận vào sổ để khỏi gõ lại. Từ sổ bán hàng in phiếu thu cho khách (kiểm tra số tiền thực thu trước khi gửi), xem Thống kê doanh thu, Xuất CSV mở bằng Excel, Sao lưu sổ key (JSON) cất kín cùng bản sao lưu dữ liệu. Phần Nhắc gia hạn liệt kê khách hết hạn trong 30 ngày tới và đã quá hạn để liên hệ gia hạn; khách trọn đời không hiện trong nhắc gia hạn."
+ },
+ {
+  "id": "v06-dong-bo",
+  "ten": "Mới ở v0.6.0: đồng bộ gói mã hoá, thư mục dùng chung, USB, WebDAV",
+  "noi_dung": "Mục Đồng bộ nhiều máy — không cần máy chủ: đặt mật khẩu gói đồng bộ ít nhất 6 ký tự dùng chung cho các máy của bạn (quên mật khẩu là không mở lại được gói; không dùng lại mật khẩu quản trị). Cách 1: ở máy A bấm Xuất gói (tải file), gửi file qua USB/Zalo/email, máy B chọn file, nhập mật khẩu và gộp dữ liệu. Cách 2: nhập thư mục dùng chung (thư mục chia sẻ/NAS/USB, ví dụ D:\\DongBoQuangDevSo), máy A bấm Gửi gói lên thư mục, máy B bấm Lấy gói từ thư mục & gộp. WebDAV là tuỳ chọn sau: nhập địa chỉ WebDAV của file gói, tên đăng nhập, mật khẩu WebDAV (không được lưu), rồi Gửi gói lên WebDAV / Lấy gói từ WebDAV & gộp. Chưa có WebDAV thì Cách 1 và 2 đã đủ, không cần máy chủ."
+ },
+ {
+  "id": "v06-phat-hanh",
+  "ten": "Mới ở v0.6.0: checklist phát hành chính thức (chờ Phùng)",
+  "noi_dung": "Bản v0.6.0 vẫn là bản DEV, mật khẩu quản trị giấu dạng ***-*-20** trong tài liệu, không bán/phát hành rộng rãi bản DEV. Trước khi bán, người phát hành chốt theo checklist RELEASE.md: tên chính thức, giá bán các gói, mật khẩu quản trị thật qua kênh bảo mật (không gửi chat, không ghi vào tài liệu), tạo khóa chính thức trước lần bán đầu tiên, chứng thư ký số OV/EV nếu muốn hết cảnh báo SmartScreen, người duyệt nội dung 99 mẫu + 19 bài văn khấn, khổ giấy chính, máy chủ cập nhật (chưa có thì dùng file/USB). Chưa chốt xong thì chưa tạo khóa chính thức và chưa bán."
  }
 ]

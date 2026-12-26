@@ -1,0 +1,163 @@
+<!-- v0.6.0 hạng mục 10: đồng bộ nhiều máy — KHÔNG cần máy chủ.
+     Mảnh giao diện độc lập: chèn vào web/index.html trong <main>.
+     Dùng API /api/v06/sync/* (v06_sync.go). Đường chính: file gói mã hoá
+     (USB/Zalo/email) + thư mục dùng chung. WebDAV chỉ là tuỳ chọn để sau
+     này có máy chủ mới dùng. -->
+<section id="v06SyncSection">
+<h2>Đồng bộ nhiều máy — không cần máy chủ</h2>
+<p><b>Không cần máy chủ, không tài khoản đám mây.</b> Dữ liệu (hồ sơ gia chủ,
+lịch sử, mẫu tự tạo, từ điển cá nhân, trạng thái duyệt, cài đặt, hồ sơ máy in)
+được đóng thành <b>một file gói mã hoá bằng mật khẩu bạn tự đặt</b>
+(AES-256-GCM). Gói <b>không chứa</b> API key AI, key bản quyền hay sổ key —
+mỗi máy giữ key riêng của máy đó. Hai cách dùng chính:</p>
+<div class="cols">
+<div class="panel"><h3>Cách 1 — File gói qua USB / Zalo / email</h3>
+<p class="small">Máy A bấm <b>Xuất gói</b> → chép file
+<code>quangdev-so-dong-bo.json</code> qua USB (hoặc gửi Zalo/email) → máy B chọn
+file đó, nhập cùng mật khẩu, bấm <b>Nhập &amp; gộp</b>. Dữ liệu được gộp thêm,
+không ghi đè toàn bộ; mẫu tự tạo trùng mã chỉ cập nhật khi bản trong gói mới
+hơn và luôn báo rõ số thêm/cập nhật/bỏ qua.</p>
+</div>
+<div class="panel"><h3>Cách 2 — Thư mục dùng chung</h3>
+<p class="small">Chọn một thư mục mà cả hai máy cùng thấy: thư mục trên USB,
+ổ mạng nội bộ, hoặc thư mục OneDrive/Google Drive đã cài sẵn trên máy (phần
+mềm của hãng tự đồng bộ thư mục đó — QuangDev Sớ chỉ ghi/đọc một file gói
+trong đó, không cần tài khoản riêng). Máy A bấm <b>Gửi gói lên thư mục</b>,
+máy B bấm <b>Lấy gói từ thư mục &amp; gộp</b>.</p>
+</div>
+</div>
+
+<label>Mật khẩu gói đồng bộ (bạn tự đặt, dùng chung cho các máy của bạn)</label>
+<input id="v06SyncPassword" type="password" autocomplete="new-password"
+  placeholder="Ít nhất 6 ký tự — quên mật khẩu là không mở lại được gói">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SyncExport()">Xuất gói (tải file)</button>
+<label class="alt" style="border:2px solid var(--red);color:var(--red);padding:9px 16px;border-radius:8px;cursor:pointer;margin:0">
+Nhập gói từ file &amp; gộp<input type="file" id="v06SyncImportFile" accept=".json" style="display:none"></label>
+</div>
+
+<label>Thư mục dùng chung (đường dẫn trên máy này, vd D:\DongBoQuangDevSo hoặc thư mục OneDrive)</label>
+<input id="v06SyncDir" placeholder="D:\DongBoQuangDevSo">
+<div class="row" style="margin-top:10px">
+<button onclick="v06SyncFolderPush()">Gửi gói lên thư mục</button>
+<button class="alt" onclick="v06SyncFolderPull()">Lấy gói từ thư mục &amp; gộp</button>
+<button class="alt" onclick="v06SyncSaveDir()">Chỉ lưu đường dẫn thư mục</button>
+</div>
+<p class="small" id="v06SyncStatus"></p>
+<div id="v06SyncMsg"></div>
+
+<details style="margin-top:14px">
+<summary><b>Tuỳ chọn để sau: WebDAV (chỉ khi sau này có máy chủ — không bắt buộc)</b></summary>
+<p class="small">Hiện tại chưa có máy chủ nên cứ dùng Cách 1 hoặc Cách 2 ở trên.
+Phần này cấu hình sẵn để sau này, nếu có máy chủ WebDAV (Nextcloud, NAS…),
+chỉ cần điền địa chỉ là dùng được. Mật khẩu WebDAV nhập mỗi lần, phần mềm
+<b>không lưu</b> mật khẩu này.</p>
+<label>Địa chỉ WebDAV của file gói</label>
+<input id="v06SyncDavUrl" placeholder="https://…/quangdev-so-dong-bo.json">
+<label>Tên đăng nhập WebDAV</label><input id="v06SyncDavUser">
+<label>Mật khẩu WebDAV (không được lưu)</label>
+<input id="v06SyncDavPass" type="password" autocomplete="off">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06SyncDavPush()">Gửi gói lên WebDAV</button>
+<button class="alt" onclick="v06SyncDavPull()">Lấy gói từ WebDAV &amp; gộp</button>
+</div>
+</details>
+<p class="small">Đồng bộ chỉ chạy khi bạn bấm nút, không chạy nền. Không dùng
+mục này thì phần mềm vẫn offline hoàn toàn như cũ.</p>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(html,cls){$('v06SyncMsg').innerHTML=html?`<div class="${cls||'warn'}">${html}</div>`:''}
+function pass(){
+  const p=$('v06SyncPassword').value;
+  if(p.length<6){msg('Nhập mật khẩu gói đồng bộ (ít nhất 6 ký tự) trước đã.','err');return null}
+  return p;
+}
+function reportText(rep){
+  return `Đã gộp xong: hồ sơ +${rep.profiles_added} mới, ${rep.profiles_updated} cập nhật · `+
+    `lịch sử +${rep.history_added} · mẫu tự tạo +${rep.templates_added} mới, ${rep.templates_updated} cập nhật, `+
+    `${rep.templates_skipped} bỏ qua (giữ bản trên máy này${(rep.skipped_template_ids||[]).length?': '+rep.skipped_template_ids.map(esc).join(', '):''}) · `+
+    `từ điển +${rep.dict_added}/${rep.dict_updated} · hồ sơ in +${rep.print_added}/${rep.print_updated}`+
+    `${rep.settings_updated?' · cài đặt đã cập nhật':''}.`;
+}
+async function post(path,body){
+  const r=await fetch(path,{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(await r.text());
+  return r;
+}
+window.v06SyncExport=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const blob=await (await post('/api/v06/sync/export',{password:p})).blob();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='quangdev-so-dong-bo.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg('Đã xuất gói mã hoá. Chép file qua USB/Zalo/email sang máy kia, ở máy kia chọn “Nhập gói từ file &amp; gộp” và nhập cùng mật khẩu.');
+  }catch(e){msg(esc(e.message),'err')}
+};
+$('v06SyncImportFile').onchange=async function(){
+  const p=pass();const f=this.files[0];this.value='';
+  if(!p||!f)return;
+  try{
+    const text=await f.text();
+    const out=await (await post('/api/v06/sync/import',{password:p,package:text})).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncSaveDir=async function(){
+  try{
+    await post('/api/v06/sync/status',{shared_dir:$('v06SyncDir').value,
+      webdav_url:$('v06SyncDavUrl').value,webdav_user:$('v06SyncDavUser').value});
+    msg('Đã lưu đường dẫn thư mục dùng chung (không lưu mật khẩu nào).');v06SyncLoadStatus();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncFolderPush=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/folder/push',{password:p,dir:$('v06SyncDir').value})).json();
+    msg('Đã ghi gói mã hoá vào thư mục dùng chung: '+esc(out.path)+'. Sang máy kia bấm “Lấy gói từ thư mục &amp; gộp”.');
+    v06SyncLoadStatus();
+  }catch(e){msg(esc(e.message),'err')}
+};
+window.v06SyncFolderPull=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/folder/pull',{password:p,dir:$('v06SyncDir').value})).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+};
+function davBody(p){
+  return {url:$('v06SyncDavUrl').value,username:$('v06SyncDavUser').value,
+    webdav_password:$('v06SyncDavPass').value,sync_password:p,save_config:true};
+}
+window.v06SyncDavPush=async function(){
+  const p=pass();if(!p)return;
+  try{await post('/api/v06/sync/webdav/push',davBody(p));msg('Đã gửi gói mã hoá lên WebDAV.');}
+  catch(e){msg(esc(e.message),'err')}
+  $('v06SyncDavPass').value='';
+};
+window.v06SyncDavPull=async function(){
+  const p=pass();if(!p)return;
+  try{
+    const out=await (await post('/api/v06/sync/webdav/pull',davBody(p))).json();
+    msg(reportText(out.report));
+  }catch(e){msg(esc(e.message),'err')}
+  $('v06SyncDavPass').value='';
+};
+window.v06SyncLoadStatus=async function(){
+  try{
+    const out=await (await fetch('/api/v06/sync/status')).json();
+    const cfg=out.config||{};
+    if(cfg.shared_dir)$('v06SyncDir').value=cfg.shared_dir;
+    if(cfg.webdav_url)$('v06SyncDavUrl').value=cfg.webdav_url;
+    if(cfg.webdav_user)$('v06SyncDavUser').value=cfg.webdav_user;
+    $('v06SyncStatus').textContent=out.shared_package_modified
+      ?'Gói trong thư mục dùng chung cập nhật lần cuối: '+new Date(out.shared_package_modified).toLocaleString('vi-VN')
+      :'Chưa có gói nào trong thư mục dùng chung.';
+  }catch(e){/* mục đồng bộ là tuỳ chọn, lỗi trạng thái không chặn việc khác */}
+};
+v06SyncLoadStatus();
+})();
+</script>

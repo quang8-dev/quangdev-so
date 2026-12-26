@@ -1,0 +1,159 @@
+<!-- v0.6.0 hạng mục 8: in ấn chuyên nghiệp. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (sau section hồ sơ/lịch sử).
+     Dùng API /api/v06/print/* (v06_print.go). Không cần sửa JS cũ;
+     khi in hàng loạt, mảnh này ghi vào #printArea sẵn có của trang chính. -->
+<section id="v06PrintSection">
+<h2>In ấn chuyên nghiệp — hồ sơ máy in &amp; in hàng loạt</h2>
+<p class="small" id="v06PrintLimits"></p>
+<div class="cols">
+<div class="panel"><h3>Hồ sơ máy in</h3>
+<div class="list" id="v06PrintList"></div>
+<label>Tên hồ sơ (vd: Canon G3010 — giấy vàng)</label><input id="v06PrintName">
+<div class="paperRow">
+<div><label>Khổ giấy rộng (mm)</label><input id="v06PrintW" type="number" value="210"></div>
+<div><label>Khổ giấy dài (mm)</label><input id="v06PrintH" type="number" value="297"></div>
+</div>
+<div class="paperRow">
+<div><label>Lề trên (mm)</label><input id="v06PrintMT" type="number" step="0.5" value="10"></div>
+<div><label>Lề phải (mm)</label><input id="v06PrintMR" type="number" step="0.5" value="10"></div>
+<div><label>Lề dưới (mm)</label><input id="v06PrintMB" type="number" step="0.5" value="10"></div>
+<div><label>Lề trái (mm)</label><input id="v06PrintML" type="number" step="0.5" value="10"></div>
+</div>
+<div class="paperRow">
+<div><label>Độ lệch X (mm, + sang phải)</label><input id="v06PrintOX" type="number" step="0.5" value="0"></div>
+<div><label>Độ lệch Y (mm, + xuống dưới)</label><input id="v06PrintOY" type="number" step="0.5" value="0"></div>
+</div>
+<label class="chk"><input type="checkbox" id="v06PrintDefault"> Đặt làm hồ sơ in mặc định</label>
+<div class="row" style="margin-top:10px">
+<button onclick="v06PrintSave()">Lưu hồ sơ in</button>
+<button class="alt" onclick="v06PrintTestPage()">In trang thử căn lề</button>
+<button class="alt" onclick="v06PrintClearForm()">Tạo mới</button>
+</div>
+<p class="small">Cách căn máy in: lưu hồ sơ → in trang thử (có thước mm) → đo độ lệch
+thật bằng thước kẻ → nhập độ lệch X/Y → in thử lại tới khi khung đỏ khớp lề.</p>
+</div>
+
+<div class="panel"><h3>In nhiều bản / in hàng loạt theo hồ sơ gia chủ</h3>
+<label>Mẫu sớ</label><select id="v06BatchTemplate"></select>
+<div class="paperRow">
+<div><label>Ngày cúng (chung)</label><input id="v06BatchDate" type="date"></div>
+<div><label>Nơi cúng (chung)</label><input id="v06BatchPlace" value="tại gia"></div>
+<div><label>Số bản mỗi hồ sơ</label><input id="v06BatchCopies" type="number" min="1" max="50" value="1"></div>
+</div>
+<label>Hồ sơ máy in</label><select id="v06BatchPrinter"></select>
+<label>Chế độ chữ</label>
+<select id="v06BatchMode">
+<option value="both">Song ngữ Hán – Việt</option>
+<option value="han">Chỉ Hán tự</option>
+<option value="vi">Chỉ tiếng Việt</option>
+</select>
+<label class="chk"><input type="checkbox" id="v06BatchPhien" checked> Hiện phiên âm</label>
+<h3 style="margin-top:14px">Chọn hồ sơ gia chủ đã lưu</h3>
+<div class="list" id="v06BatchHouseholds"></div>
+<div class="row" style="margin-top:10px">
+<button onclick="v06BatchPrint()">Xếp trang &amp; mở hộp thoại in</button>
+</div>
+<p class="small">Mỗi hồ sơ thành một trang (nhân theo số bản). Trong hộp thoại in:
+chọn máy in, đặt lề <b>None/Minimum</b>, tỉ lệ <b>100%</b>; muốn PDF thì chọn
+<b>Save as PDF</b>. Không chọn hồ sơ nào = in nhiều bản từ thông tin chung.</p>
+<div id="v06BatchMsg"></div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let profiles=[],editingId='';
+async function loadProfiles(){
+  const r=await (await fetch('/api/v06/print/profiles')).json();
+  profiles=r.profiles||[];
+  $('v06PrintLimits').textContent=r.limits_note||'';
+  $('v06PrintList').innerHTML=profiles.map(p=>
+    `<div><span><b>${esc(p.name)}</b>${p.is_default?' <span class="badge">Mặc định</span>':''}
+     <span class="small">${p.paper.w_mm}×${p.paper.h_mm}mm · lề ${p.margin_top_mm}/${p.margin_right_mm}/${p.margin_bottom_mm}/${p.margin_left_mm} · lệch ${p.offset_x_mm}/${p.offset_y_mm}</span></span>
+     <span><button class="alt" onclick="v06PrintEdit('${p.id}')">Sửa</button>
+     <button class="alt" onclick="v06PrintDelete('${p.id}')">Xoá</button></span></div>`).join('')
+    ||'<p class="small">Chưa có hồ sơ máy in nào — đang dùng mặc định A4, lề 10mm.</p>';
+  $('v06BatchPrinter').innerHTML='<option value="">— Hồ sơ mặc định —</option>'+
+    profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+}
+window.v06PrintEdit=function(id){
+  const p=profiles.find(x=>x.id===id);if(!p)return;editingId=id;
+  $('v06PrintName').value=p.name;$('v06PrintW').value=p.paper.w_mm;$('v06PrintH').value=p.paper.h_mm;
+  $('v06PrintMT').value=p.margin_top_mm;$('v06PrintMR').value=p.margin_right_mm;
+  $('v06PrintMB').value=p.margin_bottom_mm;$('v06PrintML').value=p.margin_left_mm;
+  $('v06PrintOX').value=p.offset_x_mm;$('v06PrintOY').value=p.offset_y_mm;
+  $('v06PrintDefault').checked=!!p.is_default;
+};
+window.v06PrintClearForm=function(){editingId='';$('v06PrintName').value='';};
+window.v06PrintSave=async function(){
+  const body={id:editingId,name:$('v06PrintName').value,
+    paper:{w_mm:+$('v06PrintW').value,h_mm:+$('v06PrintH').value},
+    margin_top_mm:+$('v06PrintMT').value,margin_right_mm:+$('v06PrintMR').value,
+    margin_bottom_mm:+$('v06PrintMB').value,margin_left_mm:+$('v06PrintML').value,
+    offset_x_mm:+$('v06PrintOX').value,offset_y_mm:+$('v06PrintOY').value,
+    is_default:$('v06PrintDefault').checked};
+  const r=await fetch('/api/v06/print/profiles',{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok){alert(await r.text());return}
+  const out=await r.json();editingId=out.profile.id;loadProfiles();
+  alert('Đã lưu hồ sơ in “'+out.profile.name+'”.');
+};
+window.v06PrintDelete=async function(id){
+  if(!confirm('Xoá hồ sơ máy in này?'))return;
+  await fetch('/api/v06/print/profiles/delete',{method:'POST',body:JSON.stringify({id})});
+  if(editingId===id)editingId='';loadProfiles();
+};
+window.v06PrintTestPage=function(){
+  const id=editingId||$('v06BatchPrinter').value;
+  window.open('/api/v06/print/test-page'+(id?'?profile_id='+encodeURIComponent(id):''),'_blank');
+};
+async function loadBatch(){
+  const t=await (await fetch('/api/templates')).json();
+  $('v06BatchTemplate').innerHTML=(t.templates||[]).filter(x=>x.doan&&x.doan.length)
+    .map(x=>`<option value="${x.id}">${esc(x.ten)}</option>`).join('');
+  const s=await (await fetch('/api/store')).json();
+  $('v06BatchHouseholds').innerHTML=(s.profiles||[]).map((p,i)=>
+    `<label class="chk"><input type="checkbox" class="v06Household" value="${i}">
+     <span><b>${esc(p.ho_ten||'')}</b> <span class="small">${esc(p.nam_sinh||'')} · ${esc(p.dia_chi||'')}</span></span></label>`).join('')
+    ||'<p class="small">Chưa có hồ sơ gia chủ nào đã lưu.</p>';
+  $('v06BatchDate').value=new Date().toISOString().slice(0,10);
+}
+window.v06BatchPrint=async function(){
+  const indexes=[...document.querySelectorAll('.v06Household:checked')].map(x=>+x.value);
+  const body={template_id:$('v06BatchTemplate').value,
+    values:{ngay_cung:$('v06BatchDate').value,noi_cung:$('v06BatchPlace').value},
+    copies:+$('v06BatchCopies').value||1,household_indexes:indexes,
+    print_profile_id:$('v06BatchPrinter').value};
+  const r=await fetch('/api/v06/print/batch',{method:'POST',body:JSON.stringify(body)});
+  if(!r.ok){$('v06BatchMsg').innerHTML='<div class="err">'+esc(await r.text())+'</div>';return}
+  const out=await r.json(),p=out.print_profile,mode=$('v06BatchMode').value,phien=$('v06BatchPhien').checked;
+  const missing=out.items.filter(i=>(i.render.missing||[]).length);
+  $('v06BatchMsg').innerHTML=
+    `<div class="${missing.length?'warn':'small'}">Đã xếp ${out.total_items} hồ sơ × ${body.copies} bản = ${out.total_pages} trang, hồ sơ in: ${esc(p.name)}.`+
+    (missing.length?` <b>${missing.length} bản còn thiếu thông tin bắt buộc</b> (${missing.map(i=>esc(i.household_name||'?')).join(', ')}) — kiểm tra trước khi in.`:'')+'</div>';
+  let style=$('v06BatchPageStyle');
+  if(!style){style=document.createElement('style');style.id='v06BatchPageStyle';document.head.appendChild(style)}
+  style.textContent=`@media print{@page{size:${p.paper.w_mm}mm ${p.paper.h_mm}mm;margin:0}
+    .v06Page{page-break-after:always;box-sizing:border-box;height:${p.paper.h_mm}mm;overflow:hidden;
+    padding:${p.margin_top_mm}mm ${p.margin_right_mm}mm ${p.margin_bottom_mm}mm ${p.margin_left_mm}mm}
+    .v06PageInner{transform:translate(${p.offset_x_mm}mm,${p.offset_y_mm}mm)}}`;
+  const segHtml=resp=>resp.segments.map(s=>{
+    let h='';
+    if(mode!=='vi'&&s.han)h+=`<div style="font-family:'QuangDev Han','Noto Serif TC',serif;font-size:24px;line-height:1.7">${esc(s.han)}</div>`;
+    if(phien&&mode!=='vi'&&s.phien_am)h+=`<div style="font-style:italic;color:#6b4e12">${esc(s.phien_am)}</div>`;
+    if(mode!=='han'&&s.dich_nghia)h+=`<div style="font-size:18px;line-height:1.6">${esc(s.dich_nghia)}</div>`;
+    return `<div style="margin-bottom:14px;border-bottom:1px dotted #e0cf9e;padding-bottom:10px">${h}</div>`;
+  }).join('');
+  let pages='';
+  for(const item of out.items)
+    for(let c=0;c<item.copies;c++)
+      pages+=`<div class="v06Page"><div class="v06PageInner"><h3 style="text-align:center;color:#7b1e1e">${esc(item.render.template.ten)}</h3>${segHtml(item.render)}</div></div>`;
+  let area=$('printArea');
+  if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area)}
+  area.innerHTML=pages;
+  window.print();
+};
+loadProfiles();loadBatch();
+})();
+</script>

@@ -1,5 +1,7 @@
-# QuangDev Sớ v0.5.0 — đủ 99 mẫu sớ, Gemini AI, sách văn khấn cá nhân hoá, điểm tâm linh
+# QuangDev Sớ v0.6.0 — bộ cài Setup, duyệt 99 mẫu, cập nhật không cần máy chủ, nhắc lễ, nhập sớ cũ, in hàng loạt, sổ bán hàng, đồng bộ mã hoá
 
+> **v0.6.0 nâng cấp 10 hạng mục:** (1) **bộ cài `QuangDevSo-Setup.exe` không cần quyền admin** + shortcut Desktop/Start Menu + gỡ cài đặt giữ dữ liệu; (2) hướng dẫn chi tiết cập nhật v0.6.0 (Markdown + PDF + hướng dẫn trong phần mềm), mật khẩu quản trị giấu dạng `***-*-20**` trong mọi tài liệu; (3) **duyệt mẫu 99 mẫu** nháp → đã duyệt → chính thức, khóa sửa mẫu đã duyệt, xuất/nhập trạng thái duyệt JSON; (4) **cập nhật mẫu / thu hồi key không cần máy chủ** bằng file/USB, URL cấu hình để sau này có máy chủ điền vào, kèm máy chủ mẫu `server/` triển khai sau; (5) **checklist phát hành chính thức** `RELEASE.md` (chốt tên/giá, khóa chính thức, ký số — chờ Phùng); (6) **nhắc lịch lễ** tự động (rằm, mùng một, giỗ, lễ hội) + nhắc thủ công; (7) **nhập sớ cũ** Word/văn bản/ảnh chụp qua Gemini thành mẫu riêng; (8) **hồ sơ máy in**, căn lề, in thử, in hàng loạt theo hồ sơ gia chủ; (9) **sổ bán hàng**, phiếu thu, thống kê doanh thu, nhắc gia hạn; (10) **đồng bộ gói mã hoá** qua file/USB, thư mục dùng chung, WebDAV tuỳ chọn sau. Nền cũ giữ nguyên: 99 mẫu, Gemini mặc định tự nhập API key, nút Thoát phần mềm (thoát hẳn), song ngữ bật/tắt, sách văn khấn, điểm tâm linh, bản quyền dùng thử.
+>
 > **v0.5.0 mở rộng thư viện lên 99 mẫu**: 20 mẫu tầng 1 + **61 mẫu tầng 2** (cầu an đầu năm, sám hối, phóng sinh, quy y, an vị Phật, khai quang, Phật đản, Vu Lan, thanh minh tảo mộ, sang cát, nhập mộ, tang lễ đủ các tuần, cưới hỏi đủ các lễ, nhà cửa, làm ăn, sức khỏe/thi cử, Tết/rằm trong năm, chúng sinh, đền phủ…) + **18 mẫu tầng 3** chuyên sâu (hộ trì Tam bảo, khoa cúng cổ bản khung, giỗ tổ, khánh thành nhà thờ họ, cải táng, trình đồng mở phủ, văn chầu Tứ phủ…). Lọc theo nhóm sự kiện và tầng 1/2/3, tìm không dấu. Mẫu tầng 3 là **bản khung thông dụng**, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng.
 >
 > **v0.4.5 bổ sung nội dung cho 17 mẫu sớ còn trống** (cầu siêu, giỗ, tạ mộ, an vị bát hương, cầu tự, cúng 49 ngày, thành hôn, động thổ, nhập trạch, Thổ công — Táo quân, khai trương, Thần tài, cúng xe mới, dâng sao giải hạn, giao thừa, tất niên, cúng chúng sinh): cả **20/20 mẫu tầng 1 viết sớ được**, mỗi mẫu 7 đoạn song ngữ Hán tự + phiên âm + nghĩa, ghi nguồn tham khảo (Pháp Sự Khoa Nghi, Nghi Lễ Hàng Ngày — Thư Viện Hoa Sen, văn khấn cổ truyền đối chiếu trên web). Tất cả vẫn là **bản nháp — chờ duyệt**, cần thầy/người có chuyên môn duyệt trước khi dùng chính thức.
@@ -18,15 +20,16 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 
 ## Cách dùng
 
-1. **Giải nén file zip ra thư mục thật trước** (ví dụ Desktop hoặc ổ D:), rồi mới bấm đúp `QuangDevSo.exe` trong thư mục đã giải nén. **Không chạy trực tiếp exe bên trong file nén** (WinRAR/zip chưa giải nén) — thư mục tạm của trình giải nén bị xóa bất cứ lúc nào, dữ liệu dễ mất. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
+1. **Cài bằng bộ cài Setup (khuyên dùng ở v0.6.0):** bấm đúp `QuangDevSo-Setup.exe`, chọn Cài đặt trong menu tiếng Việt — **không cần quyền admin**, cài vào `%LOCALAPPDATA%\QuangDevSo`, tạo shortcut Desktop + Start Menu và mục gỡ trong Settings → Apps. Mở phần mềm bằng shortcut **QuangDev Sớ**. **Gỡ cài đặt mặc định giữ dữ liệu** (cài lại thấy dữ liệu cũ); chỉ xóa cả dữ liệu khi chọn rõ ràng. Cài im lặng: `QuangDevSo-Setup.exe /silent /launch`; gỡ im lặng giữ dữ liệu: `QuangDevSo-Setup.exe /uninstall /silent` (thêm `/delete-data` nếu muốn xóa cả dữ liệu). Nếu bản cũ đang chạy nền, bộ cài thông báo và mở bản đang chạy thay vì cài chồng — bấm **Thoát phần mềm** ở bản cũ rồi chạy lại bộ cài.
+2. **Hoặc chạy bản portable:** giải nén file zip ra thư mục thật trước (ví dụ Desktop hoặc ổ D:), rồi mới bấm đúp `QuangDevSo.exe` trong thư mục đã giải nén. **Không chạy trực tiếp exe bên trong file nén** (WinRAR/zip chưa giải nén) — thư mục tạm của trình giải nén bị xóa bất cứ lúc nào, dữ liệu dễ mất. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
    - Nếu Windows SmartScreen cảnh báo (phần mềm chưa ký số): bấm **More info → Run anyway**.
    - **Bấm exe mà không thấy gì:** mở trình duyệt gõ tay `http://127.0.0.1:8791`. Nếu giao diện hiện ra là bản cũ còn chạy nền — mở Task Manager (Ctrl+Shift+Esc), đóng `QuangDevSo.exe` cũ (End task) rồi chạy lại bản mới. Số phiên bản hiện ở đầu giao diện để phân biệt bản cũ/mới.
-2. **Bước 1:** chọn mẫu sớ (lọc theo nhóm sự kiện, tầng 1/2/3, tìm không dấu). Cả 99 mẫu đều viết được ở trạng thái “nháp — chờ duyệt” (dùng thử trọn vẹn, cần duyệt trước khi dùng chính thức); mẫu “tự tạo” là mẫu của riêng bạn.
-3. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
-4. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
-5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
-6. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
-7. **Dùng xong, bấm nút "Thoát phần mềm" ở góc phải đầu trang** và xác nhận: phần mềm đóng hẳn, không chạy nền, trang hiện "Đã thoát QuangDev Sớ". Đóng tab trình duyệt thôi thì phần mềm vẫn chạy nền; muốn mở lại cứ bấm đúp `QuangDevSo.exe`. Nếu giao diện không mở được để bấm nút thoát, mở Task Manager (Ctrl+Shift+Esc), tìm `QuangDevSo.exe`, bấm **End task**.
+3. **Bước 1:** chọn mẫu sớ (lọc theo nhóm sự kiện, tầng 1/2/3, tìm không dấu). Cả 99 mẫu đều viết được ở trạng thái “nháp — chờ duyệt” (dùng thử trọn vẹn, cần duyệt trước khi dùng chính thức); mẫu “tự tạo” là mẫu của riêng bạn.
+4. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
+5. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
+6. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
+7. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
+8. **Dùng xong, bấm nút "Thoát phần mềm" ở góc phải đầu trang** và xác nhận: phần mềm đóng hẳn, không chạy nền, trang hiện "Đã thoát QuangDev Sớ". Đóng tab trình duyệt thôi thì phần mềm vẫn chạy nền; muốn mở lại cứ bấm đúp `QuangDevSo.exe`. Nếu giao diện không mở được để bấm nút thoát, mở Task Manager (Ctrl+Shift+Esc), tìm `QuangDevSo.exe`, bấm **End task**.
 
 Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu exe nằm trong thư mục tạm của trình giải nén hoặc không ghi được cạnh exe, dữ liệu tự chuyển sang `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2/v0.3 dùng tiếp được nguyên vẹn.
 
@@ -71,7 +74,7 @@ Mục **Quản trị thư viện mẫu** ở cuối trang:
 - Nguyện vọng: câu mẫu song ngữ định sẵn; phần nhập tự do chỉ hiện ở lớp tiếng Việt, lớp Hán đánh dấu “chờ bổ sung bản Hán” — phần mềm **không dịch máy văn sớ cổ**.
 - Âm/chữ chưa có trong từ điển được **tô đỏ và liệt kê** trong bản xem trước; phần mềm tuyệt đối không đoán chữ.
 
-## Trạng thái mẫu trong v0.5.0
+## Trạng thái mẫu trong v0.6.0
 
 - Thư viện nạp đủ **99 mẫu** theo danh mục: **20 tầng 1 + 61 tầng 2 + 18 tầng 3**, 10 nhóm sự kiện (Phật giáo 12, Gia tiên — dòng họ 13, Tang lễ 12, Cưới hỏi 8, Nhà cửa — đất đai 12, Làm ăn — kinh doanh 10, Sức khỏe — bình an 9, Lễ Tết — rằm/mùng một 10, Chúng sinh — cô hồn 6, Đền phủ — Thánh Mẫu — Thành hoàng 7).
 - **Cả 99 mẫu dùng được trọn vẹn** (bản nháp — chờ duyệt): 3 mẫu đầu (cầu an, cúng gia tiên, rằm — mùng một) và 17 mẫu bổ sung ở v0.4.5 (cầu siêu, giỗ, tạ mộ, an vị bát hương, cầu tự, cúng 49 ngày, thành hôn, động thổ, nhập trạch, Thổ công — Táo quân, khai trương, Thần tài, cúng xe mới, dâng sao giải hạn, giao thừa, tất niên, cúng chúng sinh). Cấu trúc/xưng hô tham khảo *Pháp Sự Khoa Nghi* (HT. Thích Huyền Quang), *Nghi Lễ Hàng Ngày* (Thư Viện Hoa Sen) và văn khấn cổ truyền đối chiếu trên web; nguồn từng mẫu ghi ngay trong phần mềm. **Chưa phải văn sớ chính thức** — cần Phùng/thầy duyệt nội dung trước khi dùng thật. Bạn vẫn sửa được từng mẫu bằng trình sửa mẫu (lưu thành bản sao riêng).
@@ -87,7 +90,7 @@ Mục **Quản trị thư viện mẫu** ở cuối trang:
 
 Mục **Khu quản trị** ở cuối trang, mở bằng mật khẩu admin. Tại đây Phùng: quản lý khách hàng, tạo key (chuỗi + file bản quyền + mã QR), thu hồi key, chuyển key sang máy mới một lần, xuất danh sách thu hồi ký số, đóng gói cập nhật mẫu ký số, cài đặt giá/liên hệ mua bản quyền/URL cập nhật. **Trình sửa mẫu cũng cần đăng nhập quản trị** kể từ v0.3.
 
-> **Mật khẩu quản trị mặc định của bản thử: `QuangDev-Dev-2026`** (quy ước chung cho mọi app của Phùng: `QuangDev-Dev-<năm viết phần mềm>`; từ v0.4.4 mật khẩu cũ `quangdev-so-dev-2026` không dùng được nữa, cặp khóa ký DEV giữ nguyên nên key đã cấp vẫn dùng được)
+> **Mật khẩu quản trị của bản thử được giấu trong tài liệu dưới dạng `***-*-20**`** — README/hướng dẫn không in mật khẩu thật ở bất kỳ đâu; người quản trị tự nhớ mật khẩu thật, không gửi qua chat.
 >
 > ⚠️ Đây là mật khẩu tạm của cặp khóa DEV. **Trước khi bán hoặc phát hành chính thức, bắt buộc tạo cặp khóa chính thức bằng mật khẩu thật của Phùng rồi build lại phần mềm** (xem mục “Đổi khóa trước khi bán” dưới đây). Ai biết mật khẩu DEV đều tạo được key cho bản DEV này, nên không bán/phát hành rộng rãi bản DEV này. Key và gói cập nhật ký bằng khóa DEV sẽ hết hiệu lực sau khi đổi khóa — đổi khóa trước lần bán đầu tiên.
 
@@ -101,17 +104,28 @@ go run ./cmd/keysetup -password '<mật khẩu admin thật, nên dài>' -label 
 
 Lệnh này ghi đè `assets/public_key.txt` (khóa công khai ghim trong exe) và `assets/admin_key.enc.json` (khóa riêng mã hóa bằng mật khẩu admin). Sau đó build lại `QuangDevSo.exe`. Từ đó đăng nhập quản trị bằng mật khẩu thật; key/gói mẫu ký bằng khóa cũ không còn xác minh được.
 
-## Cập nhật thư viện mẫu online (mới ở v0.3)
+## Cập nhật thư viện mẫu & thu hồi key — không cần máy chủ (v0.6.0)
 
 - Mục **Cập nhật thư viện mẫu** hiện phiên bản thư viện hiện tại và lịch sử cập nhật.
-- **Online:** bấm “Kiểm tra cập nhật online” / “Tải và nạp cập nhật online” — phần mềm tải gói từ URL đã cấu hình trong khu quản trị. **Chưa có máy chủ thật**; Phùng cần đưa file gói cập nhật lên một địa chỉ web (https) rồi dán URL vào Cài đặt quản trị. Chưa cấu hình URL thì phần mềm báo rõ, không lỗi ngầm.
-- **Offline:** “Nhập gói cập nhật từ file/USB” cho máy không mạng.
+- **Không cần máy chủ (cách chính ở v0.6.0):** người phát hành đóng gói file cập nhật mẫu / danh sách thu hồi ký số, gửi khách qua **file/USB/Zalo/email**; khách nhập file ở mục **Cập nhật mẫu & thu hồi key** là xong, không cần mạng.
+- **URL cấu hình để sau:** ô URL cập nhật/thu hồi trong Cài đặt quản trị để sẵn — sau này có máy chủ thật, đưa file gói lên https, dán URL vào là khách bấm “Kiểm tra cập nhật ngay” / “Tải và nạp cập nhật online” được, không phải cài lại. Chưa cấu hình URL thì phần mềm báo rõ, không lỗi ngầm. Mã nguồn kèm **máy chủ mẫu `server/`** để triển khai sau khi Phùng chốt máy chủ.
 - Gói cập nhật có **chữ ký số**: phần mềm kiểm tra chữ ký trước khi nạp, gói bị sửa/hỏng bị từ chối. Mẫu tự tạo của người dùng **không bị ghi đè**; trước khi cập nhật phần mềm tự sao lưu thư viện, bấm **“Khôi phục thư viện bản trước”** để rollback.
 - **Quy trình phát hành mẫu mới cho Phùng:** duyệt mẫu (nguồn + người duyệt + trạng thái) trong trình sửa mẫu → khu quản trị → “Đóng gói cập nhật mẫu ký số” (nhập phiên bản thư viện mới, ví dụ 1.1.0; để trống danh sách mã = đóng gói toàn bộ mẫu tự tạo) → đưa file `quangdev-so-cap-nhat-mau-<phiên bản>.json` lên máy chủ cập nhật hoặc gửi khách nhập từ file/USB. Danh sách thu hồi cũng vậy: xuất file ký số rồi đưa lên URL thu hồi hoặc gửi file.
+
+
+## Tính năng mới v0.6.0
+
+- **Duyệt mẫu 99 mẫu:** mục **Duyệt mẫu sớ — nháp → đã duyệt → chính thức** (đăng nhập quản trị `***-*-20**`): duyệt từng mẫu hoặc duyệt các mẫu đã chọn, ghi tên người duyệt + ghi chú dị bản, chuyển chính thức, trả về nháp để mở khóa sửa. **Mẫu đã duyệt bị khóa sửa** để bản thầy duyệt không bị sửa lén. Xuất/nhập trạng thái duyệt JSON để sao lưu/chuyển máy.
+- **Nhắc lịch lễ:** mục **Nhắc lịch lễ** tự nhắc mùng một, ngày rằm, ngày giỗ, lễ hội sắp tới (đặt nhắc trước mấy ngày, nút Mở mẫu sớ / Văn khấn / Đã biết, tắt lần này) và **nhắc thủ công** của gia đình (âm/dương lịch, lặp lại, mẫu sớ gợi ý, ghi chú).
+- **Nhập sớ cũ:** mục **Nhập sớ cũ của gia đình thành mẫu riêng** — nhập file Word `.docx`/văn bản `.txt`/`.md`, dán văn bản, hoặc **ảnh chụp sớ cũ qua Gemini đọc ảnh** (cần Gemini API key của bạn), xem trước, sửa, lưu thành mẫu Tự tạo. Kết quả đọc ảnh phải đối chiếu bản giấy và duyệt trước khi dùng thật.
+- **In ấn chuyên nghiệp:** **hồ sơ máy in** (khổ giấy, lề, độ lệch X/Y, chế độ chữ), **in trang thử căn lề**, **in nhiều bản/in hàng loạt** theo hồ sơ gia chủ với ngày cúng/nơi cúng chung và số bản mỗi hồ sơ.
+- **Quản lý bán hàng (khu quản trị):** **sổ bán hàng** (khách, gói, ngày mua/hết hạn, số tiền thực thu), gợi ý từ key đã cấp, **phiếu thu**, **thống kê doanh thu**, xuất CSV, sao lưu sổ key JSON, **nhắc gia hạn** 30 ngày tới + đã quá hạn.
+- **Đồng bộ nhiều máy — không cần máy chủ:** **gói mã hoá bằng mật khẩu đồng bộ** (ít nhất 6 ký tự, quên là không mở lại được) chuyển qua file/USB/Zalo/email hoặc **thư mục dùng chung** (gửi gói lên thư mục / lấy gói từ thư mục & gộp); **WebDAV tuỳ chọn sau** (mật khẩu WebDAV không được lưu).
+- **Checklist phát hành chính thức:** file `RELEASE.md` — chốt tên chính thức, giá bán, mật khẩu quản trị thật qua kênh bảo mật, tạo khóa chính thức trước lần bán đầu, chứng thư ký số OV/EV, người duyệt nội dung, máy chủ cập nhật; tất cả chờ Phùng, chưa chốt thay.
 
 ## Giới hạn đã biết
 
 - Phông Hán rút gọn (Noto Serif CJK TC, giấy phép SIL OFL) đã nhúng sẵn trong exe cho các chữ đang dùng trong mẫu/từ điển; chữ hiếm ngoài bộ rút gọn (tên riêng đặc biệt, mẫu tự thêm) sẽ dùng phông Hán sẵn trên máy (Microsoft JhengHei trên Windows).
 - In giấy vàng chữ dọc và khổ giấy tùy chỉnh qua hộp thoại in của trình duyệt; chưa kiểm chứng trên máy in/giấy vàng thật. File Word đã kiểm chứng mở được bằng LibreOffice; chưa kiểm chứng trên Microsoft Word thật.
-- Bản v0.4 vẫn dùng cặp khóa DEV + mật khẩu admin tạm (ở trên): phải đổi khóa chính thức trước khi bán. Chưa có máy chủ cập nhật/thu hồi thật — client, định dạng gói ký số và nhập file offline đã sẵn sàng, chờ Phùng chốt máy chủ và dán URL vào cài đặt.
+- Bản v0.6.0 vẫn dùng cặp khóa DEV + mật khẩu quản trị bản thử (giấu dạng `***-*-20**` trong tài liệu): phải đổi khóa chính thức trước khi bán theo checklist `RELEASE.md` (chốt tên/giá, khóa chính thức, ký số — chờ Phùng). Chưa có máy chủ cập nhật/thu hồi thật — cập nhật/thu hồi bằng file/USB không cần máy chủ đã sẵn sàng, URL cấu hình và máy chủ mẫu `server/` để triển khai sau.
 - Cả 99 mẫu đều là nháp chờ duyệt kèm nguồn tham khảo; cập nhật mẫu online chỉ phát hành mẫu đã duyệt.

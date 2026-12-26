@@ -1,0 +1,137 @@
+<!-- v0.6.0 hạng mục 7: nhập sớ cũ thành mẫu tự tạo. Mảnh giao diện độc lập:
+     chèn vào web/index.html trong <main> (gợi ý: sau section thư viện mẫu,
+     cạnh khu sửa mẫu). Dùng API /api/v06/import/* (v06_import.go).
+     Cần đăng ký registerV06Import(mux) trong main.go.
+     Sau khi lưu mẫu, mảnh tự tải lại danh sách mẫu (T/drawTemplates nếu có)
+     và nút "Mở mẫu vừa nhập" dùng pick() sẵn có của trang chính. -->
+<section id="v06ImportSection">
+<h2>Nhập sớ cũ của gia đình thành mẫu riêng</h2>
+<p class="small">Nhập bản sớ cũ từ <b>file Word .docx</b>, <b>văn bản dán trực tiếp</b> hoặc
+<b>ảnh chụp</b> (Gemini chép lại chữ bằng API key của bạn). Nội dung được <b>giữ nguyên văn</b>
+ở lớp nghĩa; lớp Hán/phiên âm để trống kèm dấu cần bổ sung — phần mềm không tự dịch, không tự đoán chữ.
+Mẫu nhập là <b>bản nháp chờ duyệt</b>, hãy đối chiếu bản gốc và nhờ thầy duyệt trước khi dùng chính thức.</p>
+<div id="v06ImportStatus" class="small"></div>
+<div class="cols">
+<div class="panel"><h3>1) Nhập file Word / văn bản</h3>
+<label>Chọn file .docx, .txt hoặc .md (Word tối đa 10 MB, văn bản 2 MB)</label>
+<input type="file" id="v06ImportFile" accept=".docx,.txt,.md,.text">
+<label>Tên mẫu (để trống = lấy theo tên file)</label>
+<input id="v06ImportFileTen" placeholder="Ví dụ: Sớ giỗ cũ của họ Nguyễn">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendFile(true)">Xem trước</button>
+<button onclick="v06ImportSendFile(false)">Nhập và lưu mẫu</button>
+</div>
+<p class="small">File .doc cũ hoặc PDF: mở bằng Word lưu lại .docx, hoặc sao chép chữ dán ở ô bên cạnh.</p>
+</div>
+<div class="panel"><h3>2) Dán văn bản sớ cũ</h3>
+<label>Tên mẫu</label>
+<input id="v06ImportTextTen" placeholder="Ví dụ: Văn khấn giỗ chép tay của cụ">
+<label>Nội dung (mỗi đoạn cách nhau một dòng trống)</label>
+<textarea id="v06ImportText" rows="7" placeholder="Dán nguyên văn bản sớ cũ vào đây..."></textarea>
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendText(true)">Xem trước</button>
+<button onclick="v06ImportSendText(false)">Nhập và lưu mẫu</button>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>3) Nhập ảnh chụp sớ cũ (Gemini đọc ảnh)</h3>
+<p class="small">Ảnh được gửi tới Google Gemini bằng API key đã cấu hình trong mục Trợ lý AI để chép lại chữ;
+ảnh không lưu trong phần mềm. Chụp thẳng trang, đủ sáng, rõ chữ; bản chép tự động có thể sai chữ nên
+bắt buộc đối chiếu ảnh gốc. Hỗ trợ JPG, PNG, WEBP, GIF, HEIC, tối đa 8 MB.</p>
+<label>Chọn ảnh sớ cũ</label>
+<input type="file" id="v06ImportImage" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+<label>Tên mẫu</label>
+<input id="v06ImportImageTen" placeholder="Ví dụ: Sớ giỗ chụp từ bản giấy cũ">
+<div class="row" style="margin-top:10px">
+<button class="alt" onclick="v06ImportSendImage(true)">Đọc ảnh, xem trước</button>
+<button onclick="v06ImportSendImage(false)">Đọc ảnh và lưu mẫu</button>
+</div>
+</div>
+<div id="v06ImportMsg" style="margin-top:12px"></div>
+<div id="v06ImportPreview"></div>
+</section>
+<script>
+let v06ImportLast=null;
+function v06ImpEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function v06ImportLoadStatus(){
+ try{
+  const st=await (await fetch('/api/v06/import/status')).json();
+  document.getElementById('v06ImportStatus').innerHTML=st.gemini_configured?
+   'Gemini đã cấu hình (model '+v06ImpEsc(st.gemini_model)+') — nhập ảnh dùng được.':
+   '<span style="color:var(--red)"><b>Chưa cấu hình Gemini API key</b> nên chưa nhập ảnh được; '+
+   'nhập Word/văn bản vẫn dùng offline. Dán key trong mục Trợ lý AI để bật nhập ảnh.</span>';
+ }catch(e){/* endpoint chưa đăng ký: để trống, lỗi hiện khi bấm nhập */}
+}
+function v06ImportShow(data){
+ v06ImportLast=data;
+ const t=data.template||{};
+ const warn=(data.canh_bao||[]).map(x=>'<div class="warn">'+v06ImpEsc(x)+'</div>').join('');
+ document.getElementById('v06ImportMsg').innerHTML=
+  '<div class="warn"><b>'+v06ImpEsc(data.note||'')+'</b><br>Mẫu: <b>'+v06ImpEsc(t.ten)+'</b> '+
+  '<span class="badge draft">Nháp — chờ duyệt</span><span class="badge">Tự tạo</span> '+
+  data.so_doan+' đoạn · mã mẫu '+v06ImpEsc(t.id)+'</div>'+warn+
+  (data.preview?'':'<div class="row"><button onclick="v06ImportOpen()">Mở mẫu vừa nhập</button></div>');
+ document.getElementById('v06ImportPreview').innerHTML=
+  '<div class="panel" style="margin-top:10px"><h3>Xem trước nội dung nhập</h3>'+
+  (t.doan||[]).map(s=>'<div class="seg">'+
+   (s.han?'<div class="han">'+v06ImpEsc(s.han)+'</div>':'')+
+   (s.phien_am?'<div class="phien">'+v06ImpEsc(s.phien_am)+'</div>':'')+
+   (s.dich_nghia?'<div class="vi">'+v06ImpEsc(s.dich_nghia)+'</div>':'')+
+   '</div>').join('')+'</div>';
+ if(!data.preview)v06ImportRefreshTemplates();
+}
+async function v06ImportRefreshTemplates(){
+ try{
+  const r=await (await fetch('/api/templates')).json();
+  if(typeof T!=='undefined'&&r.templates){T=r.templates}
+  if(typeof drawTemplates==='function')drawTemplates();
+  if(typeof drawEditorList==='function')drawEditorList();
+ }catch(e){/* trang chính tự tải lại khi mở lại */}
+}
+function v06ImportOpen(){
+ if(v06ImportLast&&typeof pick==='function')pick(v06ImportLast.template.id);
+}
+async function v06ImportHandle(resp){
+ if(!resp.ok){
+  document.getElementById('v06ImportMsg').innerHTML=
+   '<div class="err">'+v06ImpEsc(await resp.text())+'</div>';
+  document.getElementById('v06ImportPreview').innerHTML='';
+  return;
+ }
+ v06ImportShow(await resp.json());
+}
+function v06ImportBusy(btnText){
+ document.getElementById('v06ImportMsg').innerHTML='<div class="warn">'+btnText+'</div>';
+}
+async function v06ImportSendFile(preview){
+ const input=document.getElementById('v06ImportFile');
+ if(!input.files.length){alert('Chọn file .docx/.txt/.md trước đã.');return}
+ const fd=new FormData();
+ fd.append('file',input.files[0]);
+ fd.append('ten',document.getElementById('v06ImportFileTen').value.trim());
+ if(preview)fd.append('preview','1');
+ v06ImportBusy('Đang đọc file...');
+ await v06ImportHandle(await fetch('/api/v06/import/file',{method:'POST',body:fd}));
+}
+async function v06ImportSendText(preview){
+ const text=document.getElementById('v06ImportText').value;
+ if(!text.trim()){alert('Dán nội dung sớ cũ vào ô văn bản trước đã.');return}
+ v06ImportBusy('Đang nhập văn bản...');
+ await v06ImportHandle(await fetch('/api/v06/import/text',{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({ten:document.getElementById('v06ImportTextTen').value.trim(),
+   text:text,preview:preview})}));
+}
+async function v06ImportSendImage(preview){
+ const input=document.getElementById('v06ImportImage');
+ if(!input.files.length){alert('Chọn ảnh sớ cũ trước đã.');return}
+ const fd=new FormData();
+ fd.append('file',input.files[0]);
+ fd.append('ten',document.getElementById('v06ImportImageTen').value.trim());
+ if(preview)fd.append('preview','1');
+ v06ImportBusy('Đang gửi ảnh cho Gemini chép lại chữ, chờ ít giây...');
+ await v06ImportHandle(await fetch('/api/v06/import/image',{method:'POST',body:fd}));
+}
+document.addEventListener('DOMContentLoaded',v06ImportLoadStatus);
+if(document.readyState!=='loading')v06ImportLoadStatus();
+</script>

@@ -17,7 +17,7 @@ import (
 const (
 	appID      = "quangdev-so"
 	appName    = "QuangDev Sớ"
-	appVersion = "0.5.0"
+	appVersion = "0.6.0"
 )
 
 // healthHandler cho phép bản mới nhận diện bản QuangDev Sớ đang chạy
