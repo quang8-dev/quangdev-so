@@ -837,9 +837,83 @@ func syncGlobals(s Store) {
 	userTemplates = s.UserTemplates
 	updatedTemplates = s.UpdatedTemplates
 }
+
+// fallbackDataDir là nơi lưu dự phòng bền vững: %APPDATA%\QuangDevSo trên
+// Windows, ~/.quangdev-so trên hệ khác. Dùng khi exe chạy trong thư mục tạm
+// của trình giải nén (WinRAR/zip) hoặc thư mục cạnh exe không ghi được.
+func fallbackDataDir() string {
+	if runtime.GOOS == "windows" {
+		if app := os.Getenv("APPDATA"); app != "" {
+			return filepath.Join(app, "QuangDevSo")
+		}
+	}
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, ".quangdev-so")
+}
+
+// fallbackDirOverride chỉ dùng trong test để trỏ thư mục dự phòng vào TempDir.
+var fallbackDirOverride string
+
+func effectiveFallbackDir() string {
+	if fallbackDirOverride != "" {
+		return fallbackDirOverride
+	}
+	return fallbackDataDir()
+}
+
+// isTempExtractPath nhận diện exe đang nằm trong thư mục tạm của trình giải
+// nén: WinRAR giải nén tạm vào ...\Temp\Rar$EXa....rartemp\..., các trình
+// khác cũng hay chạy exe ngay trong thư mục Temp của Windows. Thư mục đó bị
+// xóa bất cứ lúc nào nên không được lưu dữ liệu cạnh exe ở đó.
+func isTempExtractPath(path, tempRoot string) bool {
+	norm := func(p string) string {
+		return strings.ToLower(strings.ReplaceAll(filepath.Clean(p), "\\", "/"))
+	}
+	p := norm(path)
+	if strings.Contains(p, "rar$") || strings.Contains(p, ".rartemp/") {
+		return true
+	}
+	if strings.Contains(p, "/appdata/local/temp/") {
+		return true
+	}
+	if tempRoot != "" {
+		t := norm(tempRoot)
+		if p == t || strings.HasPrefix(p, t+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+func writeStoreTo(dir string, b []byte) error {
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "quangdev-so-data.json"), b, 0644)
+}
+
+// saveStore tự tạo lại thư mục dữ liệu trước khi ghi (thư mục có thể đã bị
+// xóa, ví dụ thư mục tạm của WinRAR). Ghi thất bại thì chuyển sang thư mục
+// dự phòng %APPDATA%\QuangDevSo và dùng luôn nơi đó cho các lần sau.
 func saveStore(s Store) error {
 	b, _ := json.MarshalIndent(s, "", " ")
-	return os.WriteFile(storePath(), b, 0644)
+	if dataDir == "" {
+		dataDir = effectiveFallbackDir()
+	}
+	err := writeStoreTo(dataDir, b)
+	if err == nil {
+		return nil
+	}
+	fb := effectiveFallbackDir()
+	if fb != dataDir {
+		if err2 := writeStoreTo(fb, b); err2 == nil {
+			dataDir = fb
+			return nil
+		} else {
+			return fmt.Errorf("không lưu được dữ liệu vào %s (%v) và thư mục dự phòng %s (%v). Hãy giải nén phần mềm ra thư mục thật (ví dụ Desktop hoặc ổ D:) rồi chạy lại, đừng chạy trực tiếp trong file nén", dataDir, err, fb, err2)
+		}
+	}
+	return fmt.Errorf("không lưu được dữ liệu vào %s (%v). Hãy giải nén phần mềm ra thư mục thật (ví dụ Desktop hoặc ổ D:) rồi chạy lại, đừng chạy trực tiếp trong file nén", dataDir, err)
 }
 func pickDataDir() string {
 	if d := os.Getenv("QUANGDEV_SO_DATA"); d != "" {
@@ -847,7 +921,7 @@ func pickDataDir() string {
 		return d
 	}
 	exe, err := os.Executable()
-	if err == nil {
+	if err == nil && !isTempExtractPath(exe, os.TempDir()) {
 		dir := filepath.Join(filepath.Dir(exe), "QuangDevSo-data")
 		if os.MkdirAll(dir, 0755) == nil {
 			probe := filepath.Join(dir, ".probe")
@@ -857,15 +931,9 @@ func pickDataDir() string {
 			}
 		}
 	}
-	if runtime.GOOS == "windows" {
-		if app := os.Getenv("APPDATA"); app != "" {
-			dir := filepath.Join(app, "QuangDevSo")
-			_ = os.MkdirAll(dir, 0755)
-			return dir
-		}
-	}
-	home, _ := os.UserHomeDir()
-	dir := filepath.Join(home, ".quangdev-so")
+	// Exe trong thư mục tạm giải nén hoặc cạnh exe không ghi được:
+	// lưu vào %APPDATA%\QuangDevSo để dữ liệu không mất theo thư mục tạm.
+	dir := effectiveFallbackDir()
 	_ = os.MkdirAll(dir, 0755)
 	return dir
 }

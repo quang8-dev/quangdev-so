@@ -1,4 +1,6 @@
-# QuangDev Sớ v0.4 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
+# QuangDev Sớ v0.4.1 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
+
+> **v0.4.1 sửa lỗi:** chạy exe trực tiếp trong file nén (WinRAR giải nén tạm) từng gây lỗi "không tạo được key / The system cannot find the path specified" khi lưu dữ liệu. Nay phần mềm tự tạo lại thư mục dữ liệu và chuyển sang `%APPDATA%\QuangDevSo` khi cần. Dù vậy vẫn nên giải nén ra thư mục thật trước khi chạy (xem Cách dùng).
 
 Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập tiếng Việt**, phần mềm tự chuyển sang bản song ngữ và bật/tắt được chế độ hiển thị/in: **Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt** (kèm bật/tắt lớp phiên âm Hán Việt).
 
@@ -6,7 +8,7 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 
 ## Cách dùng
 
-1. Giải nén file zip, bấm đúp `QuangDevSo.exe`. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
+1. **Giải nén file zip ra thư mục thật trước** (ví dụ Desktop hoặc ổ D:), rồi mới bấm đúp `QuangDevSo.exe` trong thư mục đã giải nén. **Không chạy trực tiếp exe bên trong file nén** (WinRAR/zip chưa giải nén) — thư mục tạm của trình giải nén bị xóa bất cứ lúc nào, dữ liệu dễ mất. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
    - Nếu Windows SmartScreen cảnh báo (phần mềm chưa ký số): bấm **More info → Run anyway**.
 2. **Bước 1:** chọn mẫu sớ. Mẫu ghi “chờ nội dung chuẩn” chưa viết được; mẫu “nháp — chờ duyệt” dùng thử trọn vẹn; mẫu “tự tạo” là mẫu của riêng bạn.
 3. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
@@ -14,7 +16,7 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
 6. Lưu hồ sơ tín chủ để dùng lại; lịch sử sớ đã tạo mở lại được (kèm chữ Hán đã chọn, khổ giấy, chế độ hiển thị). Sao lưu/khôi phục dữ liệu bằng file JSON ở cuối trang.
 
-Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu không ghi được sẽ lưu trong `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2/v0.3 dùng tiếp được nguyên vẹn.
+Dữ liệu lưu trong thư mục `QuangDevSo-data` cạnh file exe (nếu exe nằm trong thư mục tạm của trình giải nén hoặc không ghi được cạnh exe, dữ liệu tự chuyển sang `%APPDATA%\QuangDevSo`). Dữ liệu bản v0.1/v0.2/v0.3 dùng tiếp được nguyên vẹn.
 
 ## Sách Văn khấn cổ truyền cá nhân hoá (mới ở v0.4)
 
