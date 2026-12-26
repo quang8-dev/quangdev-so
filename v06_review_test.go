@@ -20,7 +20,7 @@ func v06TestEnv(t *testing.T) func() {
 	return func() { dataDir, userTemplates, updatedTemplates = oldDir, oldUser, oldUpdated }
 }
 
-func TestV06ReviewProgressStartsAllDraft(t *testing.T) {
+func TestV06ReviewProgressStartsAllApproved(t *testing.T) {
 	defer v06TestEnv(t)()
 	if len(templates) != 99 {
 		t.Fatalf("kỳ vọng 99 mẫu tích hợp, có %d", len(templates))
@@ -32,14 +32,21 @@ func TestV06ReviewProgressStartsAllDraft(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := computeReviewProgress(pack)
-	if p.Total != 99 || p.Draft != 99 || p.Approved != 0 || p.Official != 0 || p.DonePercent != 0 {
-		t.Fatalf("tiến độ ban đầu phải là 99 nháp: %+v", p)
+	if p.Total != 99 || p.Draft != 0 || p.Approved != 99 || p.Official != 0 || p.DonePercent != 100 {
+		t.Fatalf("tiến độ ban đầu phải là 99/99 đã duyệt: %+v", p)
 	}
 	if got := p.ByTier["1"].(map[string]int)["tong"]; got != 20 {
 		t.Fatalf("tầng 1 phải có 20 mẫu, có %d", got)
 	}
-	if templateReviewLocked(templates[0].ID) {
-		t.Fatal("mẫu nháp không được khóa sửa")
+	if !templateReviewLocked(templates[0].ID) {
+		t.Fatal("mẫu đã duyệt tích hợp phải khóa sửa")
+	}
+	// Quy tắc ưu tiên: bản ghi người dùng tự đặt thắng trạng thái tích hợp.
+	pack.Reviews[templates[0].ID] = TemplateReview{TemplateID: templates[0].ID, Status: ReviewDraft}
+	pack.Reviews[templates[1].ID] = TemplateReview{TemplateID: templates[1].ID, Status: ReviewOfficial, Reviewer: "Thầy A"}
+	p = computeReviewProgress(pack)
+	if p.Draft != 1 || p.Approved != 97 || p.Official != 1 {
+		t.Fatalf("trạng thái người dùng tự đặt phải được giữ nguyên: %+v", p)
 	}
 }
 
@@ -48,6 +55,16 @@ func TestV06ReviewTransitionLockAndHistory(t *testing.T) {
 	id := templates[0].ID
 	now := time.Date(2026, 12, 26, 21, 0, 0, 0, time.Local)
 
+	// Mẫu tích hợp đã duyệt + khóa sửa; trả về nháp để sửa thì mở khóa.
+	if !templateReviewLocked(id) {
+		t.Fatal("mẫu đã duyệt tích hợp phải khóa sửa")
+	}
+	if _, _, err := updateTemplateReviews(reviewUpdateReq{ID: id, Status: ReviewDraft}, now); err != nil {
+		t.Fatal(err)
+	}
+	if templateReviewLocked(id) {
+		t.Fatal("trả về nháp phải mở khóa sửa")
+	}
 	// Nhảy cóc nháp -> chính thức bị chặn.
 	if _, skipped, err := updateTemplateReviews(reviewUpdateReq{
 		ID: id, Status: ReviewOfficial, Reviewer: "Thầy A",
@@ -92,7 +109,7 @@ func TestV06ReviewTransitionLockAndHistory(t *testing.T) {
 	if templateReviewLocked(id) {
 		t.Fatal("trả về nháp phải mở khóa sửa")
 	}
-	if updated[0].Reviewer != "" || len(updated[0].History) != 4 {
+	if updated[0].Reviewer != "" || len(updated[0].History) != 5 {
 		t.Fatalf("về nháp phải xóa người duyệt hiện tại nhưng giữ lịch sử: %+v", updated[0])
 	}
 	if updated[0].VariantNote == "" {
@@ -107,6 +124,11 @@ func TestV06ReviewTransitionLockAndHistory(t *testing.T) {
 func TestV06ReviewBulkAndProgress(t *testing.T) {
 	defer v06TestEnv(t)()
 	ids := []string{templates[0].ID, templates[1].ID, "mau-khong-ton-tai"}
+	if _, _, err := updateTemplateReviews(reviewUpdateReq{
+		IDs: ids[:2], Status: ReviewDraft,
+	}, time.Now()); err != nil {
+		t.Fatal(err)
+	}
 	updated, skipped, err := updateTemplateReviews(reviewUpdateReq{
 		IDs: ids, Status: ReviewApproved, Reviewer: "Cô B", ReviewedAt: "2026-12-25",
 	}, time.Now())
@@ -117,7 +139,7 @@ func TestV06ReviewBulkAndProgress(t *testing.T) {
 	pack, _ := loadReviewState()
 	reviewMu.Unlock()
 	p := computeReviewProgress(pack)
-	if p.Approved != 2 || p.Draft != 97 {
+	if p.Approved != 99 || p.Draft != 0 {
 		t.Fatalf("tiến độ sau duyệt hàng loạt sai: %+v", p)
 	}
 	// Ngày duyệt sai định dạng bị chặn ngay.
@@ -133,7 +155,7 @@ func TestV06ReviewExportImportMerge(t *testing.T) {
 	id := templates[0].ID
 	now := time.Date(2026, 12, 26, 21, 0, 0, 0, time.Local)
 	if _, _, err := updateTemplateReviews(reviewUpdateReq{
-		ID: id, Status: ReviewApproved, Reviewer: "Thầy A", VariantNote: "dị bản 1",
+		ID: id, Status: ReviewOfficial, Reviewer: "Thầy A", VariantNote: "dị bản 1",
 	}, now); err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +164,7 @@ func TestV06ReviewExportImportMerge(t *testing.T) {
 		t.Fatal(err)
 	}
 	var pack ReviewStatePack
-	if err := json.Unmarshal(b, &pack); err != nil || pack.Reviews[id].Status != ReviewApproved {
+	if err := json.Unmarshal(b, &pack); err != nil || pack.Reviews[id].Status != ReviewOfficial {
 		t.Fatalf("xuất trạng thái duyệt sai: %v %+v", err, pack)
 	}
 
@@ -163,7 +185,7 @@ func TestV06ReviewExportImportMerge(t *testing.T) {
 	if err != nil || added != 0 || updated != 0 || skipped != 1 {
 		t.Fatalf("bản cũ không được ghi đè: +%d ~%d -%d %v", added, updated, skipped, err)
 	}
-	if templateReviewStatus(id) != ReviewApproved {
+	if templateReviewStatus(id) != ReviewOfficial {
 		t.Fatal("trạng thái bị tụt khi nhập gói cũ")
 	}
 	// Gói cũ không mang trạng thái duyệt (JSON trống) bỏ qua êm.
@@ -186,8 +208,8 @@ func TestV06ReviewHTTPAdminOnlyAndFilter(t *testing.T) {
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 
-	// GET danh sách + lọc nháp: đủ 99.
-	resp, err := http.Get(srv.URL + "/api/v06/review?trang_thai=nhap")
+	// GET danh sách + lọc đã duyệt: đủ 99.
+	resp, err := http.Get(srv.URL + "/api/v06/review?trang_thai=da-duyet")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -212,7 +234,7 @@ func TestV06ReviewHTTPAdminOnlyAndFilter(t *testing.T) {
 	}
 
 	id := templates[0].ID
-	body := `{"id":"` + id + `","trang_thai":"da-duyet","nguoi_duyet":"Thầy A"}`
+	body := `{"id":"` + id + `","trang_thai":"chinh-thuc","nguoi_duyet":"Thầy A"}`
 	// POST không đăng nhập quản trị -> 401.
 	resp, _ = http.Post(srv.URL+"/api/v06/review/update", "application/json", strings.NewReader(body))
 	resp.Body.Close()
@@ -238,11 +260,11 @@ func TestV06ReviewHTTPAdminOnlyAndFilter(t *testing.T) {
 	if resp.StatusCode != 200 || !templateReviewLocked(id) {
 		t.Fatalf("POST duyệt có admin phải 200 + khóa mẫu, nhận %d", resp.StatusCode)
 	}
-	// Lọc đã duyệt ra đúng 1 mẫu.
-	resp, _ = http.Get(srv.URL + "/api/v06/review?trang_thai=da-duyet")
+	// Lọc chính thức ra đúng 1 mẫu.
+	resp, _ = http.Get(srv.URL + "/api/v06/review?trang_thai=chinh-thuc")
 	_ = json.NewDecoder(resp.Body).Decode(&out)
 	resp.Body.Close()
 	if out.Total != 1 || out.Items[0].ID != id || !out.Items[0].KhoaSua {
-		t.Fatalf("lọc đã duyệt sai: %+v", out.Items)
+		t.Fatalf("lọc chính thức sai: %+v", out.Items)
 	}
 }

@@ -6,9 +6,11 @@
   "tang": 1,
   "su_kien": "Cầu bình an cho người/gia đình",
   "phien_ban": "0.1.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -98,9 +100,11 @@
   "tang": 1,
   "su_kien": "Cúng tổ tiên tại gia",
   "phien_ban": "0.1.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -190,9 +194,11 @@
   "tang": 1,
   "su_kien": "Cúng ngày rằm, mùng một hằng tháng",
   "phien_ban": "0.1.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://kinhsachphatgiao.com/product/phap-su-khoa-nghi-tam-to-truc-lam-huyen-quang/chuong-21/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -275,9 +281,11 @@
   "tang": 1,
   "su_kien": "Cầu siêu cho người đã mất",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật kỳ siêu, Thiếp thỉnh linh tuần thất); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Cúng linh và Cầu siêu, Sớ Cầu Siêu) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật kỳ siêu, Thiếp thỉnh linh tuần thất); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Cúng linh và Cầu siêu, Sớ Cầu Siêu) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -388,9 +396,11 @@
   "tang": 1,
   "su_kien": "Ngày giỗ người thân",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn gia tiên ngày chính giỗ (cát kỵ), https://thaoduocthanhtruoctinhtue.com/blog/van-khan-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky-bai-cung-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky.html; Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn gia tiên ngày chính giỗ (cát kỵ), https://thaoduocthanhtruoctinhtue.com/blog/van-khan-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky-bai-cung-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky.html; Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -494,9 +504,11 @@
   "tang": 1,
   "su_kien": "Tạ mộ cuối năm, thanh minh",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Tết Thanh minh, tảo mộ — tạ mộ ngoài mộ, https://soctrangtourism.vn/van-khan-cung-tet-nha/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Tết Thanh minh, tảo mộ — tạ mộ ngoài mộ, https://soctrangtourism.vn/van-khan-cung-tet-nha/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -593,9 +605,11 @@
   "tang": 1,
   "su_kien": "Lập/an vị bát hương",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn lập bàn thờ mới, an vị bát hương gia tiên, https://phongthuyphuha.com/blog/van-khan-lap-ban-tho-moi ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn lập bàn thờ mới, an vị bát hương gia tiên, https://phongthuyphuha.com/blog/van-khan-lap-ban-tho-moi ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -692,9 +706,11 @@
   "tang": 1,
   "su_kien": "Cầu con nối dõi",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Văn sớ Cầu an); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Sớ Cầu An) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Văn sớ Cầu an); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Sớ Cầu An) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -791,9 +807,11 @@
   "tang": 1,
   "su_kien": "Cúng thất thứ bảy (49 ngày)",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh tuần thất, Điệp cất linh tuần thất); nghi thức cúng 49 ngày siêu độ, https://soctrangtourism.vn/nghi-thuc-cung-49-ngay-sieu-do-cho-than-nhan/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh tuần thất, Điệp cất linh tuần thất); nghi thức cúng 49 ngày siêu độ, https://soctrangtourism.vn/nghi-thuc-cung-49-ngay-sieu-do-cho-than-nhan/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -904,9 +922,11 @@
   "tang": 1,
   "su_kien": "Lễ thành hôn, báo cáo gia tiên",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Lễ Hằng Thuận); nghi thức lễ Hằng Thuận, https://nguoiphattu.com/phat-phap/nghi-thuc-le-hang-thuan-2093 ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Lễ Hằng Thuận); nghi thức lễ Hằng Thuận, https://nguoiphattu.com/phat-phap/nghi-thuc-le-hang-thuan-2093 ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1024,9 +1044,11 @@
   "tang": 1,
   "su_kien": "Khởi công xây nhà/công trình",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng động thổ, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng động thổ, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1130,9 +1152,11 @@
   "tang": 1,
   "su_kien": "Về nhà mới",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn nhập trạch về nhà mới, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn nhập trạch về nhà mới, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1236,9 +1260,11 @@
   "tang": 1,
   "su_kien": "Cúng thần linh trong nhà",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn thần linh, Thổ công — Táo quân, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn thần linh, Thổ công — Táo quân, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1321,9 +1347,11 @@
   "tang": 1,
   "su_kien": "Khai trương cửa hàng, công ty",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng khai trương, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng khai trương, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1427,9 +1455,11 @@
   "tang": 1,
   "su_kien": "Cúng Thần tài định kỳ/ngày vía",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Thần Tài — Thổ Địa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Thần Tài — Thổ Địa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1519,9 +1549,11 @@
   "tang": 1,
   "su_kien": "Mua xe mới, cầu bình an đi đường",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo tục cúng xe mới trong đời sống hiện đại, văn khấn lưu hành rộng rãi đối chiếu https://ngayle.vn/van-khan/cung-xe-moi/; https://lichdo.vn/van-khan/cung-xe/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo tục cúng xe mới trong đời sống hiện đại, văn khấn lưu hành rộng rãi đối chiếu https://ngayle.vn/van-khan/cung-xe-moi/; https://lichdo.vn/van-khan/cung-xe/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1618,9 +1650,11 @@
   "tang": 1,
   "su_kien": "Dâng sao đầu năm",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567 ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567 ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1717,9 +1751,11 @@
   "tang": 1,
   "su_kien": "Đêm giao thừa",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi cúng lễ Giao Thừa); văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng giao thừa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi cúng lễ Giao Thừa); văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng giao thừa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1802,9 +1838,11 @@
   "tang": 1,
   "su_kien": "Lễ tất niên cuối năm gia đình",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng tất niên, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng tất niên, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1887,9 +1925,11 @@
   "tang": 1,
   "su_kien": "Cúng chúng sinh ngoài trời",
   "phien_ban": "0.4.5-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -1979,9 +2019,11 @@
   "tang": 2,
   "su_kien": "Lễ cầu an đầu xuân tại chùa/gia đình",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Văn sớ Cầu an); lễ cầu an đầu năm tại chùa, sớ ghi họ tên, năm sinh, địa chỉ các thành viên gia đình, https://dichvucungle.com/dich-vu/cau-an-dau-nam-tai-chua/ và https://nhatnguyet.org/en/phong-tuc-viet/cau-an-dau-nam; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Văn sớ Cầu an); lễ cầu an đầu năm tại chùa, sớ ghi họ tên, năm sinh, địa chỉ các thành viên gia đình, https://dichvucungle.com/dich-vu/cau-an-dau-nam-tai-chua/ và https://nhatnguyet.org/en/phong-tuc-viet/cau-an-dau-nam; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2071,9 +2113,11 @@
   "tang": 2,
   "su_kien": "Lễ sám hối định kỳ hoặc theo nguyện",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức sám hối trong Pháp Môn Tịnh Độ - Bài 5, Thư Viện Hoa Sen, http://thuvienhoasen.org/p27a18215/7/phap-mon-tinh-do-bai-5 (Sám hối, Sám hối phát nguyện); Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (lời sám hối, Nam mô Cầu Sám Hối Bồ Tát); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức sám hối trong Pháp Môn Tịnh Độ - Bài 5, Thư Viện Hoa Sen, http://thuvienhoasen.org/p27a18215/7/phap-mon-tinh-do-bai-5 (Sám hối, Sám hối phát nguyện); Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (lời sám hối, Nam mô Cầu Sám Hối Bồ Tát); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2163,9 +2207,11 @@
   "tang": 2,
   "su_kien": "Lễ phóng sinh",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức phóng sinh, truyền Tam quy và sám hối cho chúng sinh được thả, https://thayvythanh.com/van-dao/van-khan/van-khan-le-phong-sinh-tich-phuc-cau-an/ (trang này dẫn lời dạy từ bi trong Kinh Phạm Võng và Kinh Kim Quang Minh); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức phóng sinh, truyền Tam quy và sám hối cho chúng sinh được thả, https://thayvythanh.com/van-dao/van-khan/van-khan-le-phong-sinh-tich-phuc-cau-an/ (trang này dẫn lời dạy từ bi trong Kinh Phạm Võng và Kinh Kim Quang Minh); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2262,9 +2308,11 @@
   "tang": 2,
   "su_kien": "Lễ quy y cho Phật tử mới",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức quy y Tam bảo, thọ Ngũ giới, thầy Bổn sư truyền giới và đặt pháp danh, https://chuahue.vn/vi/hieu-ve-phat-giao/phat-hoc-thuong-thuc/phap-danh và https://dichvucungle.com/dich-vu/quy-y-tam-bao/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức quy y Tam bảo, thọ Ngũ giới, thầy Bổn sư truyền giới và đặt pháp danh, https://chuahue.vn/vi/hieu-ve-phat-giao/phat-hoc-thuong-thuc/phap-danh và https://dichvucungle.com/dich-vu/quy-y-tam-bao/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2361,9 +2409,11 @@
   "tang": 2,
   "su_kien": "An vị tượng Phật tại gia/chùa",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi Thức Lễ An Vị Phật (nguồn nội bộ: Nghi Thức Tụng Niệm Hằng Ngày, Sa môn Thích Thiện Thành soạn dịch), https://www.thuvienphatphapdieuan.org/nghi-le/an-vi-phat ; thỉnh tượng và an vị Phật tại gia, https://hatvan.org/cach-tho-cung-phat/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi Thức Lễ An Vị Phật (nguồn nội bộ: Nghi Thức Tụng Niệm Hằng Ngày, Sa môn Thích Thiện Thành soạn dịch), https://www.thuvienphatphapdieuan.org/nghi-le/an-vi-phat ; thỉnh tượng và an vị Phật tại gia, https://hatvan.org/cach-tho-cung-phat/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2453,9 +2503,11 @@
   "tang": 2,
   "su_kien": "Khai quang tượng, chuông, pháp khí",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cổ truyền về lễ khai quang tượng Phật, pháp khí, đối chiếu hai nguồn: https://izumi.edu.vn/blog-8/le-khai-quang-vi-cb/ và https://izumi.edu.vn/blog-8/khai-quang-phat-thanh-vi-cb/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cổ truyền về lễ khai quang tượng Phật, pháp khí, đối chiếu hai nguồn: https://izumi.edu.vn/blog-8/le-khai-quang-vi-cb/ và https://izumi.edu.vn/blog-8/khai-quang-phat-thanh-vi-cb/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2545,9 +2597,11 @@
   "tang": 2,
   "su_kien": "Lễ Phật đản",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi cúng lễ Phật Đản, ngày 15-04 âm lịch; Bài tụng lễ Khánh Đản); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi cúng lễ Phật Đản, ngày 15-04 âm lịch; Bài tụng lễ Khánh Đản); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2637,9 +2691,11 @@
   "tang": 2,
   "su_kien": "Rằm tháng Bảy, báo hiếu cha mẹ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật lễ Vu Lan; Kinh Vu Lan Bồn), bản đăng https://buddhaworlds.com/detailEbook-id=444?id=444&chapter_id=40510 và https://buddhaworlds.com/detailEbook-id=444?id=444&chapter_id=40443; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật lễ Vu Lan; Kinh Vu Lan Bồn), bản đăng https://buddhaworlds.com/detailEbook-id=444?id=444&chapter_id=40510 và https://buddhaworlds.com/detailEbook-id=444?id=444&chapter_id=40443; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2736,9 +2792,11 @@
   "tang": 2,
   "su_kien": "Tết Thanh minh",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cổ truyền tảo mộ tiết Thanh minh, đối chiếu hai nguồn: https://nghiatrangthienphuc.com/?p=1453 và https://izumi.edu.vn/blog-2/bai-khan-tai-nghia-trang-vi-cb/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cổ truyền tảo mộ tiết Thanh minh, đối chiếu hai nguồn: https://nghiatrangthienphuc.com/?p=1453 và https://izumi.edu.vn/blog-2/bai-khan-tai-nghia-trang-vi-cb/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2828,9 +2886,11 @@
   "tang": 2,
   "su_kien": "Sang cát, cải táng",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh trong lễ cải táng, Văn sớ cúng Phật lễ cải táng, Thiếp an linh sau khi cải táng); văn khấn cải táng, sang cát, bốc mộ, https://thayvythanh.com/van-dao/van-khan/van-khan-cai-tang-sang-cat-boc-mo/ và https://nghiatrangthienphuc.com/?p=1453; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh trong lễ cải táng, Văn sớ cúng Phật lễ cải táng, Thiếp an linh sau khi cải táng); văn khấn cải táng, sang cát, bốc mộ, https://thayvythanh.com/van-dao/van-khan/van-khan-cai-tang-sang-cat-boc-mo/ và https://nghiatrangthienphuc.com/?p=1453; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -2934,9 +2994,11 @@
   "tang": 2,
   "su_kien": "Nhập mộ, an táng vào phần mộ họ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cổ truyền khi an táng tại huyệt mộ, đối chiếu hai nguồn: https://izumi.edu.vn/blog-8/nghi-le-dam-ma-vi-cb/ (văn khấn tại huyệt mộ, lễ di quan và an táng) và https://nghiatrangthienphuc.com/?p=1453 (lễ tạ mộ, an vị nơi huyệt mộ); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cổ truyền khi an táng tại huyệt mộ, đối chiếu hai nguồn: https://izumi.edu.vn/blog-8/nghi-le-dam-ma-vi-cb/ (văn khấn tại huyệt mộ, lễ di quan và an táng) và https://nghiatrangthienphuc.com/?p=1453 (lễ tạ mộ, an vị nơi huyệt mộ); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3033,9 +3095,11 @@
   "tang": 2,
   "su_kien": "Cúng gia tiên dịp Tết",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cổ truyền mời gia tiên về ăn Tết, đối chiếu hai nguồn: https://www.iini.net/2017/01/le-cung-moi-gia-tien-ve-an-tet-cung-con-chau.html và https://izumi.edu.vn/blog-2/van-khan-xin-bao-sai-bat-huong-vi-cb/ (cúng tổ tiên dịp Tết Nguyên Đán); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cổ truyền mời gia tiên về ăn Tết, đối chiếu hai nguồn: https://www.iini.net/2017/01/le-cung-moi-gia-tien-ve-an-tet-cung-con-chau.html và https://izumi.edu.vn/blog-2/van-khan-xin-bao-sai-bat-huong-vi-cb/ (cúng tổ tiên dịp Tết Nguyên Đán); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3125,9 +3189,11 @@
   "tang": 2,
   "su_kien": "Bốc bát hương mới/thay bát hương",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cổ truyền bốc bát hương mới/thay bát hương và xin bao sái bát hương, đối chiếu hai nguồn: https://izumi.edu.vn/blog-2/bai-cung-boc-bat-huong-tho-cong-vi-cb/ và https://izumi.edu.vn/blog-2/van-khan-xin-bao-sai-bat-huong-vi-cb/ (lưu ý phân biệt bát hương gia tiên với bát hương Thổ công khi duyệt); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cổ truyền bốc bát hương mới/thay bát hương và xin bao sái bát hương, đối chiếu hai nguồn: https://izumi.edu.vn/blog-2/bai-cung-boc-bat-huong-tho-cong-vi-cb/ và https://izumi.edu.vn/blog-2/van-khan-xin-bao-sai-bat-huong-vi-cb/ (lưu ý phân biệt bát hương gia tiên với bát hương Thổ công khi duyệt); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3224,9 +3290,11 @@
   "tang": 2,
   "su_kien": "Cúng cơm hằng ngày/tuần cho người mới mất",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cúng cơm hằng ngày cho người mới mất, đối chiếu hai nguồn: https://khamphalichsu.com/van-khan-vong-linh-nguoi-moi-mat/ và https://izumi.edu.vn/blog-8/nghi-le-dam-ma-vi-cb/ (văn khấn cúng cơm hàng ngày); nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cúng cơm hằng ngày cho người mới mất, đối chiếu hai nguồn: https://khamphalichsu.com/van-khan-vong-linh-nguoi-moi-mat/ và https://izumi.edu.vn/blog-8/nghi-le-dam-ma-vi-cb/ (văn khấn cúng cơm hàng ngày); đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3337,9 +3405,11 @@
   "tang": 2,
   "su_kien": "Lễ nhập quan",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi thiết linh sàng, Nghi thành phục); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (lễ nhập quan — thành phục); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (khâm liệm và nhập quan) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi thiết linh sàng, Nghi thành phục); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (lễ nhập quan — thành phục); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (khâm liệm và nhập quan) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3436,9 +3506,11 @@
   "tang": 2,
   "su_kien": "Lễ phát tang (thành phục)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi thành phục); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (nhập quan — thành phục, phát tang theo thứ bậc); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (lễ thành phục) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi thành phục); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (nhập quan — thành phục, phát tang theo thứ bậc); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (lễ thành phục) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3535,9 +3607,11 @@
   "tang": 2,
   "su_kien": "Lễ an táng, hạ huyệt",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi phát dẫn, Nghi hạ huyệt); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (cáo Thổ Thần — hạ huyệt); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (đưa tang và hạ huyệt) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi phát dẫn, Nghi hạ huyệt); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (cáo Thổ Thần — hạ huyệt); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (đưa tang và hạ huyệt) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3641,9 +3715,11 @@
   "tang": 2,
   "su_kien": "Lễ mở cửa mả sau an táng",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi hạ huyệt, thiếp thỉnh linh); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (mở cửa mả — khai mộ, lễ tam chiêu); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (lễ mở cửa mả sau ba ngày) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi hạ huyệt, thiếp thỉnh linh); văn khấn trong lễ tang cổ truyền đối chiếu Thọ Mai Gia Lễ, https://docungvanphuc.com/cac-bai-van-khan/van-khan-trong-le-tang.html (mở cửa mả — khai mộ, lễ tam chiêu); trình tự tang lễ Việt, https://giaphaonline.net/articles/tang-le-viet-trinh-tu-y-nghia-tung-nghi-thuc (lễ mở cửa mả sau ba ngày) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3740,9 +3816,11 @@
   "tang": 2,
   "su_kien": "Cúng các tuần thất (7, 14, 21… ngày)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh tuần thất, Điệp cất linh tuần thất); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Cúng linh và Cầu siêu) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh tuần thất, Điệp cất linh tuần thất); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Cúng linh và Cầu siêu) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3839,9 +3917,11 @@
   "tang": 2,
   "su_kien": "Cúng tốt khốc, bách nhật (100 ngày)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật kỳ siêu); lễ tốt khốc 100 ngày, https://dichvucungle.com/le-tot-khoc-100-ngay/ ; các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật kỳ siêu); lễ tốt khốc 100 ngày, https://dichvucungle.com/le-tot-khoc-100-ngay/ ; các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -3938,9 +4018,11 @@
   "tang": 2,
   "su_kien": "Giỗ đầu (tiểu tường)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (tiểu tường là giỗ đầu, một năm) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (tiểu tường là giỗ đầu, một năm) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4030,9 +4112,11 @@
   "tang": 2,
   "su_kien": "Giỗ hết (đại tường)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (đại tường là giỗ hết, hai năm) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (đại tường là giỗ hết, hai năm) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4122,9 +4206,11 @@
   "tang": 2,
   "su_kien": "Lễ mãn tang, đoạn tang (trừ phục)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (trừ phục, đàm tất sau đại tường, thời điểm lệch nhau theo sách) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh); các lễ sau tang tới mãn tang đối chiếu Gia lễ giản yếu và Việt Nam phong tục, https://nhatnguyet.org/en/kien-thuc/bai-viet/sau-dam-tang-con-nhung-le-nao-tu-ba-ngay-toi-man-tang-f76df4 (trừ phục, đàm tất sau đại tường, thời điểm lệch nhau theo sách) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4228,9 +4314,11 @@
   "tang": 2,
   "su_kien": "Lễ dạm ngõ (nạp thái)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/; nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (nạp thái gần với dạm ngõ); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/; nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (nạp thái gần với dạm ngõ); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4341,9 +4429,11 @@
   "tang": 2,
   "su_kien": "Lễ ăn hỏi (nạp trưng, nạp tệ)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/; nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (nạp tệ, nạp trưng là đưa sính lễ, gần với ăn hỏi); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/; nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (nạp tệ, nạp trưng là đưa sính lễ, gần với ăn hỏi); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4447,9 +4537,11 @@
   "tang": 2,
   "su_kien": "Lễ xin dâu, đón dâu (thân nghênh)",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/ (xin dâu trước giờ đón dâu); nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (thân nghênh là rước dâu); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/ (xin dâu trước giờ đón dâu); nghi lễ cưới hỏi truyền thống lục lễ và ngày nay, http://giaphaonline.net/articles/nghi-le-cuoi-hoi-truyen-thong-luc-le-va-phien-ban-hien-dai (thân nghênh là rước dâu); văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/ ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4553,9 +4645,11 @@
   "tang": 2,
   "su_kien": "Lễ lại mặt sau cưới",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/ (lại mặt sau cưới); văn khấn lễ lại mặt đối chiếu hai nguồn, https://tiff.vn/van-khan-le-lai-mat/ và https://nguyetquang.com/van-khan/van-khan-lai-mat ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Nghi thức cưới hỏi truyền thống tham khảo thủ tục cưới hỏi truyền thống (lục lễ, dạm ngõ, ăn hỏi, xin dâu, lại mặt), https://www.neple.vn/nghi-le/le-cuoi-hoi/tong-quan/ (lại mặt sau cưới); văn khấn lễ lại mặt đối chiếu hai nguồn, https://tiff.vn/van-khan-le-lai-mat/ và https://nguyetquang.com/van-khan/van-khan-lai-mat ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4652,9 +4746,11 @@
   "tang": 2,
   "su_kien": "Cầu duyên, cầu hôn nhân",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn cầu duyên truyền thống kính Nguyệt Hạ Lão Nhân, https://linhnghiem.com/van-khan-cau-tinh-duyen-tai-nha/ ; Ông Tơ — Bà Nguyệt (Hồng Ty Tiên Công, Mãn Nguyệt Tiên Bà), https://vi.wikipedia.org/wiki/%C3%94ng_t%C6%A1_b%C3%A0_nguy%E1%BB%87t ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn cầu duyên truyền thống kính Nguyệt Hạ Lão Nhân, https://linhnghiem.com/van-khan-cau-tinh-duyen-tai-nha/ ; Ông Tơ — Bà Nguyệt (Hồng Ty Tiên Công, Mãn Nguyệt Tiên Bà), https://vi.wikipedia.org/wiki/%C3%94ng_t%C6%A1_b%C3%A0_nguy%E1%BB%87t ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4744,9 +4840,11 @@
   "tang": 2,
   "su_kien": "Tạ lễ gia tiên sau hôn lễ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Văn khấn lễ cưới yết cáo gia thần, gia tiên tham khảo văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Lễ Hằng Thuận) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Văn khấn lễ cưới yết cáo gia thần, gia tiên tham khảo văn khấn lễ cưới yết cáo gia thần, gia tiên đối chiếu văn khấn cổ truyền, https://licham.info.vn/van-khan/cuoi-ga/; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Lễ Hằng Thuận) ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4843,9 +4941,11 @@
   "tang": 2,
   "su_kien": "Lễ cất nóc",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn cất nóc, đổ mái nhà, https://khancung.com/van-khan-cat-noc-do-mai; văn khấn cất nóc nhà chuẩn cổ truyền, https://www.dienmayxanh.com/kinh-nghiem-hay/van-khan-cat-noc-nha-1602692; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn cất nóc, đổ mái nhà, https://khancung.com/van-khan-cat-noc-do-mai; văn khấn cất nóc nhà chuẩn cổ truyền, https://www.dienmayxanh.com/kinh-nghiem-hay/van-khan-cat-noc-nha-1602692; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -4942,9 +5042,11 @@
   "tang": 2,
   "su_kien": "Trấn trạch nhà mới/nhà có việc",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn trấn trạch, https://www.bachhoaxanh.com/kinh-nghiem-hay/tran-trach-la-gi-nhung-bien-phap-tran-trach-hieu-qua-1410368; văn khấn trấn trạch cho gia đình, đất đai và công trình, https://izumi.edu.vn/blog-2/van-khan-tran-trach-vi-cb/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn trấn trạch, https://www.bachhoaxanh.com/kinh-nghiem-hay/tran-trach-la-gi-nhung-bien-phap-tran-trach-hieu-qua-1410368; văn khấn trấn trạch cho gia đình, đất đai và công trình, https://izumi.edu.vn/blog-2/van-khan-tran-trach-vi-cb/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5041,9 +5143,11 @@
   "tang": 2,
   "su_kien": "Tạ ơn thần đất cuối năm/sau xây dựng",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn tạ đất cuối năm, lễ tạ Thổ Công, https://thuvienkhoacung.com/van-khan/van-khan-ta-dat-cuoi-nam; văn khấn tạ đất cuối năm, https://phongthuyniemlanh.com/van-khan-ta-dat-cuoi-nam/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn tạ đất cuối năm, lễ tạ Thổ Công, https://thuvienkhoacung.com/van-khan/van-khan-ta-dat-cuoi-nam; văn khấn tạ đất cuối năm, https://phongthuyniemlanh.com/van-khan-ta-dat-cuoi-nam/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5140,9 +5244,11 @@
   "tang": 2,
   "su_kien": "Cúng tiền chủ đất/nhà",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn Tiền chủ, http://ngayle.vn/van-khan/tien-chu/; văn khấn Tiền chủ, Hậu chủ, https://tuvi.kinhlac.online/van-cung/tien-chu; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn Tiền chủ, http://ngayle.vn/van-khan/tien-chu/; văn khấn Tiền chủ, Hậu chủ, https://tuvi.kinhlac.online/van-cung/tien-chu; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5232,9 +5338,11 @@
   "tang": 2,
   "su_kien": "Sửa chữa, phá dỡ nhà cũ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn phá dỡ nhà cũ, https://nguyetquang.com/van-khan/van-khan-pha-do-nha-cu; văn khấn cúng sửa chữa nhà, cúng dỡ nhà, https://mamcungviet.com/blog/cung-dong-tho-do-nha-sua-chua-nghi-thuc-nao-chuan-de-an-gia-lap-nghiep-van-su-binh-an; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn phá dỡ nhà cũ, https://nguyetquang.com/van-khan/van-khan-pha-do-nha-cu; văn khấn cúng sửa chữa nhà, cúng dỡ nhà, https://mamcungviet.com/blog/cung-dong-tho-do-nha-sua-chua-nghi-thuc-nao-chuan-de-an-gia-lap-nghiep-van-su-binh-an; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5331,9 +5439,11 @@
   "tang": 2,
   "su_kien": "Nhận nhà/đất mới mua",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn lễ mua đất mới hoặc nhận bàn giao căn hộ, https://thayungkhiem.vn/van-dao/van-khan/van-khan-mua-dat-nhan-nha-moi; văn khấn mua nhà, https://izumi.edu.vn/blog-2/van-khan-mua-nha-vi-cb/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn lễ mua đất mới hoặc nhận bàn giao căn hộ, https://thayungkhiem.vn/van-dao/van-khan/van-khan-mua-dat-nhan-nha-moi; văn khấn mua nhà, https://izumi.edu.vn/blog-2/van-khan-mua-nha-vi-cb/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5430,9 +5540,11 @@
   "tang": 2,
   "su_kien": "An vị bàn thờ Thần tài",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn rước Thần Tài – Thổ Địa về nhà khi lập hoặc an vị bàn thờ mới, https://tracuulicham.com/van-khan/van-khan-ruoc-than-tai-tho-dia-ve-nha-khi-lap-hoac-an-vi-ban-tho-than-tai-moi; văn khấn an vị Thần Tài Thổ Địa, https://izumi.edu.vn/blog-2/van-khan-an-vi-than-tai-tho-dia-vi-cb/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn rước Thần Tài – Thổ Địa về nhà khi lập hoặc an vị bàn thờ mới, https://tracuulicham.com/van-khan/van-khan-ruoc-than-tai-tho-dia-ve-nha-khi-lap-hoac-an-vi-ban-tho-than-tai-moi; văn khấn an vị Thần Tài Thổ Địa, https://izumi.edu.vn/blog-2/van-khan-an-vi-than-tai-tho-dia-vi-cb/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5522,9 +5634,11 @@
   "tang": 2,
   "su_kien": "Cầu buôn may bán đắt",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: bài khấn xin lộc buôn bán, https://voh.com.vn/thuong-thuc/bai-khan-xin-loc-buon-ban-517348.html; bài khấn xin lộc buôn bán đắt hàng, https://ghn.vn/blogs/tip-ban-hang/cac-bai-khan-xin-loc-buon-ban; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: bài khấn xin lộc buôn bán, https://voh.com.vn/thuong-thuc/bai-khan-xin-loc-buon-ban-517348.html; bài khấn xin lộc buôn bán đắt hàng, https://ghn.vn/blogs/tip-ban-hang/cac-bai-khan-xin-loc-buon-ban; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5621,9 +5735,11 @@
   "tang": 2,
   "su_kien": "Mở hàng ngày đầu năm",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn khai xuân mở hàng đầu năm sau Tết, https://khancung.com/van-khan-khai-xuan-mo-hang-dau-nam; văn khấn khai xuân, mở hàng đầu năm, https://suckhoedoisong.vn/van-khan-khai-xuan-mo-hang-hut-tai-loc-nam-2026-binh-ngo-169260222141308181.htm; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn khai xuân mở hàng đầu năm sau Tết, https://khancung.com/van-khan-khai-xuan-mo-hang-dau-nam; văn khấn khai xuân, mở hàng đầu năm, https://suckhoedoisong.vn/van-khan-khai-xuan-mo-hang-hut-tai-loc-nam-2026-binh-ngo-169260222141308181.htm; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5720,9 +5836,11 @@
   "tang": 2,
   "su_kien": "Lễ tất niên cơ quan, doanh nghiệp",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn tất niên công ty, cơ quan, https://www.bachhoaxanh.com/kinh-nghiem-hay/cung-tat-nien-cong-ty-gom-nhung-gi-van-khan-bai-cung-chi-tiet-1491930; văn khấn cúng tất niên tại công ty, https://danviet.vn/van-khan-cung-tat-nien-tai-cong-ty-2026-chinh-xac-nhat-cau-nam-moi-lam-an-phat-tai-thanh-cong-ruc-ro-d1400830.html; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn tất niên công ty, cơ quan, https://www.bachhoaxanh.com/kinh-nghiem-hay/cung-tat-nien-cong-ty-gom-nhung-gi-van-khan-bai-cung-chi-tiet-1491930; văn khấn cúng tất niên tại công ty, https://danviet.vn/van-khan-cung-tat-nien-tai-cong-ty-2026-chinh-xac-nhat-cau-nam-moi-lam-an-phat-tai-thanh-cong-ruc-ro-d1400830.html; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5812,9 +5930,11 @@
   "tang": 2,
   "su_kien": "Cầu thuận lợi khi ký kết",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn cầu hợp đồng, https://tinhtam.vn/van-khan-cau-hop-dong/; bài văn khấn cúng lễ hợp đồng và ký kết dự án, https://www.mamcungthuhuong.com/cam-nang/bai-van-khan-cung-le-hop-dong-va-ky-ket-du-an-chuan-nhat; lễ ký kết là tục hiện đại, hai nguồn trên là bản tổng hợp đương thời chứ không phải khoa cúng cổ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn cầu hợp đồng, https://tinhtam.vn/van-khan-cau-hop-dong/; bài văn khấn cúng lễ hợp đồng và ký kết dự án, https://www.mamcungthuhuong.com/cam-nang/bai-van-khan-cung-le-hop-dong-va-ky-ket-du-an-chuan-nhat; lễ ký kết là tục hiện đại, hai nguồn trên là bản tổng hợp đương thời chứ không phải khoa cúng cổ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5904,9 +6024,11 @@
   "tang": 2,
   "su_kien": "Hạ thủy, ra khơi",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn hạ thủy tàu thuyền, https://tuvi.kinhlac.online/van-cung/ha-thuy-tau-thuyen; văn khấn cúng tàu thuyền ra khơi của ngư dân, https://khancung.com/van-khan-cung-tau-thuyen-ra-khoi; danh xưng thần linh sông biển khác nhau theo làng biển, cần đối chiếu lệ địa phương khi duyệt; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn hạ thủy tàu thuyền, https://tuvi.kinhlac.online/van-cung/ha-thuy-tau-thuyen; văn khấn cúng tàu thuyền ra khơi của ngư dân, https://khancung.com/van-khan-cung-tau-thuyen-ra-khoi; danh xưng thần linh sông biển khác nhau theo làng biển, cần đối chiếu lệ địa phương khi duyệt; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -5996,9 +6118,11 @@
   "tang": 2,
   "su_kien": "Cầu công danh, thăng chức",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn đền Ông Hoàng Mười cầu tài lộc, thăng tiến quan lộc, https://ngaydep24h.com/van-khan/van-khan-den-ong-hoang-muoi; văn khấn xin công danh sự nghiệp tại đền Quan Thánh, https://izumi.edu.vn/blog-8/den-tho-quan-thanh-quan-7-vi-cb/; hai nguồn là bài khấn cầu công danh tại đền, mẫu này chuyển thành khuôn sớ chung nên cần thầy duyệt kỹ đối tượng kính lễ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu hai bản đăng trên web: văn khấn đền Ông Hoàng Mười cầu tài lộc, thăng tiến quan lộc, https://ngaydep24h.com/van-khan/van-khan-den-ong-hoang-muoi; văn khấn xin công danh sự nghiệp tại đền Quan Thánh, https://izumi.edu.vn/blog-8/den-tho-quan-thanh-quan-7-vi-cb/; hai nguồn là bài khấn cầu công danh tại đền, mẫu này chuyển thành khuôn sớ chung nên cần thầy duyệt kỹ đối tượng kính lễ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6095,9 +6219,11 @@
   "tang": 2,
   "su_kien": "Cầu cho người bệnh tật bệnh tiêu trừ, thân tâm an lạc",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền xin giải trừ bệnh tật, đối chiếu hai bản đăng trên web: văn khấn xin khỏi bệnh (Lao Động, ghi theo Văn hoá cổ truyền Việt Nam), https://laodong.vn/van-hoa/van-khan-xin-khoi-benh-778620.ldo ; văn khấn Dược Sư và Quán Thế Âm Bồ Tát xin giải trừ bệnh tật, https://docungthienphuc.com/cac-bai-van-khan/van-khan-giai-tru-benh-tat.html; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền xin giải trừ bệnh tật, đối chiếu hai bản đăng trên web: văn khấn xin khỏi bệnh (Lao Động, ghi theo Văn hoá cổ truyền Việt Nam), https://laodong.vn/van-hoa/van-khan-xin-khoi-benh-778620.ldo ; văn khấn Dược Sư và Quán Thế Âm Bồ Tát xin giải trừ bệnh tật, https://docungthienphuc.com/cac-bai-van-khan/van-khan-giai-tru-benh-tat.html; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6194,9 +6320,11 @@
   "tang": 2,
   "su_kien": "Giải hạn tam tai, phạm Thái tuế trong năm hạn",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng Thái Tuế, đối chiếu hai bản đăng trên web: hướng dẫn cúng Thái Tuế, văn khấn giải hạn, https://hatvan.org/cung-thai-tue-chu/ ; gợi ý mẫu văn khấn Thái Tuế giúp an gia, giải hạn (VOH), https://voh.com.vn/thuong-thuc/van-khan-thai-tue-624734.html; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng Thái Tuế, đối chiếu hai bản đăng trên web: hướng dẫn cúng Thái Tuế, văn khấn giải hạn, https://hatvan.org/cung-thai-tue-chu/ ; gợi ý mẫu văn khấn Thái Tuế giúp an gia, giải hạn (VOH), https://voh.com.vn/thuong-thuc/van-khan-thai-tue-624734.html; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6286,9 +6414,11 @@
   "tang": 2,
   "su_kien": "Cầu thi cử đỗ đạt, công danh hanh thông",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cầu công danh, thi cử, đối chiếu hai bản đăng trên web: văn khấn cầu công danh, thi cử (kính lễ Khổng Tử, Văn Xương Đế Quân), https://1vong.com/tra-cuu/van-khan/khan-cau-cong-danh/ ; Văn Xương Đế Quân, vị thần chủ quản văn học, khoa cử và văn khấn, https://daogiao.vn/van-xuong-de-quan-vi-than-chu-quan-van-hoc-va-tri-tue-trong-dao-giao/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cầu công danh, thi cử, đối chiếu hai bản đăng trên web: văn khấn cầu công danh, thi cử (kính lễ Khổng Tử, Văn Xương Đế Quân), https://1vong.com/tra-cuu/van-khan/khan-cau-cong-danh/ ; Văn Xương Đế Quân, vị thần chủ quản văn học, khoa cử và văn khấn, https://daogiao.vn/van-xuong-de-quan-vi-than-chu-quan-van-hoc-va-tri-tue-trong-dao-giao/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6385,9 +6515,11 @@
   "tang": 2,
   "su_kien": "Lễ đầy tháng hoặc thôi nôi cho trẻ, tạ ơn Bà Mụ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng đầy tháng, thôi nôi, đối chiếu hai bản đăng trên web: văn khấn cúng đầy tháng, thôi nôi (bà Chúa Mụ, 12 bà Mụ), https://lichlanh.com/phong-tuc-le-tet/van-khan-cung-day-thang-thoi-noi.html ; cúng đầy tháng, thôi nôi, văn khấn (Tam vị Đức Ông, Mười hai Bà Mụ), https://thientue.vn/cung-day-thang-thoi-noi.html; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng đầy tháng, thôi nôi, đối chiếu hai bản đăng trên web: văn khấn cúng đầy tháng, thôi nôi (bà Chúa Mụ, 12 bà Mụ), https://lichlanh.com/phong-tuc-le-tet/van-khan-cung-day-thang-thoi-noi.html ; cúng đầy tháng, thôi nôi, văn khấn (Tam vị Đức Ông, Mười hai Bà Mụ), https://thientue.vn/cung-day-thang-thoi-noi.html; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6484,9 +6616,11 @@
   "tang": 2,
   "su_kien": "Lễ mừng thọ ông bà, cha mẹ cao tuổi",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lễ mừng thọ, đối chiếu hai bản đăng trên web: văn khấn lễ mừng thọ, https://giaphanha.vn/van-khan/le-mung-tho-thuong-tho/ ; văn khấn lễ mừng thọ ông bà, cha mẹ, https://camnang365.com/van-khan/mung-tho; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lễ mừng thọ, đối chiếu hai bản đăng trên web: văn khấn lễ mừng thọ, https://giaphanha.vn/van-khan/le-mung-tho-thuong-tho/ ; văn khấn lễ mừng thọ ông bà, cha mẹ, https://camnang365.com/van-khan/mung-tho; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6583,9 +6717,11 @@
   "tang": 2,
   "su_kien": "Cầu bình an trước khi đi xa, xuất hành",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cầu bình an trước khi đi xa, đối chiếu hai bản đăng trên web: văn khấn cầu bình an khi đi xa, xuất ngoại, https://thientue.vn/van-khan-di-xa-xuat-ngoai.html ; văn khấn cầu bình an trước khi đi xa, https://giaphanha.vn/van-khan/cau-binh-an-truoc-khi-di-xa/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cầu bình an trước khi đi xa, đối chiếu hai bản đăng trên web: văn khấn cầu bình an khi đi xa, xuất ngoại, https://thientue.vn/van-khan-di-xa-xuat-ngoai.html ; văn khấn cầu bình an trước khi đi xa, https://giaphanha.vn/van-khan/cau-binh-an-truoc-khi-di-xa/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6682,9 +6818,11 @@
   "tang": 2,
   "su_kien": "Cúng Tết Nguyên đán, mùng một đầu năm",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng Tết, đối chiếu hai bản đăng trên web: tổng hợp bài cúng Tết tại nhà, văn khấn mùng 1 Tết gia tiên và thần linh, https://hatvan.org/bai-cung-tet-nha/ ; văn khấn mùng 1 Tết gia tiên, thần linh, https://soctrangtourism.vn/van-khan-mung-1-tet-2026/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng Tết, đối chiếu hai bản đăng trên web: tổng hợp bài cúng Tết tại nhà, văn khấn mùng 1 Tết gia tiên và thần linh, https://hatvan.org/bai-cung-tet-nha/ ; văn khấn mùng 1 Tết gia tiên, thần linh, https://soctrangtourism.vn/van-khan-mung-1-tet-2026/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6767,9 +6905,11 @@
   "tang": 2,
   "su_kien": "Tiễn ông Công ông Táo về trời ngày 23 tháng Chạp",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng ông Công ông Táo, đối chiếu hai bản đăng trên web: văn khấn ông Công ông Táo 23 tháng Chạp, https://lichdo.vn/van-khan/ong-tao/ ; văn khấn ông Công ông Táo (dẫn theo Văn khấn cổ truyền Việt Nam, NXB Văn hóa Thông tin), https://www.nguyenkim.com/van-khan-ong-cong-ong-tao-NKBZ9538.b; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền cúng ông Công ông Táo, đối chiếu hai bản đăng trên web: văn khấn ông Công ông Táo 23 tháng Chạp, https://lichdo.vn/van-khan/ong-tao/ ; văn khấn ông Công ông Táo (dẫn theo Văn khấn cổ truyền Việt Nam, NXB Văn hóa Thông tin), https://www.nguyenkim.com/van-khan-ong-cong-ong-tao-NKBZ9538.b; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6852,9 +6992,11 @@
   "tang": 2,
   "su_kien": "Cúng Tết Đoan ngọ mùng 5 tháng 5 âm lịch",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền Tết Đoan Ngọ, đối chiếu hai bản đăng trên web: văn khấn Tết Đoan Ngọ mùng 5 tháng 5 cúng thần linh, gia tiên, https://www.dienmayxanh.com/kinh-nghiem-hay/van-khan-tet-doan-ngo-1604578 ; văn khấn cúng mùng 5 tháng 5 (Tết Đoan Ngọ), https://hatvan.org/cung-mung-5-5/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền Tết Đoan Ngọ, đối chiếu hai bản đăng trên web: văn khấn Tết Đoan Ngọ mùng 5 tháng 5 cúng thần linh, gia tiên, https://www.dienmayxanh.com/kinh-nghiem-hay/van-khan-tet-doan-ngo-1604578 ; văn khấn cúng mùng 5 tháng 5 (Tết Đoan Ngọ), https://hatvan.org/cung-mung-5-5/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -6937,9 +7079,11 @@
   "tang": 2,
   "su_kien": "Cúng Tết Trung thu rằm tháng Tám âm lịch",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền Tết Trung thu, đối chiếu hai bản đăng trên web: văn khấn Tết Trung thu rằm tháng Tám khấn gia tiên (theo khuôn khấn ngày rằm), https://khancung.com/van-khan-tet-trung-thu-ram-thang-tam-gia-tien ; văn khấn Tết Trung Thu, rằm tháng Tám, https://lichcatnhat.vn/van-khan-tet-trung-thu; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền Tết Trung thu, đối chiếu hai bản đăng trên web: văn khấn Tết Trung thu rằm tháng Tám khấn gia tiên (theo khuôn khấn ngày rằm), https://khancung.com/van-khan-tet-trung-thu-ram-thang-tam-gia-tien ; văn khấn Tết Trung Thu, rằm tháng Tám, https://lichcatnhat.vn/van-khan-tet-trung-thu; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7022,9 +7166,11 @@
   "tang": 2,
   "su_kien": "Cúng rằm tháng Mười, Tết Hạ nguyên, cơm mới",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền rằm tháng Mười, đối chiếu hai bản đăng trên web: văn khấn rằm tháng Mười (Tết Hạ Nguyên, Tết Cơm Mới), https://www.tuvithientuong.vn/van-khan/ram-thang-muoi-ha-nguyen ; văn khấn rằm tháng Mười, Tết Hạ nguyên, cơm mới, https://tuvi.kinhlac.online/van-cung/ha-nguyen; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền rằm tháng Mười, đối chiếu hai bản đăng trên web: văn khấn rằm tháng Mười (Tết Hạ Nguyên, Tết Cơm Mới), https://www.tuvithientuong.vn/van-khan/ram-thang-muoi-ha-nguyen ; văn khấn rằm tháng Mười, Tết Hạ nguyên, cơm mới, https://tuvi.kinhlac.online/van-cung/ha-nguyen; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7107,9 +7253,11 @@
   "tang": 2,
   "su_kien": "Cúng rằm tháng Giêng, Tết Thượng nguyên, Nguyên tiêu",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền rằm tháng Giêng, đối chiếu hai bản đăng trên web: văn khấn rằm tháng Giêng tại nhà (dẫn theo Văn khấn cổ truyền Việt Nam, NXB Văn hóa Thông tin), https://banmenh.io.vn/van-hoa-viet/van-khan-ram-thang-gieng ; văn khấn rằm tháng Giêng (lễ Thượng Nguyên), https://lichdo.vn/van-khan/ram-thang-gieng/; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền rằm tháng Giêng, đối chiếu hai bản đăng trên web: văn khấn rằm tháng Giêng tại nhà (dẫn theo Văn khấn cổ truyền Việt Nam, NXB Văn hóa Thông tin), https://banmenh.io.vn/van-hoa-viet/van-khan-ram-thang-gieng ; văn khấn rằm tháng Giêng (lễ Thượng Nguyên), https://lichdo.vn/van-khan/ram-thang-gieng/; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7192,9 +7340,11 @@
   "tang": 2,
   "su_kien": "Xá tội vong nhân tháng Bảy âm",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc ; dịp xá tội vong nhân rằm tháng Bảy tham khảo nguồn lưu hành http://giaphaonline.net/articles/ram-thang-bay-xa-toi-vong-nhan; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc ; dịp xá tội vong nhân rằm tháng Bảy tham khảo nguồn lưu hành http://giaphaonline.net/articles/ram-thang-bay-xa-toi-vong-nhan; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7277,9 +7427,11 @@
   "tang": 2,
   "su_kien": "Lễ thí thực, chẩn tế",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay ; nghi thức Mông Sơn thí thực (kính lễ Diệm Nhiên Vương Bồ Tát, thí thực cô hồn) tham khảo https://chuahoangphap.com.vn/thu-vien-kinh-sach/chi-tiet-nghi-le-hang-ngay-132/index-629/ và https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay ; nghi thức Mông Sơn thí thực (kính lễ Diệm Nhiên Vương Bồ Tát, thí thực cô hồn) tham khảo https://chuahoangphap.com.vn/thu-vien-kinh-sach/chi-tiet-nghi-le-hang-ngay-132/index-629/ và https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7369,9 +7521,11 @@
   "tang": 2,
   "su_kien": "Hóa giải oan gia trái chủ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay ; hướng sám hối, hồi hướng hóa giải oan gia trái chủ tham khảo nguồn lưu hành Phật giáo https://phatgiao.org.vn/nghi-thuc-sam-hoi-cau-sieu-oan-gia-trai-chu-d74279.html; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay ; hướng sám hối, hồi hướng hóa giải oan gia trái chủ tham khảo nguồn lưu hành Phật giáo https://phatgiao.org.vn/nghi-thuc-sam-hoi-cau-sieu-oan-gia-trai-chu-d74279.html; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7454,9 +7608,11 @@
   "tang": 2,
   "su_kien": "Lễ Mẫu tại đền phủ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tam phủ/Tứ phủ (UNESCO ghi danh thực hành tín ngưỡng thờ Mẫu Tam phủ của người Việt năm 2016); đối tượng Tam tòa Thánh Mẫu và bố cục đền phủ tham khảo nguồn lưu hành https://thayungkhiem.vn/van-dao/hinh-tho-dao-mau và https://daomau.adela.com.vn/vi/di-san/kien-truc-den-phu-ban-tho-va-bao-tang-dao-mau-viet-nam/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tam phủ/Tứ phủ (UNESCO ghi danh thực hành tín ngưỡng thờ Mẫu Tam phủ của người Việt năm 2016); đối tượng Tam tòa Thánh Mẫu và bố cục đền phủ tham khảo nguồn lưu hành https://thayungkhiem.vn/van-dao/hinh-tho-dao-mau và https://daomau.adela.com.vn/vi/di-san/kien-truc-den-phu-ban-tho-va-bao-tang-dao-mau-viet-nam/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7553,9 +7709,11 @@
   "tang": 2,
   "su_kien": "Lễ Thành hoàng làng",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Truyền thống lễ đình làng, thờ Thành hoàng (Phúc thần) tại đình/miếu; đối tượng và dịp lễ tham khảo nguồn lưu hành https://nhatnguyet.org/en/phong-tuc-viet/thanh-hoang-lang và https://baophapluat.vn/phong-thuy-va-tin-nguong-tho-than-thanh-tai-cac-tu-tran-viet-nam-ky-9-su-sang-tao-cua-tin-nguong-tho-thanh-hoang-lang-post417488.html ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Truyền thống lễ đình làng, thờ Thành hoàng (Phúc thần) tại đình/miếu; đối tượng và dịp lễ tham khảo nguồn lưu hành https://nhatnguyet.org/en/phong-tuc-viet/thanh-hoang-lang và https://baophapluat.vn/phong-thuy-va-tin-nguong-tho-than-thanh-tai-cac-tu-tran-viet-nam-ky-9-su-sang-tao-cua-tin-nguong-tho-thanh-hoang-lang-post417488.html ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7652,9 +7810,11 @@
   "tang": 2,
   "su_kien": "Cầu lộc đầu năm tại đền",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tứ phủ; dịp đi lễ đền phủ đầu năm cầu tài lộc, xin lộc tham khảo nguồn lưu hành văn khấn đền phủ https://andole.vn/van-khan-le-cau-loc-tai-den-chau-mam-le-amp-bai-cung-chuan-tu-phu-n155570.html và https://nenbo.vn/van-khan-ba-chua-kho/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tứ phủ; dịp đi lễ đền phủ đầu năm cầu tài lộc, xin lộc tham khảo nguồn lưu hành văn khấn đền phủ https://andole.vn/van-khan-le-cau-loc-tai-den-chau-mam-le-amp-bai-cung-chuan-tu-phu-n155570.html và https://nenbo.vn/van-khan-ba-chua-kho/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7744,9 +7904,11 @@
   "tang": 2,
   "su_kien": "Lễ Sơn trang",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tứ phủ; cung/động Sơn Trang, Chúa Sơn Trang (Mẫu Thượng Ngàn) và Thập nhị Tiên nương (12 cô Sơn Trang) tham khảo nguồn lưu hành https://aicschool.edu.vn/le-son-trang-a82044.html và https://vanhoatamlinh.com/12-co-son-trang/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Truyền thống đền phủ, tín ngưỡng thờ Mẫu Tứ phủ; cung/động Sơn Trang, Chúa Sơn Trang (Mẫu Thượng Ngàn) và Thập nhị Tiên nương (12 cô Sơn Trang) tham khảo nguồn lưu hành https://aicschool.edu.vn/le-son-trang-a82044.html và https://vanhoatamlinh.com/12-co-son-trang/ ; cấu trúc sớ theo mẫu tầng 1 của QuangDev Sớ; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7836,9 +7998,11 @@
   "tang": 3,
   "su_kien": "Cúng dường, hộ trì chùa",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô cúng dường, hộ trì Tam bảo tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô cúng dường, hộ trì Tam bảo tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -7935,9 +8099,11 @@
   "tang": 3,
   "su_kien": "Khoa cúng Phật giáo theo truyền thống từng chùa/dòng — bản khung thông dụng, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc khoa cúng và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; đây chỉ là bản khung, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc khoa cúng và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; đây chỉ là bản khung, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8034,9 +8200,11 @@
   "tang": 3,
   "su_kien": "Giỗ tổ dòng họ tại nhà thờ họ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung giỗ tổ theo văn khấn cổ truyền và nghi lễ dòng họ lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung giỗ tổ theo văn khấn cổ truyền và nghi lễ dòng họ lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8140,9 +8308,11 @@
   "tang": 3,
   "su_kien": "Khánh thành từ đường / nhà thờ họ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung khánh thành từ đường theo văn khấn cổ truyền và nghi lễ dòng họ lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung khánh thành từ đường theo văn khấn cổ truyền và nghi lễ dòng họ lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8239,9 +8409,11 @@
   "tang": 3,
   "su_kien": "Cải táng, dời mộ theo phong tục vùng miền",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ cầu siêu và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; nội dung cải táng theo văn khấn cổ truyền và phong tục cải táng lưu hành theo vùng miền; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ cầu siêu và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; nội dung cải táng theo văn khấn cổ truyền và phong tục cải táng lưu hành theo vùng miền; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8345,9 +8517,11 @@
   "tang": 3,
   "su_kien": "Tang lễ theo khoa giáo truyền thống, thầy chủ lễ — bản khung thông dụng, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc khoa cúng tang lễ, cầu siêu và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; đây chỉ là bản khung, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc khoa cúng tang lễ, cầu siêu và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; đây chỉ là bản khung, không phải khoa cúng chính thức của chùa hay dòng truyền thừa nào; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8444,9 +8618,11 @@
   "tang": 3,
   "su_kien": "Vợ chồng mới cưới cầu tự, nối dõi tông đường",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung cầu tự theo văn khấn cổ truyền và nghi lễ gia tiên lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung cầu tự theo văn khấn cổ truyền và nghi lễ gia tiên lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8543,9 +8719,11 @@
   "tang": 3,
   "su_kien": "An giường, cúng phòng ngủ theo phong tục từng vùng",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung an sàng theo văn khấn cổ truyền và phong tục cúng giường, phòng ngủ lưu hành theo vùng miền; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung an sàng theo văn khấn cổ truyền và phong tục cúng giường, phòng ngủ lưu hành theo vùng miền; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8635,9 +8813,11 @@
   "tang": 3,
   "su_kien": "An trấn, giải hạn đất đai khi đất chưa yên — việc chuyên sâu, cần thầy duyệt riêng; bản khung chỉ hướng an trấn giải hạn, không trấn yểm hại người",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung an trấn, giải hạn đất theo văn khấn cổ truyền và nghi lễ trấn trạch lưu hành trong dân gian; việc chuyên sâu cần thầy chủ lễ duyệt riêng; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc sớ và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf; nội dung an trấn, giải hạn đất theo văn khấn cổ truyền và nghi lễ trấn trạch lưu hành trong dân gian; việc chuyên sâu cần thầy chủ lễ duyệt riêng; bản khung thông dụng, cần thầy/chùa địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8734,9 +8914,11 @@
   "tang": 3,
   "su_kien": "Giải hạn khi làm ăn trắc trở, theo thầy chủ lễ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng khai trương, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng khai trương, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8833,9 +9015,11 @@
   "tang": 3,
   "su_kien": "Dâng từng sao chiếu mệnh theo tuổi",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -8932,9 +9116,11 @@
   "tang": 3,
   "su_kien": "Giải hạn theo mệnh ngũ hành của từng người",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567; cách xưng bản mệnh ngũ hành theo lệ dâng sao giải hạn lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567; cách xưng bản mệnh ngũ hành theo lệ dâng sao giải hạn lưu hành trong dân gian; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9024,9 +9210,11 @@
   "tang": 3,
   "su_kien": "Hội làng, lễ đình theo địa phương",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lễ Thành hoàng, lễ hội đình làng lưu hành trong dân gian, đối chiếu lệ cúng đình làng truyền thống; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lễ Thành hoàng, lễ hội đình làng lưu hành trong dân gian, đối chiếu lệ cúng đình làng truyền thống; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9130,9 +9318,11 @@
   "tang": 3,
   "su_kien": "Lễ giải oan cắt kết, cần thầy chủ lễ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay; nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9222,9 +9412,11 @@
   "tang": 3,
   "su_kien": "Chẩn tế cô hồn theo khoa giáo",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc; Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9314,9 +9506,11 @@
   "tang": 3,
   "su_kien": "Lễ trình đồng mở phủ theo thầy đồng chủ lễ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn, văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn, văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9413,9 +9607,11 @@
   "tang": 3,
   "su_kien": "Tạ lễ sau hầu đồng theo thầy đồng chủ lễ",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn, văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn, văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",
@@ -9505,9 +9701,11 @@
   "tang": 3,
   "su_kien": "Khoa lễ chầu Thánh Tứ phủ theo truyền thống",
   "phien_ban": "0.5.0-nhap",
-  "trang_thai": "nhap-cho-duyet",
-  "nguon": "Cấu trúc và xưng hô tham khảo văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
-  "nguoi_duyet": "Chưa duyệt",
+  "trang_thai": "da-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn chầu tín ngưỡng thờ Mẫu Tam phủ — Tứ phủ lưu hành trong dân gian; không phải khoa lễ chính thức của đền hay dòng nào; bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng; đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26, chưa nâng lên văn sớ chính thức",
+  "nguoi_duyet": "Phùng (chủ phần mềm)",
+  "ngay_duyet": "2026-12-26",
+  "ghi_chu_duyet": "Duyệt hàng loạt theo yêu cầu của chủ phần mềm ngày 2026-12-26; chưa nâng lên chính thức.",
   "truong": [
    {
     "khoa": "ho_ten",

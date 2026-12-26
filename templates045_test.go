@@ -5,7 +5,8 @@ import (
 	"testing"
 )
 
-// v0.4.5: cả 20 mẫu tầng 1 đều có nội dung nháp chờ duyệt kèm nguồn,
+// v0.4.5 nội dung + v0.6.2 duyệt hàng loạt: cả 99 mẫu đã duyệt bởi
+// Phùng (chủ phần mềm) ngày 2026-12-26 kèm nguồn,
 // kết xuất được với dữ liệu mẫu, không còn chỗ trống biến.
 func TestAllTier1TemplatesHaveContent(t *testing.T) {
 	if len(templates) != 99 {
@@ -31,13 +32,16 @@ func TestAllTier1TemplatesHaveContent(t *testing.T) {
 		"dia_diem": "trước cửa nhà",
 	}
 	for _, tpl := range templates {
-		if tpl.TrangThai != "nhap-cho-duyet" {
-			t.Errorf("%s: trạng thái %q, muốn nhap-cho-duyet", tpl.ID, tpl.TrangThai)
+		if tpl.TrangThai != "da-duyet" {
+			t.Errorf("%s: trạng thái %q, muốn da-duyet", tpl.ID, tpl.TrangThai)
+		}
+		if tpl.NguoiDuyet != "Phùng (chủ phần mềm)" || tpl.NgayDuyet != "2026-12-26" || tpl.GhiChuDuyet == "" {
+			t.Errorf("%s: thiếu người/ngày/ghi chú duyệt: %q %q %q", tpl.ID, tpl.NguoiDuyet, tpl.NgayDuyet, tpl.GhiChuDuyet)
 		}
 		if len(tpl.Doan) < 7 {
 			t.Errorf("%s: chỉ có %d đoạn", tpl.ID, len(tpl.Doan))
 		}
-		if !strings.Contains(tpl.Nguon, "NHÁP") {
+		if !strings.Contains(tpl.Nguon, "đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26") {
 			t.Errorf("%s: nguồn chưa đầy đủ: %q", tpl.ID, tpl.Nguon)
 		}
 		values := map[string]string{}

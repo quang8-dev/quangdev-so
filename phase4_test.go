@@ -62,9 +62,13 @@ func TestBookFillsHouseholdNoBlanks(t *testing.T) {
 		}
 	}
 	// Mỗi bài phải ghi nguồn + trạng thái duyệt.
+	if len(vanKhans) != 19 {
+		t.Fatalf("kỳ vọng 19 bài văn khấn, có %d", len(vanKhans))
+	}
 	for _, v := range vanKhans {
-		if v.Nguon == "" || v.TrangThai == "" {
-			t.Fatalf("bài %s thiếu nguồn/trạng thái", v.ID)
+		if v.Nguon == "" || v.TrangThai != "da-duyet" ||
+			v.NguoiDuyet != "Phùng (chủ phần mềm)" || v.NgayDuyet != "2026-12-26" || v.GhiChuDuyet == "" {
+			t.Fatalf("bài %s chưa duyệt đủ người/ngày/ghi chú: %+v", v.ID, v)
 		}
 	}
 }

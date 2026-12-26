@@ -33,14 +33,17 @@ type VanKhanField struct {
 }
 
 type VanKhan struct {
-	ID        string         `json:"id"`
-	Ten       string         `json:"ten"`
-	Nhom      string         `json:"nhom"`
-	Dip       string         `json:"dip"`
-	Nguon     string         `json:"nguon"`
-	TrangThai string         `json:"trang_thai"`
-	Truong    []VanKhanField `json:"truong"`
-	Doan      []string       `json:"doan"`
+	ID          string         `json:"id"`
+	Ten         string         `json:"ten"`
+	Nhom        string         `json:"nhom"`
+	Dip         string         `json:"dip"`
+	Nguon       string         `json:"nguon"`
+	TrangThai   string         `json:"trang_thai"`
+	NguoiDuyet  string         `json:"nguoi_duyet,omitempty"`
+	NgayDuyet   string         `json:"ngay_duyet,omitempty"`
+	GhiChuDuyet string         `json:"ghi_chu_duyet,omitempty"`
+	Truong      []VanKhanField `json:"truong"`
+	Doan        []string       `json:"doan"`
 }
 
 var vanKhans []VanKhan

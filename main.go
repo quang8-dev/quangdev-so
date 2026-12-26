@@ -64,6 +64,8 @@ type Template struct {
 	TrangThai   string    `json:"trang_thai"`
 	Nguon       string    `json:"nguon"`
 	NguoiDuyet  string    `json:"nguoi_duyet"`
+	NgayDuyet   string    `json:"ngay_duyet,omitempty"`
+	GhiChuDuyet string    `json:"ghi_chu_duyet,omitempty"`
 	Truong      []Field   `json:"truong"`
 	Doan        []Segment `json:"doan"`
 	TuTao       bool      `json:"tu_tao,omitempty"`

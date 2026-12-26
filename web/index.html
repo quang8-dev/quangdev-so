@@ -58,7 +58,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .paperRow>div{min-width:150px}
 #preview{margin-left:auto;margin-right:auto}
 </style></head><body>
-<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.6.1 — đủ 99 mẫu sớ (20 tầng 1 + 61 tầng 2 + 18 tầng 3), Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="shortcutBtn" onclick="repairShortcut()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Tạo shortcut Desktop</button><button id="quitBtn" onclick="quitApp()" style="background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.6.2 — đủ 99 mẫu sớ (20 tầng 1 + 61 tầng 2 + 18 tầng 3), Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="shortcutBtn" onclick="repairShortcut()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Tạo shortcut Desktop</button><button id="quitBtn" onclick="quitApp()" style="background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
 <main>
 <section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
 <div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
@@ -66,7 +66,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 <select id="tierFilter" style="flex:1"><option value="">Tất cả các tầng</option><option value="1">Tầng 1 — bộ lõi (20 mẫu)</option><option value="2">Tầng 2 — mở rộng (61 mẫu)</option><option value="3">Tầng 3 — chuyên sâu (18 mẫu)</option></select></div>
 <p class="small" id="tplCount"></p>
 <div class="grid" id="templates"></div>
-<p class="small">Cả 99 mẫu (20 tầng 1 + 61 tầng 2 + 18 tầng 3) đều viết sớ được ở trạng thái “nháp — chờ duyệt” kèm nguồn tham khảo; mẫu tầng 3 là bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng.</p>
+<p class="small">Cả 99 mẫu (20 tầng 1 + 61 tầng 2 + 18 tầng 3) đều viết sớ được, đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26 (chưa nâng lên chính thức) kèm nguồn tham khảo; mẫu tầng 3 là bản khung thông dụng, thầy/chùa/đền địa phương vẫn nên chỉnh theo truyền thống nơi dùng.</p>
 </section>
 
 <section id="step2" style="display:none"><h2>Bước 2 — Nhập thông tin bằng tiếng Việt</h2>
@@ -162,7 +162,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 
 
 <section id="bookBox"><h2>Sách Văn khấn cổ truyền — in bộ sách của gia đình</h2>
-<p class="small">Nhập thông tin gia chủ <b>một lần</b>, chọn các bài văn khấn, phần mềm in ra một bộ sách hoàn chỉnh: trang bìa, mục lục, từng bài đã điền sẵn họ tên, địa chỉ, ngày âm lịch vào mọi chỗ trống — không phải điền tay như sách mẫu nữa. Các bài sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, ghi nguồn từng bài, trạng thái <b>nháp — chờ duyệt</b>.</p>
+<p class="small">Nhập thông tin gia chủ <b>một lần</b>, chọn các bài văn khấn, phần mềm in ra một bộ sách hoàn chỉnh: trang bìa, mục lục, từng bài đã điền sẵn họ tên, địa chỉ, ngày âm lịch vào mọi chỗ trống — không phải điền tay như sách mẫu nữa. Các bài sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, ghi nguồn từng bài, trạng thái <b>đã duyệt</b> bởi Phùng (chủ phần mềm) ngày 2026-12-26.</p>
 <div class="cols">
 <div class="panel"><h3>Thông tin gia chủ</h3>
 <label>Họ tên gia chủ *</label><input id="bkHoTen" placeholder="Ví dụ: Nguyễn Văn An">
@@ -710,7 +710,7 @@ if(document.readyState!=='loading')v06ImportLoadStatus();
 -->
 <section id="v06Review">
   <h2>Duyệt mẫu sớ — nháp → đã duyệt → chính thức</h2>
-  <p class="small">Cả 99 mẫu hiện là <b>nháp chờ duyệt</b>. Thầy/chùa/đền duyệt từng mẫu:
+  <p class="small">Cả 99 mẫu đã được Phùng (chủ phần mềm) duyệt ngày 2026-12-26 (tiến độ 99/99, chưa nâng lên chính thức). Thầy/chùa/đền muốn chốt lâu dài thì chuyển từng mẫu lên
     ghi tên người duyệt + ghi chú dị bản (nếu bản địa phương đọc khác), chuyển
     <b>Đã duyệt</b>, rồi <b>Chính thức</b> khi đã chốt. Mẫu đã duyệt/chính thức bị
     <b>khóa sửa nội dung</b> — muốn sửa phải trả về nháp trước. Trạng thái duyệt đi kèm
@@ -1448,7 +1448,7 @@ function pick(id,fromHist){
  if(!cur.doan||!cur.doan.length){alert('Mẫu “'+cur.ten+'” đang chờ nội dung chuẩn.\n\n'+cur.nguon+'\n\nBạn có thể bổ sung nội dung cho mẫu này ở mục Quản trị thư viện mẫu bên dưới (lưu thành bản sao riêng), hoặc chờ mẫu chuẩn được duyệt.');return}
  $('step2').style.display='';$('step3').style.display='';
  $('tplName').textContent=cur.ten;const[lb]=statusLabel(cur);$('tplStatus').textContent=lb+' · phiên bản '+cur.phien_ban;
- $('tplSource').textContent='Nguồn: '+cur.nguon+' · Người duyệt: '+cur.nguoi_duyet;
+ $('tplSource').textContent='Nguồn: '+cur.nguon+' · Người duyệt: '+cur.nguoi_duyet+(cur.ngay_duyet?' · Ngày duyệt: '+cur.ngay_duyet:'');
  $('form').innerHTML=cur.truong.map(f=>`<label>${f.nhan}${f.bat_buoc?' *':''}</label><input data-k="${f.khoa}" type="${f.kieu==='date'?'date':f.kieu==='number'?'number':'text'}" placeholder="${f.goi_y||''}">`).join('');
  document.querySelectorAll('#form input').forEach(i=>i.oninput=refresh);
  const today=new Date().toISOString().slice(0,10);const dc=document.querySelector('[data-k=ngay_cung]');if(dc)dc.value=today;
@@ -1971,7 +1971,7 @@ function bookHTML(b,preview){
  const toc=`<div class="bookPage"><h2 style="text-align:center">Mục lục</h2>`+
   b.muc_luc.map((c,i)=>`<p style="display:flex;justify-content:space-between;border-bottom:1px dotted #cbbd8f;padding:6px 0">
    <span>${i+1}. ${esc(c.ten)}</span><span>trang ${c.trang}</span></p>`).join('')+
-  `<p class="small">Các bài văn khấn sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, đã điền sẵn thông tin gia chủ; trạng thái nháp — chờ duyệt.</p></div>`;
+  `<p class="small">Các bài văn khấn sưu tầm từ văn khấn truyền thống lưu hành rộng rãi, đã điền sẵn thông tin gia chủ; trạng thái đã duyệt bởi Phùng (chủ phần mềm) ngày 2026-12-26.</p></div>`;
  const chapters=b.chapters.map((c,i)=>`<div class="bookPage">
   <h2 style="text-align:center">${i+1}. ${esc(c.ten)}</h2>
   <p class="small" style="text-align:center">${esc(c.dip)}</p>`+

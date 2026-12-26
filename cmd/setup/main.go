@@ -49,7 +49,7 @@ import (
 var payloadFS embed.FS
 
 const (
-	setupVersion = "0.6.1"
+	setupVersion = "0.6.2"
 	appID        = "quangdev-so"
 	appName      = "QuangDev Sớ"
 	exeName      = "QuangDevSo.exe"

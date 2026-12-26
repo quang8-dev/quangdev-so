@@ -4,10 +4,15 @@ package main
 //
 // Mỗi mẫu có trạng thái duyệt riêng: nháp → đã duyệt → chính thức, kèm
 // tên người duyệt, ngày duyệt và ghi chú dị bản. Trạng thái duyệt lưu ở
-// file RIÊNG v06-review.json trong dataDir — không sửa data/templates.json
-// gốc và không sửa struct Store, nên dữ liệu cũ nạp bình thường và xóa
-// file này là mọi mẫu trở về trạng thái gốc trong mẫu (hiện cả 99 mẫu là
-// "nhap-cho-duyet").
+// file RIÊNG v06-review.json trong dataDir — không sửa struct Store, nên
+// dữ liệu cũ nạp bình thường. Từ v0.6.2 cả 99 mẫu tích hợp đã được Phùng
+// (chủ phần mềm) duyệt hàng loạt ngày 2026-12-26 ngay trong
+// data/templates.json (trang_thai "da-duyet", chưa lên "chinh-thuc").
+// QUY TẮC ƯU TIÊN: bản ghi trong v06-review.json của người dùng (nếu có)
+// luôn thắng trạng thái tích hợp — trạng thái người dùng tự đặt trước đó
+// (kể cả trả về nháp để sửa, hay đã lên chính thức) không bị ghi đè âm
+// thầm khi nâng cấp; chỉ mẫu chưa có bản ghi riêng mới theo trạng thái
+// đã duyệt tích hợp. Xóa file này là mọi mẫu trở về trạng thái tích hợp.
 //
 // Khóa sửa mẫu: mẫu đã duyệt/chính thức bị khóa sửa nội dung
 // (templateReviewLocked). Muốn sửa phải trả mẫu về "nháp" trong quy trình
@@ -222,7 +227,11 @@ func defaultReviewFor(t Template) TemplateReview {
 		if r := strings.TrimSpace(t.NguoiDuyet); r != "" && !strings.EqualFold(r, "Chưa duyệt") {
 			rec.Reviewer = r
 		}
-		rec.ReviewedAt = t.NgayCapNhat
+		rec.ReviewedAt = t.NgayDuyet
+		if rec.ReviewedAt == "" {
+			rec.ReviewedAt = t.NgayCapNhat
+		}
+		rec.VariantNote = t.GhiChuDuyet
 	}
 	return rec
 }
