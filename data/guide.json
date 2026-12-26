@@ -60,6 +60,11 @@
   "noi_dung": "Bản v0.6.0 cài bằng QuangDevSo-Setup.exe: bấm đúp, chọn Cài đặt trong menu tiếng Việt, không cần quyền admin, không cần mạng. Phần mềm cài vào thư mục của tài khoản Windows của bạn, tạo shortcut trên Desktop và Start Menu, có mục gỡ trong Settings → Apps. Gỡ cài đặt mặc định GIỮ LẠI dữ liệu (hồ sơ, lịch sử, mẫu tự tạo), cài lại thấy dữ liệu cũ; chỉ xóa cả dữ liệu khi bạn chọn rõ ràng và đã sao lưu. Nếu bản cũ đang chạy nền, bộ cài mở bản đang chạy thay vì cài chồng: bấm nút Thoát phần mềm ở bản cũ để thoát hẳn rồi chạy lại bộ cài. Vẫn chạy được bản portable bằng cách giải nén zip ra thư mục thật rồi bấm đúp QuangDevSo.exe, không chạy exe trong file zip chưa giải nén."
  },
  {
+  "id": "v061-shortcut-desktop",
+  "ten": "Mới ở v0.6.1: sửa lỗi thiếu shortcut Desktop, nút tạo lại shortcut",
+  "noi_dung": "Nếu cài xong không thấy shortcut QuangDev Sớ trên Desktop (PowerShell bị chặn, Desktop chuyển hướng OneDrive...), bản v0.6.1 tự thử nhiều cách tạo và kiểm chứng shortcut tồn tại thật, lỗi thì hiện hộp thông báo và ghi install.log trong thư mục cài. Tạo lại shortcut không cần cài lại bằng một trong ba cách: bấm nút 'Tạo shortcut Desktop' ở đầu giao diện phần mềm; chạy QuangDevSo-Setup.exe /shortcut; hoặc mở bộ cài chọn mục 4. Tạo tay: mở thư mục %LOCALAPPDATA%\\QuangDevSo, bấm chuột phải QuangDevSo.exe → Send to → Desktop (create shortcut)."
+ },
+ {
   "id": "v06-duyet-mau",
   "ten": "Mới ở v0.6.0: duyệt mẫu 99 mẫu nháp → đã duyệt → chính thức",
   "noi_dung": "Cả 99 mẫu (20 tầng 1 + 61 tầng 2 + 18 tầng 3) bắt đầu ở trạng thái nháp — chờ duyệt. Người duyệt đăng nhập quản trị (mật khẩu giấu dạng ***-*-20** trong tài liệu, mật khẩu thật tự nhớ) rồi vào mục Duyệt mẫu sớ: tìm/lọc mẫu, đọc đối chiếu nguồn, ghi tên người duyệt và ghi chú dị bản, bấm Duyệt hoặc Duyệt các mẫu đã chọn; mẫu chuẩn lâu dài bấm Chuyển chính thức. Mẫu đã duyệt bị khóa sửa để bản thầy duyệt không bị sửa lén; muốn sửa bấm Trả về nháp (mở khóa sửa), sửa xong duyệt lại. Xuất trạng thái duyệt (JSON) để sao lưu, Nhập trạng thái duyệt để nạp ở máy khác. Chỉ duyệt/chính thức khi nội dung thật sự đã được người am hiểu duyệt; mẫu tầng 3 là bản khung, cần thầy/chùa/đền địa phương duyệt theo truyền thống nơi dùng."

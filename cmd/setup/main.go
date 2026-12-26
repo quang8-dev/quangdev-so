@@ -11,6 +11,7 @@
 // Dùng tương tác (menu tiếng Việt, bấm đúp) hoặc dòng lệnh:
 //
 //	QuangDevSo-Setup.exe /silent [/launch] [/dir <thư-mục>] [/no-shortcut]
+//	QuangDevSo-Setup.exe /shortcut        tạo lại shortcut Desktop + Start Menu
 //	QuangDevSo-Setup.exe /uninstall /silent [/delete-data]
 //	QuangDevSo-Uninstall.exe            (menu gỡ cài đặt)
 //
@@ -40,13 +41,15 @@ import (
 	"runtime"
 	"strings"
 	"time"
+
+	"quangdev-so/internal/shortcut"
 )
 
 //go:embed payload/*
 var payloadFS embed.FS
 
 const (
-	setupVersion = "0.6.0"
+	setupVersion = "0.6.1"
 	appID        = "quangdev-so"
 	appName      = "QuangDev Sớ"
 	exeName      = "QuangDevSo.exe"
@@ -62,7 +65,7 @@ const (
 const exitRunning = 3
 
 type options struct {
-	mode       string // install | uninstall | open
+	mode       string // install | uninstall | open | shortcut
 	silent     bool
 	dir        string
 	launch     bool
@@ -268,6 +271,14 @@ DỮ LIỆU
 - Hãy sao lưu dữ liệu bằng nút sao lưu JSON trong phần mềm trước khi
   gỡ cài đặt kèm xóa dữ liệu.
 
+THIẾU SHORTCUT TRÊN DESKTOP
+- Chạy QuangDevSo-Setup.exe /shortcut (hoặc chọn mục 4 trong menu bộ
+  cài, hoặc bấm nút "Tạo shortcut Desktop" ở đầu giao diện phần mềm)
+  để tạo lại shortcut Desktop + Start Menu mà không cài lại.
+- Tạo tay: mở thư mục cài (%LOCALAPPDATA%\QuangDevSo), bấm chuột phải
+  QuangDevSo.exe -> Send to -> Desktop (create shortcut).
+- Nhật ký cài đặt/shortcut ghi ở install.log trong thư mục cài.
+
 GỠ CÀI ĐẶT
 - Vào Settings -> Apps -> QuangDev Sớ -> Uninstall, hoặc chạy
   QuangDevSo-Uninstall.exe trong thư mục cài.
@@ -278,6 +289,7 @@ CÀI/GỠ IM LẶNG (dành cho quản trị)
 - Cài:  QuangDevSo-Setup.exe /silent /launch
 - Gỡ:   QuangDevSo-Setup.exe /uninstall /silent
 - Gỡ kèm xóa dữ liệu: thêm /delete-data
+- Tạo lại shortcut: QuangDevSo-Setup.exe /shortcut
 `
 
 func copySelf(dst string) error {
@@ -298,13 +310,13 @@ func copySelf(dst string) error {
 // installFrom ghi các file chương trình vào thư mục cài. Tách khỏi việc
 // đọc payload nhúng để test được. Không bao giờ đụng vào dữ liệu người
 // dùng (QuangDevSo-data / %APPDATA%\QuangDevSo).
-func installFrom(o options, exe, icon []byte) (string, error) {
+func installFrom(o options, exe, icon []byte) (string, []shortcut.Result, error) {
 	dir := o.targetDir()
 	if !isSafeInstallDir(dir) {
-		return "", fmt.Errorf("thư mục cài không an toàn: %s — hãy chọn thư mục riêng, ví dụ %%LOCALAPPDATA%%\\QuangDevSo", dir)
+		return "", nil, fmt.Errorf("thư mục cài không an toàn: %s — hãy chọn thư mục riêng, ví dụ %%LOCALAPPDATA%%\\QuangDevSo", dir)
 	}
 	if err := writeFile(filepath.Join(dir, exeName), exe); err != nil {
-		return "", fmt.Errorf("không ghi được vào %s: %w (nếu %s đang chạy, hãy bấm \"Thoát phần mềm\" rồi thử lại)", dir, err, appName)
+		return "", nil, fmt.Errorf("không ghi được vào %s: %w (nếu %s đang chạy, hãy bấm \"Thoát phần mềm\" rồi thử lại)", dir, err, appName)
 	}
 	iconPath := ""
 	if len(icon) > 0 {
@@ -316,27 +328,105 @@ func installFrom(o options, exe, icon []byte) (string, error) {
 	_ = writeFile(filepath.Join(dir, "HUONG-DAN.txt"), []byte(guideText))
 	_ = writeFile(filepath.Join(dir, "VERSION.txt"), []byte(appName+" "+setupVersion+"\n"))
 	if err := copySelf(filepath.Join(dir, uninstName)); err != nil {
-		return "", err
+		return "", nil, err
 	}
+	var results []shortcut.Result
 	if !o.noShortcut {
-		target := filepath.Join(dir, exeName)
-		if err := createShortcut("Desktop", shortcutName, target, dir, iconPath); err != nil {
-			fmt.Println("Cảnh báo: không tạo được shortcut Desktop:", err)
-		}
-		if err := createShortcut("Programs", shortcutName, target, dir, iconPath); err != nil {
-			fmt.Println("Cảnh báo: không tạo được shortcut Start Menu:", err)
-		}
+		results = createShortcuts(dir, iconPath)
 	}
 	if err := registerUninstall(dir, iconPath); err != nil {
 		fmt.Println("Cảnh báo: không đăng ký được mục gỡ cài đặt trong Settings:", err)
+		appendInstallLog(dir, "Không đăng ký được mục gỡ cài đặt trong Settings: "+err.Error())
 	}
-	return dir, nil
+	appendInstallLog(dir, "Đã cài "+appName+" "+setupVersion+" vào "+dir)
+	for _, r := range results {
+		appendInstallLog(dir, r.Summary())
+	}
+	return dir, results, nil
 }
 
-func install(o options) (string, error) {
+// createShortcuts tạo shortcut Desktop + Start Menu bằng nhiều cách dự
+// phòng (PowerShell -ExecutionPolicy Bypass, VBScript/cscript, ghi trực
+// tiếp .lnk), nhiều vị trí Desktop thật (kể cả OneDrive chuyển hướng),
+// và chỉ coi là xong khi kiểm chứng file .lnk tồn tại. Xem
+// internal/shortcut.
+func createShortcuts(dir, iconPath string) []shortcut.Result {
+	spec := shortcut.Spec{
+		Name: shortcutName, Target: filepath.Join(dir, exeName), WorkDir: dir,
+		IconPath:    iconPath,
+		Description: appName + " — phần mềm viết sớ song ngữ Hán–Việt",
+	}
+	return []shortcut.Result{
+		shortcut.Create("Desktop", spec),
+		shortcut.Create("Programs", spec),
+	}
+}
+
+// appendInstallLog ghi nhật ký cài đặt vào thư mục cài để chẩn đoán khi
+// shortcut không xuất hiện (cửa sổ console đóng nhanh, không kịp đọc).
+func appendInstallLog(dir, line string) {
+	f, err := os.OpenFile(filepath.Join(dir, "install.log"),
+		os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	_, _ = f.WriteString(time.Now().Format("2006-01-02 15:04:05") + " " + line + "\n")
+}
+
+// reportShortcuts in kết quả tạo shortcut; nếu Desktop thất bại thì
+// hướng dẫn tạo tay và (ở chế độ tương tác) hiện MessageBox rõ ràng.
+// Trả về true nếu shortcut Desktop đã có thật.
+func reportShortcuts(o options, dir string, results []shortcut.Result) bool {
+	desktopOK := o.noShortcut
+	for _, r := range results {
+		fmt.Println(r.Summary())
+		if r.Folder == "Desktop" && r.OK() {
+			desktopOK = true
+		}
+	}
+	if desktopOK {
+		return true
+	}
+	manual := "Phần mềm đã cài xong nhưng chưa tạo được shortcut trên Desktop.\n\n" +
+		"Cách tạo lại ngay:\n" +
+		"1. Chạy QuangDevSo-Setup.exe /shortcut (hoặc mở bộ cài, chọn mục 4).\n" +
+		"2. Hoặc mở thư mục cài " + dir + ", bấm chuột phải QuangDevSo.exe -> Send to -> Desktop (create shortcut).\n" +
+		"3. Hoặc mở phần mềm rồi bấm nút \"Tạo shortcut Desktop\" ở đầu giao diện.\n\n" +
+		"Chi tiết lỗi ghi ở install.log trong thư mục cài."
+	fmt.Println(manual)
+	if !o.silent {
+		showMessageBox(appName+" — chưa tạo được shortcut Desktop", manual)
+	}
+	return false
+}
+
+// repairShortcuts là chế độ /shortcut: tạo lại shortcut Desktop + Start
+// Menu cho bản đã cài, không cài lại, không đụng dữ liệu. Chạy được cả
+// khi phần mềm đang mở.
+func repairShortcuts(o options) (string, []shortcut.Result, error) {
+	dir := o.targetDir()
+	if !isSafeInstallDir(dir) {
+		return "", nil, fmt.Errorf("thư mục không an toàn: %s", dir)
+	}
+	if _, err := os.Stat(filepath.Join(dir, exeName)); err != nil {
+		return "", nil, fmt.Errorf("chưa thấy %s trong %s — hãy cài đặt trước (chọn mục 1), hoặc chỉ đúng thư mục bằng /dir", exeName, dir)
+	}
+	iconPath := filepath.Join(dir, iconName)
+	if _, err := os.Stat(iconPath); err != nil {
+		iconPath = ""
+	}
+	results := createShortcuts(dir, iconPath)
+	for _, r := range results {
+		appendInstallLog(dir, "[sửa shortcut] "+r.Summary())
+	}
+	return dir, results, nil
+}
+
+func install(o options) (string, []shortcut.Result, error) {
 	exe, err := payload(exeName)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	icon, _ := payloadFS.ReadFile("payload/" + iconName) // thiếu icon: shortcut dùng icon chùa cổ của chính exe
 	return installFrom(o, exe, icon)
@@ -351,8 +441,8 @@ func uninstall(o options) (string, error) {
 	if !isSafeInstallDir(dir) {
 		return "", fmt.Errorf("thư mục gỡ không an toàn: %s — bộ cài từ chối gỡ ở đây để tránh xóa nhầm", dir)
 	}
-	removeShortcut("Desktop", shortcutName)
-	removeShortcut("Programs", shortcutName)
+	shortcut.Remove("Desktop", shortcutName)
+	shortcut.Remove("Programs", shortcutName)
 	unregisterUninstall()
 	for _, f := range []string{exeName, iconName, "HUONG-DAN.txt", "VERSION.txt"} {
 		_ = os.Remove(filepath.Join(dir, f))
@@ -408,6 +498,7 @@ func interactive(o options) options {
 	fmt.Println("1. Cài đặt / nâng cấp QuangDev Sớ")
 	fmt.Println("2. Gỡ cài đặt QuangDev Sớ")
 	fmt.Println("3. Mở bản QuangDev Sớ đang chạy")
+	fmt.Println("4. Tạo lại shortcut Desktop + Start Menu (không cài lại)")
 	fmt.Println("0. Thoát")
 	switch ask(r, "Chọn", "1") {
 	case "1":
@@ -425,6 +516,8 @@ func interactive(o options) options {
 		}
 	case "3":
 		o.mode = "open"
+	case "4":
+		o.mode = "shortcut"
 	default:
 		o.mode = ""
 	}
@@ -446,6 +539,19 @@ func confirmUninstall(o options) (options, bool) {
 
 func run(o options) error {
 	switch o.mode {
+	case "shortcut":
+		dir, results, err := repairShortcuts(o)
+		if err != nil {
+			return err
+		}
+		if reportShortcuts(o, dir, results) {
+			if !o.silent {
+				showMessageBox(appName+" — đã tạo shortcut",
+					"Đã tạo shortcut \"QuangDev Sớ\" trên Desktop và trong Start Menu.\nBấm đúp shortcut trên Desktop để mở phần mềm.")
+			}
+			return nil
+		}
+		return fmt.Errorf("chưa tạo được shortcut Desktop — xem hướng dẫn ở trên và install.log trong %s", dir)
 	case "open":
 		port, version := findRunning(portStart, portCount)
 		if port == 0 {
@@ -472,12 +578,12 @@ func run(o options) error {
 	}
 
 	if o.mode == "install" {
-		dir, err := install(o)
+		dir, results, err := install(o)
 		if err != nil {
 			return err
 		}
 		fmt.Println("Đã cài", appName, setupVersion, "vào:", dir)
-		if !o.noShortcut {
+		if reportShortcuts(o, dir, results) && !o.noShortcut {
 			fmt.Println("Mở shortcut \"QuangDev Sớ\" trên Desktop hoặc trong Start Menu.")
 		}
 		fmt.Println("Dữ liệu cũ (nếu có) được giữ nguyên.")
@@ -514,6 +620,7 @@ func normalizeArgs(args []string) []string {
 	known := map[string]string{
 		"silent": "silent", "quiet": "silent", "verysilent": "silent", "s": "silent",
 		"uninstall": "uninstall", "install": "install", "open": "open",
+		"shortcut": "shortcut", "repair-shortcut": "shortcut",
 		"launch": "launch", "no-shortcut": "no-shortcut", "noshortcut": "no-shortcut",
 		"delete-data": "delete-data", "deletedata": "delete-data",
 		"force": "force", "dir": "dir", "help": "help", "?": "help", "h": "help",
@@ -542,6 +649,7 @@ func main() {
 	installF := fs.Bool("install", false, "cài đặt / nâng cấp (mặc định)")
 	uninstallF := fs.Bool("uninstall", false, "gỡ cài đặt")
 	openF := fs.Bool("open", false, "mở bản QuangDev Sớ đang chạy")
+	shortcutF := fs.Bool("shortcut", false, "tạo lại shortcut Desktop + Start Menu cho bản đã cài (không cài lại)")
 	fs.BoolVar(&o.silent, "silent", false, "cài/gỡ im lặng, không hỏi (dùng kèm /uninstall để gỡ)")
 	fs.StringVar(&o.dir, "dir", "", "thư mục cài (mặc định %LOCALAPPDATA%\\QuangDevSo)")
 	fs.BoolVar(&o.launch, "launch", false, "mở phần mềm sau khi cài")
@@ -555,6 +663,7 @@ func main() {
 		fmt.Println("  QuangDevSo-Setup.exe /silent /launch  cài im lặng rồi mở phần mềm")
 		fmt.Println("  QuangDevSo-Setup.exe /uninstall /silent            gỡ im lặng, giữ dữ liệu")
 		fmt.Println("  QuangDevSo-Setup.exe /uninstall /silent /delete-data  gỡ và xóa dữ liệu")
+		fmt.Println("  QuangDevSo-Setup.exe /shortcut        tạo lại shortcut Desktop + Start Menu")
 		fs.PrintDefaults()
 	}
 	if err := fs.Parse(normalizeArgs(os.Args[1:])); err != nil {
@@ -569,6 +678,8 @@ func main() {
 		o.mode = "uninstall"
 	case *openF:
 		o.mode = "open"
+	case *shortcutF:
+		o.mode = "shortcut"
 	case *installF:
 		o.mode = "install"
 	}

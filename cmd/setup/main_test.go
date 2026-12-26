@@ -28,7 +28,7 @@ func TestInstallFromAndUninstallKeepsData(t *testing.T) {
 	defer func() { fallbackDirOverride = oldFb }()
 
 	o := options{mode: "install", dir: dir, noShortcut: true, silent: true}
-	if _, err := installFrom(o, []byte("exe-gia"), []byte("ico-gia")); err != nil {
+	if _, _, err := installFrom(o, []byte("exe-gia"), []byte("ico-gia")); err != nil {
 		t.Fatal(err)
 	}
 	for _, f := range []string{exeName, iconName, uninstName, "HUONG-DAN.txt", "VERSION.txt"} {
@@ -51,7 +51,7 @@ func TestInstallFromAndUninstallKeepsData(t *testing.T) {
 	if err := os.WriteFile(fbFile, []byte("{}"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := installFrom(o, []byte("exe-moi"), nil); err != nil {
+	if _, _, err := installFrom(o, []byte("exe-moi"), nil); err != nil {
 		t.Fatal("nâng cấp lỗi:", err)
 	}
 	if _, err := os.Stat(dataFile); err != nil {
@@ -147,13 +147,30 @@ func TestFindRunningOldVersionAndOtherApp(t *testing.T) {
 	}
 }
 
-func TestShortcutIconLocation(t *testing.T) {
-	if shortcutIconLocation("") != "" {
-		t.Fatal("không có icon thì IconLocation phải trống (dùng icon của exe)")
+func TestNormalizeArgsShortcut(t *testing.T) {
+	got := normalizeArgs([]string{"/shortcut"})
+	if len(got) != 1 || got[0] != "-shortcut" {
+		t.Fatalf("normalizeArgs /shortcut = %v", got)
 	}
-	p := filepath.Join("C:", "QuangDevSo", iconName)
-	if got := shortcutIconLocation(p); got != p+",0" {
-		t.Fatalf("IconLocation sai: %s", got)
+}
+
+func TestRepairShortcutsNeedsInstalledExe(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "QuangDevSo")
+	if _, _, err := repairShortcuts(options{mode: "shortcut", dir: dir, silent: true}); err == nil ||
+		!strings.Contains(err.Error(), "cài đặt trước") {
+		t.Fatalf("chưa cài mà sửa shortcut phải báo rõ, được: %v", err)
+	}
+}
+
+func TestInstallWritesLog(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "QuangDevSo")
+	o := options{mode: "install", dir: dir, noShortcut: true, silent: true}
+	if _, _, err := installFrom(o, []byte("exe-gia"), nil); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, "install.log"))
+	if err != nil || !strings.Contains(string(b), "Đã cài") {
+		t.Fatalf("install.log phải ghi nhật ký cài đặt: %v %q", err, b)
 	}
 }
 
@@ -163,7 +180,7 @@ func TestPayloadMissingErrorIsClear(t *testing.T) {
 	if _, err := payloadFS.ReadFile("payload/" + exeName); err == nil {
 		t.Skip("payload thật đang có mặt")
 	}
-	if _, err := install(options{dir: filepath.Join(t.TempDir(), "QuangDevSo"), silent: true}); err == nil ||
+	if _, _, err := install(options{dir: filepath.Join(t.TempDir(), "QuangDevSo"), silent: true}); err == nil ||
 		!strings.Contains(err.Error(), "thiếu file") {
 		t.Fatalf("thiếu payload phải báo rõ, được: %v", err)
 	}

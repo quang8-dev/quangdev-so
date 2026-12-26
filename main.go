@@ -1111,6 +1111,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/health", healthHandler)
 	mux.HandleFunc("/api/shutdown", shutdownHandler)
+	mux.HandleFunc("/api/shortcut/repair", shortcutRepairHandler)
 	registerPhase3(mux)
 	registerPhase4(mux)
 	registerV06Review(mux)

@@ -10,56 +10,8 @@ import (
 	"strings"
 )
 
-// specialFolder resolves Desktop / Programs (Start Menu) for the current
-// user via PowerShell, honoring OneDrive-redirected folders.
-func specialFolder(name string) (string, error) {
-	out, err := exec.Command("powershell", "-NoProfile", "-Command",
-		"[Environment]::GetFolderPath('"+name+"')").Output()
-	if err != nil {
-		return "", err
-	}
-	p := strings.TrimSpace(string(out))
-	if p == "" {
-		return "", fmt.Errorf("không tìm được thư mục %s", name)
-	}
-	return p, nil
-}
-
-func psQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
-
-// shortcutIconLocation is the WScript.Shell IconLocation value; empty
-// means the shortcut uses the exe's own icon (chùa cổ, embedded via syso).
-func shortcutIconLocation(iconPath string) string {
-	if iconPath == "" {
-		return ""
-	}
-	return iconPath + ",0"
-}
-
-// createShortcut makes a .lnk; iconPath (the installed QuangDevSo.ico,
-// chùa cổ) becomes the shortcut icon.
-func createShortcut(folder, name, target, workDir, iconPath string) error {
-	dir, err := specialFolder(folder)
-	if err != nil {
-		return err
-	}
-	link := filepath.Join(dir, name+".lnk")
-	script := "$s=(New-Object -ComObject WScript.Shell).CreateShortcut(" + psQuote(link) + ");" +
-		"$s.TargetPath=" + psQuote(target) + ";" +
-		"$s.WorkingDirectory=" + psQuote(workDir) + ";" +
-		"$s.Description=" + psQuote(appName+" — phần mềm viết sớ song ngữ Hán–Việt") + ";"
-	if loc := shortcutIconLocation(iconPath); loc != "" {
-		script += "$s.IconLocation=" + psQuote(loc) + ";"
-	}
-	script += "$s.Save()"
-	return exec.Command("powershell", "-NoProfile", "-Command", script).Run()
-}
-
-func removeShortcut(folder, name string) {
-	if dir, err := specialFolder(folder); err == nil {
-		_ = os.Remove(filepath.Join(dir, name+".lnk"))
-	}
-}
+// Tạo shortcut nằm ở internal/shortcut (nhiều cách dự phòng + kiểm
+// chứng file .lnk tồn tại + nhiều vị trí Desktop kể cả OneDrive).
 
 // Mục gỡ cài đặt cho người dùng hiện tại (HKCU — không cần Admin), hiện
 // trong Settings -> Apps như phần mềm chuyên nghiệp.
