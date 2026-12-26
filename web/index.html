@@ -58,7 +58,7 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .paperRow>div{min-width:150px}
 #preview{margin-left:auto;margin-right:auto}
 </style></head><body>
-<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.6.3 — đủ 99 mẫu sớ (20 tầng 1 + 61 tầng 2 + 18 tầng 3), Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="shortcutBtn" onclick="repairShortcut()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Tạo shortcut Desktop</button><button id="quitBtn" onclick="quitApp()" style="background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.6.4 — đủ 99 mẫu sớ (20 tầng 1 + 61 tầng 2 + 18 tầng 3), Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="shortcutBtn" onclick="repairShortcut()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Tạo shortcut Desktop</button><button id="quitBtn" onclick="quitApp()" style="background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
 <main>
 <section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
 <div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
@@ -80,8 +80,13 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 <div>
 <div class="panel"><h3>Phần mềm tự tính</h3><div id="calc">Nhập năm sinh và ngày cúng để xem âm lịch, can chi, tuổi.</div></div>
 <div class="panel" style="margin-top:14px"><h3>Nguyện vọng</h3>
-<p class="small">Chọn câu nguyện có sẵn bản Hán–Việt, hoặc nhập tự do tiếng Việt (phần tự do chỉ hiện ở lớp Việt, lớp Hán sẽ đánh dấu chờ bổ sung).</p>
-<div id="wishes"></div>
+<p class="small">Thư viện <b>134 câu nguyện</b> thuộc 16 nhóm, có sẵn bản Hán–Việt. Lọc theo nhóm, tìm không dấu, chọn nhiều câu — các câu ghép vào sớ theo thứ tự bạn chọn. Hoặc nhập tự do tiếng Việt (phần tự do chỉ hiện ở lớp Việt, lớp Hán sẽ đánh dấu chờ bổ sung).</p>
+<div id="wishSuggest" class="small"></div>
+<label>Tìm câu nguyện</label><input id="wishSearch" placeholder="Ví dụ: thi cử, tài lộc, mẹ tròn con vuông…">
+<label>Nhóm nguyện vọng</label><select id="wishGroup"><option value="">Tất cả các nhóm</option></select>
+<p class="small" id="wishCount"></p>
+<div id="wishes" style="max-height:340px;overflow:auto;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px"></div>
+<div id="wishSelected" class="small" style="margin-top:8px"></div>
 <label>Nguyện vọng nhập tự do (tiếng Việt)</label><textarea id="wishFree" rows="3"></textarea></div>
 </div></div>
 </section>
@@ -1408,7 +1413,7 @@ async function quitApp(){
  try{await fetch('/api/shutdown',{method:'POST',headers:{'X-QDS-Session':QDS_SESSION}})}catch(e){}
  document.body.innerHTML='<main style="max-width:640px;margin:60px auto;padding:16px;text-align:center"><section><h2>Đã thoát QuangDev Sớ</h2><p>Phần mềm đã đóng hẳn, không còn chạy nền.</p><p>Muốn dùng lại, bấm đúp file <b>QuangDevSo.exe</b> trong thư mục đã giải nén.</p><p class="small">Bạn có thể đóng tab trình duyệt này.</p></section></main>';
 }
-let T=[],W=[],cur=null,mode='both',lastRender=null,hanChoices={},store={profiles:[],history:[],user_templates:[],personal_dict:{}};
+let T=[],W=[],wishOrder=[],cur=null,mode='both',lastRender=null,hanChoices={},store={profiles:[],history:[],user_templates:[],personal_dict:{}};
 let adminToken=sessionStorage.getItem('qds_admin')||'',licInfo=null,fromHistory=false;
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
@@ -1418,7 +1423,8 @@ async function load(){
  store.profiles=store.profiles||[];store.history=store.history||[];store.user_templates=store.user_templates||[];store.personal_dict=store.personal_dict||{};
  const groups=[...new Set(T.map(t=>t.nhom))];
  groups.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;$('groupFilter').appendChild(o)});
- $('wishes').innerHTML=W.map(w=>`<label class="chk"><input type="checkbox" class="wish" value="${w.id}"><span>${w.vi}<br><span class="small">${w.han}</span></span></label>`).join('');
+ [...new Set(W.map(w=>w.nhom))].forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g+' ('+W.filter(w=>w.nhom===g).length+' câu)';$('wishGroup').appendChild(o)});
+ $('wishSearch').oninput=drawWishes;$('wishGroup').onchange=drawWishes;drawWishes();
  drawTemplates();drawStore();
  $('search').oninput=drawTemplates;$('groupFilter').onchange=drawTemplates;$('tierFilter').onchange=drawTemplates;
  document.querySelectorAll('#modeBtns button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.toggle('on',x===b));drawPreview()});
@@ -1431,6 +1437,40 @@ async function load(){
  if(adminToken)showAdminPanel();
 }
 function statusLabel(t){const m={'cho-noi-dung-chuan':['Chờ nội dung chuẩn','wait'],'nhap-cho-duyet':['Nháp — chờ duyệt','draft'],'nhap':['Nháp','draft'],'da-duyet':['Đã duyệt',''],'chinh-thuc':['Chính thức','']};return m[t.trang_thai]||[t.trang_thai,'']}
+
+function suggestedWishGroups(){
+ if(!cur)return[];
+ const id=cur.id,g=cur.nhom,out=[];
+ const add=x=>{if(!out.includes(x))out.push(x)};
+ if(id.includes('cau-tu'))add('Cầu tự — sinh nở');
+ if(id.includes('thanh-hon')||g==='Cưới hỏi')add('Cưới hỏi — hạnh phúc vợ chồng');
+ if(id.includes('cau-sieu')||id.includes('49')||id.includes('100')||g==='Tang lễ'||g==='Chúng sinh — cô hồn'){add('Cầu siêu vong linh — chúng sinh');add('Báo hiếu cha mẹ')}
+ if(id.includes('dang-sao')||id.includes('giai-han')||id.includes('tam-tai'))add('Bệnh tật — tai nạn — giải hạn');
+ if(id.includes('thi'))add('Học hành — thi cử — công danh');
+ if(g==='Nhà cửa — đất đai'){add('Nhà cửa — đất đai — đi lại');add('Bình an — sức khỏe')}
+ if(g==='Làm ăn — kinh doanh')add('Công việc — làm ăn — tài lộc');
+ if(g==='Sức khỏe — bình an'){add('Bình an — sức khỏe');add('Bệnh tật — tai nạn — giải hạn')}
+ if(g==='Đền phủ — Thánh Mẫu — Thành hoàng')add('Đền phủ — Thánh Mẫu — Thành hoàng');
+ if(g==='Gia tiên — dòng họ'){add('Gia đình — con cháu');add('Báo hiếu cha mẹ')}
+ if(g==='Phật giáo'){add('Phước đức — hộ trì Tam bảo');add('Sám hối — hóa giải oan gia');add('Bình an — sức khỏe')}
+ if(g==='Lễ Tết — rằm, mùng một'){add('Nguyện vọng thông dụng khác');add('Bình an — sức khỏe')}
+ return out;
+}
+function drawWishes(){
+ const q=norm($('wishSearch').value),g=$('wishGroup').value;
+ const sug=suggestedWishGroups();
+ $('wishSuggest').innerHTML=sug.length?'Gợi ý cho mẫu này: '+sug.map(x=>`<button type="button" class="alt" style="padding:4px 10px;font-size:14px;margin:2px" onclick="$('wishGroup').value='${x}';drawWishes()">${x}</button>`).join(''):'';
+ const list=W.filter(w=>(!g||w.nhom===g)&&(!q||norm(w.vi+' '+w.nhom+' '+w.phien_am).includes(q)));
+ $('wishCount').textContent='Đang hiển thị '+list.length+' / '+W.length+' câu nguyện · Đã chọn '+wishOrder.length+' câu.';
+ $('wishes').innerHTML=list.map(w=>`<label class="chk"><input type="checkbox" class="wish" value="${w.id}" ${wishOrder.includes(w.id)?'checked':''} onchange="toggleWish('${w.id}',this.checked)"><span><span class="badge">${w.nhom}</span> ${w.vi}<br><span class="small">${w.han} · ${w.phien_am}</span></span></label>`).join('')||'<p class="small">Không tìm thấy câu nguyện phù hợp.</p>';
+ const sel=wishOrder.map(id=>W.find(w=>w.id===id)).filter(Boolean);
+ $('wishSelected').innerHTML=sel.length?'<b>Đã chọn theo thứ tự:</b><br>'+sel.map((w,i)=>(i+1)+'. '+w.vi+' <span class="small">'+w.han+'</span>').join('<br>'):'';
+}
+function toggleWish(id,on){
+ if(on&&!wishOrder.includes(id))wishOrder.push(id);
+ if(!on)wishOrder=wishOrder.filter(x=>x!==id);
+ drawWishes();refresh();
+}
 function drawTemplates(){
  const q=norm($('search').value),g=$('groupFilter').value,tier=$('tierFilter').value;
  const list=T.filter(t=>(!g||t.nhom===g)&&(!tier||String(t.tang||1)===tier)&&(!q||norm(t.ten+' '+t.su_kien+' '+t.nhom).includes(q)));
@@ -1453,7 +1493,7 @@ function pick(id,fromHist){
  document.querySelectorAll('#form input').forEach(i=>i.oninput=refresh);
  const today=new Date().toISOString().slice(0,10);const dc=document.querySelector('[data-k=ngay_cung]');if(dc)dc.value=today;
  const nc=document.querySelector('[data-k=noi_cung]');if(nc&&!nc.value)nc.value='tại gia';
- $('step2').scrollIntoView({behavior:'smooth'});refresh();
+ drawWishes();$('step2').scrollIntoView({behavior:'smooth'});refresh();
 }
 function values(){const v={};document.querySelectorAll('#form input').forEach(i=>v[i.dataset.k]=i.value.trim());return v}
 async function refresh(){
@@ -1461,7 +1501,7 @@ async function refresh(){
  const v=values();
  const c=await (await fetch('/api/calc',{method:'POST',body:JSON.stringify(v)})).json();
  $('calc').innerHTML=c.ngay_am?`Ngày âm lịch: <b>${c.ngay_am}</b><br>Can chi năm: <b>${c.can_chi_nam}</b> · tháng: <b>${c.can_chi_thang}</b> · ngày: <b>${c.can_chi_ngay}</b>`+(c.can_chi_nam_sinh?`<br>Năm sinh can chi: <b>${c.can_chi_nam_sinh}</b> · Tuổi (tuổi mụ): <b>${c.tuoi||'…'}</b>`:''):'Nhập năm sinh và ngày cúng để xem âm lịch, can chi, tuổi.';
- const wish_ids=[...document.querySelectorAll('.wish:checked')].map(x=>x.value);
+ const wish_ids=wishOrder.slice();
  lastRender=await (await fetch('/api/render',{method:'POST',body:JSON.stringify({template_id:cur.id,values:v,wish_ids,wish_free:$('wishFree').value,han_choices:hanChoices,personal_dict:store.personal_dict})})).json();
  drawPreview();
 }
@@ -1504,7 +1544,7 @@ function saveProfile(){
 function saveHistory(silent){
  if(licInfo&&!licInfo.status.can_write&&!fromHistory){if(!silent)alert(licInfo.status.message);return}
  if(!cur)return;const v=values();
- store.history.unshift({time:new Date().toLocaleString('vi-VN'),template_id:cur.id,ten:cur.ten,values:v,wish_ids:[...document.querySelectorAll('.wish:checked')].map(x=>x.value),wish_free:$('wishFree').value,mode,han_choices:{...hanChoices},paper:paper(),yellow:$('yellow').checked,show_phien:$('showPhien').checked});
+ store.history.unshift({time:new Date().toLocaleString('vi-VN'),template_id:cur.id,ten:cur.ten,values:v,wish_ids:wishOrder.slice(),wish_free:$('wishFree').value,mode,han_choices:{...hanChoices},paper:paper(),yellow:$('yellow').checked,show_phien:$('showPhien').checked});
  persist();if(!silent)alert('Đã lưu vào lịch sử.');
 }
 function drawStore(){
@@ -1516,7 +1556,7 @@ function drawStore(){
 function fillValues(v){document.querySelectorAll('#form input').forEach(i=>{if(v[i.dataset.k]!==undefined)i.value=v[i.dataset.k]});refresh()}
 function useProfile(i){if(!cur){alert('Chọn một mẫu sớ trước, rồi chọn hồ sơ.');return}hanChoices={...(store.profiles[i].han_choices||{})};fillValues(store.profiles[i])}
 function useHistory(i){const h=store.history[i];hanChoices={...(h.han_choices||{})};pick(h.template_id,true);fillValues(h.values);
- document.querySelectorAll('.wish').forEach(x=>x.checked=(h.wish_ids||[]).includes(x.value));$('wishFree').value=h.wish_free||'';
+ wishOrder=(h.wish_ids||[]).filter(id=>W.some(w=>w.id===id));drawWishes();$('wishFree').value=h.wish_free||'';
  if(h.paper){setPaper(h.paper)}$('yellow').checked=!!h.yellow;if(h.show_phien!==undefined)$('showPhien').checked=h.show_phien;
  if(h.mode){mode=h.mode;document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.toggle('on',x.dataset.mode===mode))}
  refresh()}
@@ -1560,7 +1600,7 @@ function chooseHan(khoa,han){hanChoices[khoa]=han;refresh()}
 async function exportDocx(){
  if(!cur)return;
  const v=values();
- const body={template_id:cur.id,values:v,wish_ids:[...document.querySelectorAll('.wish:checked')].map(x=>x.value),
+ const body={template_id:cur.id,values:v,wish_ids:wishOrder.slice(),
   wish_free:$('wishFree').value,han_choices:hanChoices,personal_dict:store.personal_dict,
   mode,show_phien:$('showPhien').checked,yellow:$('yellow').checked,paper:paper(),from_history:fromHistory};
  const r=await fetch('/api/export-docx',{method:'POST',body:JSON.stringify(body)});

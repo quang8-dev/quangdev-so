@@ -73,6 +73,7 @@ type Template struct {
 }
 type Wish struct {
 	ID      string `json:"id"`
+	Nhom    string `json:"nhom"`
 	VI      string `json:"vi"`
 	Han     string `json:"han"`
 	PhienAm string `json:"phien_am"`

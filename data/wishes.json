@@ -1,38 +1,940 @@
 [
  {
   "id": "binh-an",
+  "nhom": "Bình an — sức khỏe",
   "vi": "Cầu cho gia đình bình an, mạnh khỏe.",
   "han": "願家庭平安健康。",
   "phien_am": "Nguyện gia đình bình an khang kiện."
  },
  {
   "id": "tai-loc",
+  "nhom": "Công việc — làm ăn — tài lộc",
   "vi": "Cầu tài lộc hanh thông, công việc thuận lợi.",
   "han": "願財祿亨通，事業順利。",
   "phien_am": "Nguyện tài lộc hanh thông, sự nghiệp thuận lợi."
  },
  {
   "id": "hoc-hanh",
+  "nhom": "Học hành — thi cử — công danh",
   "vi": "Cầu học hành tiến bộ, thi cử đỗ đạt.",
   "han": "願學業進步，考試及第。",
   "phien_am": "Nguyện học nghiệp tiến bộ, khảo thí cập đệ."
  },
  {
   "id": "truong-tho",
+  "nhom": "Báo hiếu cha mẹ",
   "vi": "Cầu ông bà cha mẹ trường thọ, an khang.",
   "han": "願祖父母父母長壽安康。",
   "phien_am": "Nguyện tổ phụ mẫu phụ mẫu trường thọ an khang."
  },
  {
   "id": "tieu-tai",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
   "vi": "Cầu tiêu trừ tai ương, hóa giải vận hạn.",
   "han": "願消災解厄，化除運限。",
   "phien_am": "Nguyện tiêu tai giải ách, hóa trừ vận hạn."
  },
  {
   "id": "con-cai",
+  "nhom": "Gia đình — con cháu",
   "vi": "Cầu con cái ngoan ngoãn, hiếu thuận.",
   "han": "願子女乖巧孝順。",
   "phien_am": "Nguyện tử nữ quai xảo hiếu thuận."
+ },
+ {
+  "id": "binh-an-than-tam-an-lac",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu thân tâm an lạc, bệnh tật tiêu trừ, ngày ngày khỏe mạnh.",
+  "han": "願身心安樂，病疾消除，日日康健。",
+  "phien_am": "Nguyện thân tâm an lạc, bệnh tật tiêu trừ, nhật nhật khang kiện."
+ },
+ {
+  "id": "binh-an-tai-uong-tranh-xa",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu tai ương tránh xa, họa hoạn không gần, xuất nhập bình an.",
+  "han": "願災殃遠避，禍患不近，出入平安。",
+  "phien_am": "Nguyện tai ương viễn tị, họa hoạn bất cận, xuất nhập bình an."
+ },
+ {
+  "id": "binh-an-tinh-than-minh-man",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu tinh thần minh mẫn, ăn ngon ngủ yên, khí huyết điều hòa.",
+  "han": "願精神明敏，食甘寢安，氣血調和。",
+  "phien_am": "Nguyện tinh thần minh mẫn, thực cam tẩm an, khí huyết điều hòa."
+ },
+ {
+  "id": "binh-an-benh-cu-mau-lanh",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu bệnh cũ mau lành, thân thể phục hồi, sức lực dồi dào.",
+  "han": "願舊疾速癒，身體復元，氣力充沛。",
+  "phien_am": "Nguyện cựu tật tốc dũ, thân thể phục nguyên, khí lực sung phái."
+ },
+ {
+  "id": "binh-an-di-duong-thuan-loi",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu đi đường thuận lợi, xe cộ an toàn, về nhà bình yên.",
+  "han": "願行路順利，車乘安全，歸家平安。",
+  "phien_am": "Nguyện hành lộ thuận lợi, xa thừa an toàn, quy gia bình an."
+ },
+ {
+  "id": "binh-an-tam-tri-thu-thai",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu tâm trí thư thái, phiền não tan biến, đêm ngủ không mộng dữ.",
+  "han": "願心智舒泰，煩惱消散，夜寢無惡夢。",
+  "phien_am": "Nguyện tâm trí thư thái, phiền não tiêu tán, dạ tẩm vô ác mộng."
+ },
+ {
+  "id": "binh-an-bon-mua-khong-benh",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu bốn mùa không bệnh, mưa nắng chẳng lo, thân mệnh vững bền.",
+  "han": "願四時無病，風雨無憂，身命堅固。",
+  "phien_am": "Nguyện tứ thời vô bệnh, phong vũ vô ưu, thân mệnh kiên cố."
+ },
+ {
+  "id": "binh-an-tuoi-gia-an-nhan",
+  "nhom": "Bình an — sức khỏe",
+  "vi": "Cầu tuổi cao sức bền, tai sáng mắt tinh, an hưởng tuổi già.",
+  "han": "願年高力健，耳聰目明，安享晚年。",
+  "phien_am": "Nguyện niên cao lực kiện, nhĩ thông mục minh, an hưởng vãn niên."
+ },
+ {
+  "id": "gia-dinh-gia-dao-hoa-thuan",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu gia đạo hòa thuận, trên dưới đồng lòng, nhà nhà êm ấm.",
+  "han": "願家道和順，上下同心，家家安暖。",
+  "phien_am": "Nguyện gia đạo hòa thuận, thượng hạ đồng tâm, gia gia an noãn."
+ },
+ {
+  "id": "gia-dinh-vo-chong-hoa-hop",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu vợ chồng hòa hợp, tình nghĩa bền lâu, cùng nhau gây dựng cơ nghiệp.",
+  "han": "願夫妻和合，情義長久，共建家業。",
+  "phien_am": "Nguyện phu thê hòa hợp, tình nghĩa trường cửu, cộng kiến gia nghiệp."
+ },
+ {
+  "id": "gia-dinh-con-chau-hieu-thao",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu con cháu hiếu thảo, hiền lành vâng dạy, trưởng thành nên tài.",
+  "han": "願子孫孝順，溫良聽訓，成人成才。",
+  "phien_am": "Nguyện tử tôn hiếu thuận, ôn lương thính huấn, thành nhân thành tài."
+ },
+ {
+  "id": "gia-dinh-me-tron-con-vuong",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu sinh con khỏe mạnh, mẹ tròn con vuông, gia đình thêm phúc.",
+  "han": "願生子康健，母子平安，家庭增福。",
+  "phien_am": "Nguyện sinh tử khang kiện, mẫu tử bình an, gia đình tăng phúc."
+ },
+ {
+  "id": "gia-dinh-anh-em-doan-ket",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu anh em đoàn kết, nhường nhịn thương nhau, gia phong bền vững.",
+  "han": "願兄弟團結，互讓相愛，家風永固。",
+  "phien_am": "Nguyện huynh đệ đoàn kết, hỗ nhượng tương ái, gia phong vĩnh cố."
+ },
+ {
+  "id": "gia-dinh-nha-cua-yen-on",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu nhà cửa yên ổn, bếp lửa ấm êm, con cháu quây quần.",
+  "han": "願家宅安穩，爐火溫暖，子孫團聚。",
+  "phien_am": "Nguyện gia trạch an ổn, lô hỏa ôn noãn, tử tôn đoàn tụ."
+ },
+ {
+  "id": "gia-dinh-phuc-loc-day-nha",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu cha mẹ an khang, con cháu sum vầy, phúc lộc đầy nhà.",
+  "han": "願父母安康，子孫歡聚，福祿滿堂。",
+  "phien_am": "Nguyện phụ mẫu an khang, tử tôn hoan tụ, phúc lộc mãn đường."
+ },
+ {
+  "id": "gia-dinh-hon-nhan-my-man",
+  "nhom": "Gia đình — con cháu",
+  "vi": "Cầu hôn nhân mỹ mãn, duyên lành gặp gỡ, trăm năm hạnh phúc.",
+  "han": "願婚姻美滿，良緣相遇，百年幸福。",
+  "phien_am": "Nguyện hôn nhân mỹ mãn, lương duyên tương ngộ, bách niên hạnh phúc."
+ },
+ {
+  "id": "hoc-hanh-tan-toi-do-dat",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu học hành tấn tới, trí tuệ mở mang, thi cử đỗ đạt.",
+  "han": "願學業進步，智慧開明，考試及第。",
+  "phien_am": "Nguyện học nghiệp tiến bộ, trí tuệ khai minh, khảo thí cập đệ."
+ },
+ {
+  "id": "hoc-hanh-thay-gioi-ban-hien",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu thầy giỏi bạn hiền, chuyên tâm đèn sách, kiến thức vững vàng.",
+  "han": "願良師益友，專心燈書，知識堅實。",
+  "phien_am": "Nguyện lương sư ích hữu, chuyên tâm đăng thư, tri thức kiên thực."
+ },
+ {
+  "id": "hoc-hanh-tri-nho-minh-man",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu trí nhớ minh mẫn, hiểu bài sâu sắc, ứng đáp trôi chảy.",
+  "han": "願記憶明敏，理解深刻，應答流暢。",
+  "phien_am": "Nguyện ký ức minh mẫn, lý giải thâm khắc, ứng đáp lưu sướng."
+ },
+ {
+  "id": "hoc-hanh-bang-vang-de-ten",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu thi vào trường tốt, bảng vàng đề tên, rạng danh gia đình.",
+  "han": "願考入名校，金榜題名，光耀門庭。",
+  "phien_am": "Nguyện khảo nhập danh hiệu, kim bảng đề danh, quang diệu môn đình."
+ },
+ {
+  "id": "hoc-hanh-cong-danh-hien-dat",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu công danh hiển đạt, chức vị thăng tiến, được người tín nhiệm.",
+  "han": "願功名顯達，職位升進，受人信任。",
+  "phien_am": "Nguyện công danh hiển đạt, chức vị thăng tiến, thụ nhân tín nhiệm."
+ },
+ {
+  "id": "hoc-hanh-hoc-nghe-tinh-thong",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu học nghề tinh thông, tay nghề vững vàng, lập nghiệp thành công.",
+  "han": "願學藝精通，手藝堅熟，立業成功。",
+  "phien_am": "Nguyện học nghệ tinh thông, thủ nghệ kiên thục, lập nghiệp thành công."
+ },
+ {
+  "id": "hoc-hanh-tam-dinh-chi-ben",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu tâm định chí bền, vượt qua khó khăn, đường học hanh thông.",
+  "han": "願心定志堅，克服困難，學途亨通。",
+  "phien_am": "Nguyện tâm định chí kiên, khắc phục khốn nan, học đồ hanh thông."
+ },
+ {
+  "id": "hoc-hanh-van-chuong-sang-to",
+  "nhom": "Học hành — thi cử — công danh",
+  "vi": "Cầu văn chương sáng tỏ, lời nói khéo léo, ứng xử được lòng người.",
+  "han": "願文章明達，言語巧妙，應對得人心。",
+  "phien_am": "Nguyện văn chương minh đạt, ngôn ngữ xảo diệu, ứng đối đắc nhân tâm."
+ },
+ {
+  "id": "tai-loc-buon-ban-hanh-thong",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu công việc thuận lợi, buôn bán hanh thông, tài lộc dồi dào.",
+  "han": "願工作順利，買賣亨通，財祿豐盈。",
+  "phien_am": "Nguyện công tác thuận lợi, mãi mại hanh thông, tài lộc phong doanh."
+ },
+ {
+  "id": "tai-loc-khach-hang-dong-duc",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu khách hàng đông đúc, hàng hóa tiêu thụ, lợi nhuận tăng cao.",
+  "han": "願顧客眾多，貨物暢銷，利潤增高。",
+  "phien_am": "Nguyện cố khách chúng đa, hóa vật sướng tiêu, lợi nhuận tăng cao."
+ },
+ {
+  "id": "tai-loc-hop-dong-suon-se",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu hợp đồng suôn sẻ, đối tác tin cậy, hợp tác lâu bền.",
+  "han": "願合同順遂，夥伴可信，合作長久。",
+  "phien_am": "Nguyện hợp đồng thuận toại, hỏa bạn khả tín, hợp tác trường cửu."
+ },
+ {
+  "id": "tai-loc-tien-bac-sung-tuc",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu tiền bạc sung túc, của cải bền lâu, chi tiêu hợp lý.",
+  "han": "願錢財充足，財富長久，支出合理。",
+  "phien_am": "Nguyện tiền tài sung túc, tài phú trường cửu, chi xuất hợp lý."
+ },
+ {
+  "id": "tai-loc-an-cu-lac-nghiep",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu đất đai sinh lợi, nhà cửa khang trang, an cư lạc nghiệp.",
+  "han": "願土地生利，房屋康莊，安居樂業。",
+  "phien_am": "Nguyện thổ địa sinh lợi, phòng ốc khang trang, an cư lạc nghiệp."
+ },
+ {
+  "id": "tai-loc-mua-mang-boi-thu",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu mùa màng bội thu, mưa thuận gió hòa, thóc lúa đầy kho.",
+  "han": "願五穀豐登，風調雨順，倉廩充實。",
+  "phien_am": "Nguyện ngũ cốc phong đăng, phong điều vũ thuận, thương lẫm sung thực."
+ },
+ {
+  "id": "tai-loc-quy-nhan-phu-tro",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu sự nghiệp vững vàng, danh tiếng tốt lành, quý nhân phù trợ.",
+  "han": "願事業堅固，名聲美好，貴人扶助。",
+  "phien_am": "Nguyện sự nghiệp kiên cố, danh thanh mỹ hảo, quý nhân phù trợ."
+ },
+ {
+  "id": "tai-loc-no-nan-tieu-het",
+  "nhom": "Công việc — làm ăn — tài lộc",
+  "vi": "Cầu nợ nần tiêu hết, tài chính ổn định, dư dả về sau.",
+  "han": "願債務消清，財務穩定，餘裕長遠。",
+  "phien_am": "Nguyện trái vụ tiêu thanh, tài vụ ổn định, dư dụ trường viễn."
+ },
+ {
+  "id": "nha-cua-an-cu-lac-nghiep",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu gia đình an cư lạc nghiệp, nhà cửa yên ổn, cuộc sống ấm no lâu bền.",
+  "han": "願家宅安穩，居住平安，生活溫飽，長久安樂。",
+  "phien_am": "Nguyện gia trạch an ổn, cư trú bình an, sinh hoạt ôn bão, trường cửu an lạc."
+ },
+ {
+  "id": "nha-cua-xay-dung-thuan-loi",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu việc xây dựng nhà cửa thuận lợi, thợ thuyền bình an, công trình sớm hoàn thành tốt đẹp.",
+  "han": "願建宅順利，工匠平安，工程早日圓滿完成。",
+  "phien_am": "Nguyện kiến trạch thuận lợi, công tượng bình an, công trình tảo nhật viên mãn hoàn thành."
+ },
+ {
+  "id": "nha-cua-dat-dai-yen-on",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu đất đai yên ổn, phong thủy hài hòa, gia trạch hưng vượng, con cháu an lành.",
+  "han": "願土地安穩，風水和諧，家宅興旺，子孫安寧。",
+  "phien_am": "Nguyện thổ địa an ổn, phong thủy hòa hài, gia trạch hưng vượng, tử tôn an ninh."
+ },
+ {
+  "id": "nha-cua-mua-ban-thuan-loi",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu việc mua bán nhà đất thuận buồm xuôi gió, giấy tờ hanh thông, không gặp trở ngại.",
+  "han": "願買賣房屋土地順利，文契亨通，無有阻礙。",
+  "phien_am": "Nguyện mãi mại phòng ốc thổ địa thuận lợi, văn khế hanh thông, vô hữu trở ngại."
+ },
+ {
+  "id": "nha-cua-di-lai-binh-an",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu đi lại trên đường bình an, thượng lộ an toàn, tránh xa tai nạn hiểm nguy.",
+  "han": "願出入平安，行路安全，遠離災難險危。",
+  "phien_am": "Nguyện xuất nhập bình an, hành lộ an toàn, viễn ly tai nạn hiểm nguy."
+ },
+ {
+  "id": "nha-cua-chuyen-nha-cat-tuong",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu chuyển đến nhà mới cát tường như ý, gia đình hòa thuận, phúc lộc đầy nhà.",
+  "han": "願遷居新宅吉祥如意，家庭和順，福祿滿堂。",
+  "phien_am": "Nguyện thiên cư tân trạch cát tường như ý, gia đình hòa thuận, phúc lộc mãn đường."
+ },
+ {
+  "id": "nha-cua-hang-xom-hoa-thuan",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu xóm giềng hòa thuận, láng giềng thân thiện, trong nhà ngoài ngõ đều yên vui.",
+  "han": "願鄰里和順，鄉鄰親善，內外皆安樂。",
+  "phien_am": "Nguyện lân lý hòa thuận, hương lân thân thiện, nội ngoại giai an lạc."
+ },
+ {
+  "id": "nha-cua-tranh-chap-tieu-tan",
+  "nhom": "Nhà cửa — đất đai — đi lại",
+  "vi": "Cầu tranh chấp đất đai sớm tiêu tan, mọi việc phân minh, đôi bên hòa giải êm đẹp.",
+  "han": "願土地爭執早日消散，諸事分明，雙方和解圓滿。",
+  "phien_am": "Nguyện thổ địa tranh chấp tảo nhật tiêu tán, chư sự phân minh, song phương hòa giải viên mãn."
+ },
+ {
+  "id": "cuoi-hoi-tram-nam-hanh-phuc",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng trăm năm hạnh phúc, đầu bạc răng long, nghĩa tình bền chặt không phai.",
+  "han": "願夫妻百年幸福，白頭偕老，恩情長久不衰。",
+  "phien_am": "Nguyện phu thê bách niên hạnh phúc, bạch đầu giai lão, ân tình trường cửu bất suy."
+ },
+ {
+  "id": "cuoi-hoi-duyen-lanh-ket-thanh",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu duyên lành kết thành, hai họ hòa hợp, lễ cưới viên mãn cát tường.",
+  "han": "願良緣成就，兩家和合，婚禮圓滿吉祥。",
+  "phien_am": "Nguyện lương duyên thành tựu, lưỡng gia hòa hợp, hôn lễ viên mãn cát tường."
+ },
+ {
+  "id": "cuoi-hoi-hoa-thuan-dong-long",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng hòa thuận đồng lòng, trên kính dưới nhường, gia đình êm ấm.",
+  "han": "願夫妻和順同心，上敬下讓，家庭溫馨。",
+  "phien_am": "Nguyện phu thê hòa thuận đồng tâm, thượng kính hạ nhượng, gia đình ôn hinh."
+ },
+ {
+  "id": "cuoi-hoi-som-co-con-chau",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng sớm có con cháu sum vầy, nhà cửa rộn tiếng cười, phúc đức dài lâu.",
+  "han": "願夫妻早生子女，家宅歡笑，福德長久。",
+  "phien_am": "Nguyện phu thê tảo sinh tử nữ, gia trạch hoan tiếu, phúc đức trường cửu."
+ },
+ {
+  "id": "cuoi-hoi-tai-loc-du-day",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng cùng nhau vun đắp, tài lộc đủ đầy, cuộc sống ngày càng sung túc.",
+  "han": "願夫妻同心協力，財祿充足，生活日漸豐足。",
+  "phien_am": "Nguyện phu thê đồng tâm hiệp lực, tài lộc sung túc, sinh hoạt nhật tiệm phong túc."
+ },
+ {
+  "id": "cuoi-hoi-xa-cach-binh-an",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng dù xa cách vẫn bình an, lòng son bền vững, sớm ngày đoàn tụ.",
+  "han": "願夫妻雖遠離仍平安，忠心堅固，早日團聚。",
+  "phien_am": "Nguyện phu thê tuy viễn ly nhưng bình an, trung tâm kiên cố, tảo nhật đoàn tụ."
+ },
+ {
+  "id": "cuoi-hoi-hoa-giai-mau-thuan",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu mâu thuẫn vợ chồng sớm hóa giải, thấu hiểu lẫn nhau, tình nghĩa càng thêm sâu đậm.",
+  "han": "願夫妻矛盾早日化解，互相理解，情義更深。",
+  "phien_am": "Nguyện phu thê mâu thuẫn tảo nhật hóa giải, hỗ tương lý giải, tình nghĩa cánh thâm."
+ },
+ {
+  "id": "cuoi-hoi-phuc-tho-song-toan",
+  "nhom": "Cưới hỏi — hạnh phúc vợ chồng",
+  "vi": "Cầu vợ chồng phúc thọ song toàn, khỏe mạnh an khang, con cháu hiếu thảo sum vầy.",
+  "han": "願夫妻福壽雙全，健康安康，子孫孝順團圓。",
+  "phien_am": "Nguyện phu thê phúc thọ song toàn, kiện khang an khang, tử tôn hiếu thuận đoàn viên."
+ },
+ {
+  "id": "cau-tu-som-co-tin-vui",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu sớm có tin vui con cái, thai nghén thuận lợi, mẹ tròn con vuông.",
+  "han": "願早得子女喜訊，懷孕順利，母子平安。",
+  "phien_am": "Nguyện tảo đắc tử nữ hỷ tấn, hoài dựng thuận lợi, mẫu tử bình an."
+ },
+ {
+  "id": "cau-tu-thai-ky-khoe-manh",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu thai kỳ khỏe mạnh, thai nhi phát triển tốt, người mẹ an tâm dưỡng thai.",
+  "han": "願孕期健康，胎兒發育良好，母親安心養胎。",
+  "phien_am": "Nguyện dựng kỳ kiện khang, thai nhi phát dục lương hảo, mẫu thân an tâm dưỡng thai."
+ },
+ {
+  "id": "cau-tu-sinh-no-thuan-loi",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu sinh nở thuận lợi, vượt cạn bình an, mẹ con đều khỏe mạnh.",
+  "han": "願生產順利，分娩平安，母子皆健康。",
+  "phien_am": "Nguyện sinh sản thuận lợi, phân miên bình an, mẫu tử giai kiện khang."
+ },
+ {
+  "id": "cau-tu-con-thong-minh",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu con sinh ra thông minh sáng dạ, khỏe mạnh ngoan ngoãn, lớn lên thành tài.",
+  "han": "願子女聰明伶俐，健康乖巧，長大成才。",
+  "phien_am": "Nguyện tử nữ thông minh linh lợi, kiện khang quai xảo, trưởng đại thành tài."
+ },
+ {
+  "id": "cau-tu-duyen-con-cai",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu duyên con cái đến đúng lúc, gia đình sớm đón thành viên mới trong niềm vui.",
+  "han": "願子女緣分早至，家庭早迎新成員，滿懷歡喜。",
+  "phien_am": "Nguyện tử nữ duyên phận tảo chí, gia đình tảo nghênh tân thành viên, mãn hoài hoan hỷ."
+ },
+ {
+  "id": "cau-tu-hau-san-phuc-hoi",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu hậu sản phục hồi nhanh chóng, người mẹ khỏe mạnh, em bé bú ngoan ngủ yên.",
+  "han": "願產後迅速恢復，母親健康，嬰兒安睡。",
+  "phien_am": "Nguyện sản hậu tấn tốc khôi phục, mẫu thân kiện khang, anh nhi an thụy."
+ },
+ {
+  "id": "cau-tu-gia-dinh-sum-vay",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu con cháu đông vui sum vầy, gia đình hạnh phúc, phúc đức nối dài đời sau.",
+  "han": "願子孫滿堂，家庭幸福，福德延續後代。",
+  "phien_am": "Nguyện tử tôn mãn đường, gia đình hạnh phúc, phúc đức diên tục hậu đại."
+ },
+ {
+  "id": "cau-tu-binh-an-khon-lon",
+  "nhom": "Cầu tự — sinh nở",
+  "vi": "Cầu em bé bình an khôn lớn, tránh xa bệnh tật, được che chở phù hộ mỗi ngày.",
+  "han": "願嬰兒平安長大，遠離疾病，日日得庇護。",
+  "phien_am": "Nguyện anh nhi bình an trưởng đại, viễn ly tật bệnh, nhật nhật đắc tý hộ."
+ },
+ {
+  "id": "giai-han-benh-tat-tieu-tru",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu bệnh tật tiêu trừ, thân thể khỏe mạnh, tinh thần an ổn sáng suốt.",
+  "han": "願疾病消除，身體健康，精神安穩清明。",
+  "phien_am": "Nguyện tật bệnh tiêu trừ, thân thể kiện khang, tinh thần an ổn thanh minh."
+ },
+ {
+  "id": "giai-han-tai-nan-tranh-xa",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu tai nạn tránh xa, đi đứng cẩn trọng bình an, mọi hiểm nguy đều hóa giải.",
+  "han": "願災難遠離，出入謹慎平安，諸險皆化解。",
+  "phien_am": "Nguyện tai nạn viễn ly, xuất nhập cẩn thận bình an, chư hiểm giai hóa giải."
+ },
+ {
+  "id": "giai-han-tam-tai",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu giải trừ tam tai, năm hạn qua nhẹ nhàng, gia đình bình an vô sự.",
+  "han": "願解除三災，厄年輕過，家庭平安無事。",
+  "phien_am": "Nguyện giải trừ tam tai, ách niên khinh quá, gia đình bình an vô sự."
+ },
+ {
+  "id": "giai-han-thai-tue",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu hóa giải Thái tuế, tránh điều thị phi xung khắc, mọi việc hanh thông thuận lợi.",
+  "han": "願化解太歲，避免是非衝克，諸事亨通順利。",
+  "phien_am": "Nguyện hóa giải thái tuế, tị miễn thị phi xung khắc, chư sự hanh thông thuận lợi."
+ },
+ {
+  "id": "giai-han-sao-han",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu sao hạn chiếu mệnh được giải trừ, vận hạn tiêu tan, phúc lành tăng trưởng.",
+  "han": "願照命星厄解除，運厄消散，福善增長。",
+  "phien_am": "Nguyện chiếu mệnh tinh ách giải trừ, vận ách tiêu tán, phúc thiện tăng trưởng."
+ },
+ {
+  "id": "giai-han-phau-thuat-thanh-cong",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu ca phẫu thuật thành công, thầy thuốc tận tâm, bệnh nhân sớm hồi phục khỏe mạnh.",
+  "han": "願手術成功，醫者盡心，病者早日康復。",
+  "phien_am": "Nguyện thủ thuật thành công, y giả tận tâm, bệnh giả tảo nhật khang phục."
+ },
+ {
+  "id": "giai-han-tai-qua-nan-khoi",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu tai qua nạn khỏi, gặp dữ hóa lành, được quý nhân giúp đỡ lúc khó khăn.",
+  "han": "願災過難除，逢凶化吉，困境得貴人相助。",
+  "phien_am": "Nguyện tai quá nạn trừ, phùng hung hóa cát, khốn cảnh đắc quý nhân tương trợ."
+ },
+ {
+  "id": "giai-han-truong-tho-an-khang",
+  "nhom": "Bệnh tật — tai nạn — giải hạn",
+  "vi": "Cầu người bệnh trường thọ an khang, ăn ngon ngủ yên, con cháu quây quần chăm sóc.",
+  "han": "願病者長壽安康，飲食安睡，子孫圍繞照顧。",
+  "phien_am": "Nguyện bệnh giả trường thọ an khang, ẩm thực an thụy, tử tôn vi nhiễu chiếu cố."
+ },
+ {
+  "han": "願懺悔前愆業障，消除已造罪過。",
+  "id": "sam-hoi-tien-khien-nghiep-chuong",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện sám hối tiền khiên nghiệp chướng, tiêu trừ dĩ tạo tội quá.",
+  "vi": "Cầu sám hối tiền khiên nghiệp chướng, tiêu trừ tội lỗi đã gây tạo."
+ },
+ {
+  "han": "願化解冤家債主，放下仇恨怨結。",
+  "id": "sam-hoi-hoa-giai-oan-gia-trai-chu",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện hóa giải oan gia trái chủ, phóng hạ cừu hận oán kết.",
+  "vi": "Cầu hóa giải oan gia trái chủ, buông bỏ hận thù oán kết."
+ },
+ {
+  "han": "願身心清淨，不再造作新惡業。",
+  "id": "sam-hoi-than-tam-thanh-tinh",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện thân tâm thanh tịnh, bất tái tạo tác tân ác nghiệp.",
+  "vi": "Cầu thân tâm thanh tịnh, không còn tạo nghiệp ác mới."
+ },
+ {
+  "han": "願蒙寬恕過失，改過向善修心。",
+  "id": "sam-hoi-khoan-thu-loi-lam",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện mông khoan thứ quá thất, cải quá hướng thiện tu tâm.",
+  "vi": "Cầu được tha thứ lỗi lầm, sửa mình hướng thiện tu tâm."
+ },
+ {
+  "han": "願消除煩惱無明，開啟智慧明朗。",
+  "id": "sam-hoi-tieu-tru-phien-nao-vo-minh",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện tiêu trừ phiền não vô minh, khai khải trí tuệ minh lãng.",
+  "vi": "Cầu tiêu trừ phiền não vô minh, khai mở trí tuệ sáng suốt."
+ },
+ {
+  "han": "願解除疾病災殃，由業力招感。",
+  "id": "sam-hoi-giai-tru-tat-benh-tai-uong",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện giải trừ tật bệnh tai ương, do nghiệp lực chiêu cảm.",
+  "vi": "Cầu giải trừ tật bệnh tai ương do nghiệp lực chiêu cảm."
+ },
+ {
+  "han": "願發菩提心，精進修行不退轉。",
+  "id": "sam-hoi-phat-tam-bo-de",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện phát Bồ đề tâm, tinh tấn tu hành bất thoái chuyển.",
+  "vi": "Cầu phát tâm Bồ đề, tinh tấn tu hành không thoái chuyển."
+ },
+ {
+  "han": "願累世冤愆得超脫，共結善緣。",
+  "id": "sam-hoi-oan-khien-luy-the-sieu-thoat",
+  "nhom": "Sám hối — hóa giải oan gia",
+  "phien_am": "Nguyện lũy thế oan khiên đắc siêu thoát, cộng kết thiện duyên.",
+  "vi": "Cầu oan khiên nhiều đời được siêu thoát, cùng kết thiện duyên."
+ },
+ {
+  "han": "願現前父母身心安樂，福壽增隆。",
+  "id": "bao-hieu-cha-me-hien-tien-an-lac",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện hiện tiền phụ mẫu thân tâm an lạc, phúc thọ tăng long.",
+  "vi": "Cầu cha mẹ hiện tiền thân tâm an lạc, phúc thọ tăng long."
+ },
+ {
+  "han": "願過去父母超生淨土，遠離苦惱。",
+  "id": "bao-hieu-cha-me-qua-vang-sieu-sinh",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện quá khứ phụ mẫu siêu sinh tịnh độ, viễn ly khổ não.",
+  "vi": "Cầu cha mẹ quá vãng siêu sinh tịnh độ, xa lìa khổ não."
+ },
+ {
+  "han": "願報答生養深恩。",
+  "id": "bao-hieu-bao-dap-sinh-duong-tham-an",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện báo đáp sinh dưỡng thâm ân.",
+  "vi": "Cầu báo đáp công ơn sinh thành dưỡng dục sâu nặng."
+ },
+ {
+  "han": "願父母康健平安，長壽與子孫同樂。",
+  "id": "bao-hieu-cha-me-khang-kien-truong-tho",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện phụ mẫu khang kiện bình an, trường thọ dữ tử tôn đồng lạc.",
+  "vi": "Cầu cha mẹ mạnh khỏe bình an, sống lâu cùng con cháu vui vẻ."
+ },
+ {
+  "han": "願父母消除業障，增長福德。",
+  "id": "bao-hieu-cha-me-tieu-tru-nghiep-chuong",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện phụ mẫu tiêu trừ nghiệp chướng, tăng trưởng phúc đức.",
+  "vi": "Cầu cha mẹ tiêu trừ nghiệp chướng, tăng trưởng phúc đức."
+ },
+ {
+  "han": "願家庭和順孝敬，上下同心。",
+  "id": "bao-hieu-gia-dinh-hoa-thuan-hieu-kinh",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện gia đình hòa thuận hiếu kính, thượng hạ đồng tâm.",
+  "vi": "Cầu gia đình hòa thuận hiếu kính, trên dưới đồng lòng."
+ },
+ {
+  "han": "願父母蒙佛法護持，身心常安穩。",
+  "id": "bao-hieu-cha-me-phat-phap-ho-tri",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện phụ mẫu mông Phật pháp hộ trì, thân tâm thường an ổn.",
+  "vi": "Cầu cha mẹ được Phật pháp hộ trì, thân tâm thường an ổn."
+ },
+ {
+  "han": "願九玄七祖超昇，子孫孝順承繼。",
+  "id": "bao-hieu-cuu-huyen-that-to-sieu-thang",
+  "nhom": "Báo hiếu cha mẹ",
+  "phien_am": "Nguyện cửu huyền thất tổ siêu thăng, tử tôn hiếu thuận thừa kế.",
+  "vi": "Cầu cửu huyền thất tổ siêu thăng, con cháu hiếu thuận kế thừa."
+ },
+ {
+  "han": "願香靈超生淨土，往生極樂。",
+  "id": "cau-sieu-huong-linh-sieu-sinh-tinh-do",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện hương linh siêu sinh tịnh độ, vãng sinh cực lạc.",
+  "vi": "Nguyện cho hương linh siêu sinh tịnh độ, vãng sinh cực lạc."
+ },
+ {
+  "han": "願亡靈脫離地獄餓鬼畜生。",
+  "id": "cau-sieu-vong-linh-thoat-tam-do",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện vong linh thoát ly địa ngục ngạ quỷ súc sinh.",
+  "vi": "Nguyện cho vong linh thoát khỏi địa ngục, ngạ quỷ, súc sinh."
+ },
+ {
+  "han": "願法界眾生皆得超度。",
+  "id": "cau-sieu-phap-gioi-chung-sinh",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện pháp giới chúng sinh giai đắc siêu độ.",
+  "vi": "Nguyện cho chúng sinh trong pháp giới đều được siêu độ."
+ },
+ {
+  "han": "願香靈仗佛力，早歸善道。",
+  "id": "cau-sieu-huong-linh-truong-phat-luc",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện hương linh trượng Phật lực, tảo quy thiện đạo.",
+  "vi": "Nguyện cho hương linh nương nhờ Phật lực, sớm về cõi lành."
+ },
+ {
+  "han": "願無辜胎兒得超脫，結善緣。",
+  "id": "cau-sieu-thai-nhi-vo-co",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện vô cô thai nhi đắc siêu thoát, kết thiện duyên.",
+  "vi": "Nguyện cho thai nhi vô tội được siêu thoát, kết duyên lành."
+ },
+ {
+  "han": "願陣亡戰士安息，超生淨境。",
+  "id": "cau-sieu-tran-vong-chien-si",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện trận vong chiến sĩ an tức, siêu sinh tịnh cảnh.",
+  "vi": "Nguyện cho chiến sĩ trận vong an nghỉ, siêu sinh tịnh cảnh."
+ },
+ {
+  "han": "願孤魂無依得聞法超度。",
+  "id": "cau-sieu-co-hon-vo-y",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện cô hồn vô y đắc văn pháp siêu độ.",
+  "vi": "Nguyện cho cô hồn không nơi nương tựa được nghe pháp siêu độ."
+ },
+ {
+  "han": "願香靈放下執著，自在往生。",
+  "id": "cau-sieu-huong-linh-buong-chap-truoc",
+  "nhom": "Cầu siêu vong linh — chúng sinh",
+  "phien_am": "Nguyện hương linh phóng hạ chấp trước, tự tại vãng sinh.",
+  "vi": "Nguyện cho hương linh buông bỏ chấp trước, tự tại vãng sinh."
+ },
+ {
+  "han": "願護持三寶常存，佛法興隆。",
+  "id": "phuoc-duc-ho-tri-tam-bao",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện hộ trì Tam bảo thường tồn, Phật pháp hưng long.",
+  "vi": "Cầu hộ trì Tam bảo trường tồn, Phật pháp hưng long."
+ },
+ {
+  "han": "願福德增長，家道興盛平安。",
+  "id": "phuoc-duc-tang-truong-gia-dao-hung-thinh",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện phúc đức tăng trưởng, gia đạo hưng thịnh bình an.",
+  "vi": "Cầu phúc đức tăng trưởng, gia đạo hưng thịnh bình an."
+ },
+ {
+  "han": "願布施供養，種植無量福田。",
+  "id": "phuoc-duc-bo-thi-cung-duong",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện bố thí cúng dưỡng, chủng thực vô lượng phúc điền.",
+  "vi": "Cầu bố thí cúng dường, gieo trồng phước điền vô lượng."
+ },
+ {
+  "han": "願僧伽和合，道場莊嚴清淨。",
+  "id": "phuoc-duc-tang-gia-hoa-hop",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện tăng già hòa hợp, đạo tràng trang nghiêm thanh tịnh.",
+  "vi": "Cầu tăng già hòa hợp, đạo tràng trang nghiêm thanh tịnh."
+ },
+ {
+  "han": "願佛法廣傳，利益群生。",
+  "id": "phuoc-duc-phat-phap-quang-truyen",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện Phật pháp quảng truyền, lợi ích quần sinh.",
+  "vi": "Cầu Phật pháp lưu truyền rộng rãi, lợi ích quần sinh."
+ },
+ {
+  "han": "願善根增長，福慧雙修圓滿。",
+  "id": "phuoc-duc-thien-can-phuc-hue-song-tu",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện thiện căn tăng trưởng, phúc huệ song tu viên mãn.",
+  "vi": "Cầu thiện căn tăng trưởng, phước huệ song tu viên mãn."
+ },
+ {
+  "han": "願寺院興盛，信眾精進修學。",
+  "id": "phuoc-duc-tu-vien-hung-thinh",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện tự viện hưng thịnh, tín chúng tinh tấn tu học.",
+  "vi": "Cầu chùa chiền hưng thịnh, tín chúng tinh tấn tu học."
+ },
+ {
+  "han": "願功德回向法界，眾生同成佛道。",
+  "id": "phuoc-duc-cong-duc-hoi-huong-phap-gioi",
+  "nhom": "Phước đức — hộ trì Tam bảo",
+  "phien_am": "Nguyện công đức hồi hướng pháp giới, chúng sinh đồng thành Phật đạo.",
+  "vi": "Cầu công đức hồi hướng khắp pháp giới, chúng sinh đồng thành Phật đạo."
+ },
+ {
+  "han": "願行路平安，早歸家安全。",
+  "id": "di-xa-binh-an",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện hành lộ bình an, tảo quy gia an toàn.",
+  "vi": "Cầu đi đường bình an, sớm về nhà an toàn."
+ },
+ {
+  "han": "願出行順利，諸事亨通。",
+  "id": "di-xa-thuan-loi",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện xuất hành thuận lợi, chư sự hanh thông.",
+  "vi": "Cầu xuất hành thuận lợi, mọi việc hanh thông."
+ },
+ {
+  "han": "願遠行遇貴人扶助。",
+  "id": "di-xa-gap-quy-nhan",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện viễn hành ngộ quý nhân phù trợ.",
+  "vi": "Cầu đi xa gặp quý nhân phù trợ."
+ },
+ {
+  "han": "願避交通災難，身體康健。",
+  "id": "di-xa-tranh-tai-nan",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện tị giao thông tai nạn, thân thể khang kiện.",
+  "vi": "Cầu tránh tai nạn giao thông, thân thể khỏe mạnh."
+ },
+ {
+  "han": "願出差成功，名利雙全。",
+  "id": "di-xa-cong-tac-thanh-cong",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện xuất sai thành công, danh lợi song toàn.",
+  "vi": "Cầu đi công tác thành công, danh lợi song toàn."
+ },
+ {
+  "han": "願留學成達，早日榮歸。",
+  "id": "di-xa-du-hoc-thanh-dat",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện lưu học thành đạt, tảo nhật vinh quy.",
+  "vi": "Cầu du học thành đạt, sớm ngày vinh quy."
+ },
+ {
+  "han": "願天晴雲散，行途順便。",
+  "id": "di-xa-thoi-tiet-thuan",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện thiên tình vân tán, hành đồ thuận tiện.",
+  "vi": "Cầu trời quang mây tạnh, đường đi thuận tiện."
+ },
+ {
+  "han": "願居家者安心，遠行者堅志。",
+  "id": "di-xa-yen-long-vung-chi",
+  "nhom": "Đi xa — xuất hành",
+  "phien_am": "Nguyện cư gia giả an tâm, viễn hành giả kiên chí.",
+  "vi": "Cầu người ở nhà yên lòng, người đi xa vững chí."
+ },
+ {
+  "han": "願解冤屈，公理昭明。",
+  "id": "kien-tung-giai-oan",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện giải oan khuất, công lý chiêu minh.",
+  "vi": "Cầu giải oan khuất, công lý được sáng tỏ."
+ },
+ {
+  "han": "願息是非，世口安靜。",
+  "id": "kien-tung-het-thi-phi",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện tức thị phi, thế khẩu an tĩnh.",
+  "vi": "Cầu hết thị phi, miệng đời yên lặng."
+ },
+ {
+  "han": "願和解爭執，兩邊順和。",
+  "id": "kien-tung-hoa-giai",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện hòa giải tranh chấp, lưỡng biên thuận hòa.",
+  "vi": "Cầu hòa giải tranh chấp, hai bên thuận hòa."
+ },
+ {
+  "han": "願正當勝訴，保全名譽。",
+  "id": "kien-tung-thang-kien-chinh-dang",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện chính đáng thắng tố, bảo toàn danh dự.",
+  "vi": "Cầu thắng kiện chính đáng, giữ trọn danh dự."
+ },
+ {
+  "han": "願避惡人陷害，小人退遠。",
+  "id": "kien-tung-tranh-ke-xau",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện tị ác nhân hãm hại, tiểu nhân thoái viễn.",
+  "vi": "Cầu tránh kẻ xấu hãm hại, tiểu nhân lùi xa."
+ },
+ {
+  "han": "願心安於風波，智明分辨。",
+  "id": "kien-tung-tam-an-song-gio",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện tâm an ư phong ba, trí minh phân biện.",
+  "vi": "Cầu tâm an trước sóng gió, trí sáng phân minh."
+ },
+ {
+  "han": "願賬目清楚，債務了結。",
+  "id": "kien-tung-so-sach-ro-rang",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện trướng mục thanh sở, trái vụ liễu kết.",
+  "vi": "Cầu sổ sách rõ ràng, nợ nần dứt điểm."
+ },
+ {
+  "han": "願家道安穩，不再訴訟。",
+  "id": "kien-tung-gia-dao-yen-on",
+  "nhom": "Kiện tụng — thị phi",
+  "phien_am": "Nguyện gia đạo an ổn, bất tái tố tụng.",
+  "vi": "Cầu gia đạo yên ổn, không còn kiện cáo."
+ },
+ {
+  "han": "願聖母扶護，家庭平安。",
+  "id": "den-phu-thanh-mau-phu-ho",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện Thánh Mẫu phù hộ, gia đình bình an.",
+  "vi": "Cầu Thánh Mẫu phù hộ, gia đình bình an."
+ },
+ {
+  "han": "願城隍保護，鄉里安樂。",
+  "id": "den-phu-thanh-hoang-bao-ho",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện Thành hoàng bảo hộ, hương lý an lạc.",
+  "vi": "Cầu Thành hoàng bảo hộ, xóm làng yên vui."
+ },
+ {
+  "han": "願所求如意，所願從心。",
+  "id": "den-phu-so-cau-nhu-y",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện sở cầu như ý, sở nguyện tòng tâm.",
+  "vi": "Cầu sở cầu như ý, sở nguyện tòng tâm."
+ },
+ {
+  "han": "願根命堅固，身心康健。",
+  "id": "den-phu-can-menh-vung-vang",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện căn mệnh kiên cố, thân tâm khang kiện.",
+  "vi": "Cầu căn mệnh vững vàng, thân tâm khỏe mạnh."
+ },
+ {
+  "han": "願解限消災，惡運過去。",
+  "id": "den-phu-giai-han-tieu-tai",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện giải hạn tiêu tai, ác vận quá khứ.",
+  "vi": "Cầu giải hạn tiêu tai, vận xấu qua đi."
+ },
+ {
+  "han": "願祿財增進，事業發達。",
+  "id": "den-phu-loc-tai-tang-tien",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện lộc tài tăng tiến, sự nghiệp phát đạt.",
+  "vi": "Cầu lộc tài tăng tiến, làm ăn phát đạt."
+ },
+ {
+  "han": "願子孫孝順，家風堅固。",
+  "id": "den-phu-con-chau-hieu-thao",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện tử tôn hiếu thuận, gia phong kiên cố.",
+  "vi": "Cầu con cháu hiếu thảo, gia phong bền vững."
+ },
+ {
+  "han": "願禮拜圓滿，誠心蒙鑒。",
+  "id": "den-phu-le-bai-vien-man",
+  "nhom": "Đền phủ — Thánh Mẫu — Thành hoàng",
+  "phien_am": "Nguyện lễ bái viên mãn, thành tâm mông giám.",
+  "vi": "Cầu lễ bái viên mãn, lòng thành được chứng giám."
+ },
+ {
+  "han": "願新年安康，萬事如意。",
+  "id": "thong-dung-nam-moi-an-khang",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện tân niên an khang, vạn sự như ý.",
+  "vi": "Cầu năm mới an khang, vạn sự như ý."
+ },
+ {
+  "han": "願朔望清淨，家道平靜。",
+  "id": "thong-dung-mung-mot-ngay-ram",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện sóc vọng thanh tịnh, gia đạo bình tĩnh.",
+  "vi": "Cầu mùng một ngày rằm thanh tịnh, gia đạo bình yên."
+ },
+ {
+  "han": "願風調雨順，五穀豐登。",
+  "id": "thong-dung-mua-thuan-gio-hoa",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện phong điều vũ thuận, ngũ cốc phong đăng.",
+  "vi": "Cầu mưa thuận gió hòa, mùa màng tươi tốt."
+ },
+ {
+  "han": "願國泰民安，天下太平。",
+  "id": "thong-dung-quoc-thai-dan-an",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện quốc thái dân an, thiên hạ thái bình.",
+  "vi": "Cầu quốc thái dân an, thiên hạ thái bình."
+ },
+ {
+  "han": "願心安智明，道德精進。",
+  "id": "thong-dung-tam-an-tri-sang",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện tâm an trí minh, đạo đức tinh tiến.",
+  "vi": "Cầu tâm an trí sáng, đạo đức tinh tấn."
+ },
+ {
+  "han": "願多行善事，積德於子孫。",
+  "id": "thong-dung-lam-viec-thien",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện đa hành thiện sự, tích đức ư tử tôn.",
+  "vi": "Cầu làm nhiều việc thiện, tích đức cho con cháu."
+ },
+ {
+  "han": "願身體康健，長壽安樂。",
+  "id": "thong-dung-suc-khoe-truong-tho",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện thân thể khang kiện, trường thọ an lạc.",
+  "vi": "Cầu sức khỏe dồi dào, trường thọ an vui."
+ },
+ {
+  "han": "願家庭幸福，夫妻和順。",
+  "id": "thong-dung-gia-dinh-hanh-phuc",
+  "nhom": "Nguyện vọng thông dụng khác",
+  "phien_am": "Nguyện gia đình hạnh phúc, phu thê hòa thuận.",
+  "vi": "Cầu gia đình hạnh phúc, vợ chồng hòa thuận."
  }
 ]
