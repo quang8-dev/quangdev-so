@@ -84,7 +84,7 @@ Mục **Quản trị thư viện mẫu** ở cuối trang:
 
 Mục **Khu quản trị** ở cuối trang, mở bằng mật khẩu admin. Tại đây Phùng: quản lý khách hàng, tạo key (chuỗi + file bản quyền + mã QR), thu hồi key, chuyển key sang máy mới một lần, xuất danh sách thu hồi ký số, đóng gói cập nhật mẫu ký số, cài đặt giá/liên hệ mua bản quyền/URL cập nhật. **Trình sửa mẫu cũng cần đăng nhập quản trị** kể từ v0.3.
 
-> **Mật khẩu admin DEV tạm của bản v0.4: `quangdev-so-dev-2026`**
+> **Mật khẩu quản trị mặc định của bản thử: `QuangDev-Dev-2026`** (quy ước chung cho mọi app của Phùng: `QuangDev-Dev-<năm viết phần mềm>`; từ v0.4.4 mật khẩu cũ `quangdev-so-dev-2026` không dùng được nữa, cặp khóa ký DEV giữ nguyên nên key đã cấp vẫn dùng được)
 >
 > ⚠️ Đây là mật khẩu tạm của cặp khóa DEV. **Trước khi bán hoặc phát hành chính thức, bắt buộc tạo cặp khóa chính thức bằng mật khẩu thật của Phùng rồi build lại phần mềm** (xem mục “Đổi khóa trước khi bán” dưới đây). Ai biết mật khẩu DEV đều tạo được key cho bản DEV này, nên không bán/phát hành rộng rãi bản DEV này. Key và gói cập nhật ký bằng khóa DEV sẽ hết hiệu lực sau khi đổi khóa — đổi khóa trước lần bán đầu tiên.
 

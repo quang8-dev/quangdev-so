@@ -118,7 +118,7 @@ func TestRequireWriteLockedButHistoryAllowed(t *testing.T) {
 
 func TestRevocationSignVerifyApply(t *testing.T) {
 	// Dùng cặp khóa DEV nhúng trong exe để applyRevocation xác minh được.
-	priv, label, err := unlockAdminKey("quangdev-so-dev-2026")
+	priv, label, err := unlockAdminKey("QuangDev-Dev-2026")
 	if err != nil {
 		t.Fatalf("mở khóa DEV bằng mật khẩu tạm thất bại: %v", err)
 	}
@@ -127,6 +127,9 @@ func TestRevocationSignVerifyApply(t *testing.T) {
 	}
 	if _, _, err := unlockAdminKey("sai-mat-khau"); err == nil {
 		t.Fatal("mật khẩu admin sai vẫn mở được khóa")
+	}
+	if _, _, err := unlockAdminKey("quangdev-so-dev-2026"); err == nil {
+		t.Fatal("mật khẩu DEV cũ vẫn mở được khóa sau khi đổi sang QuangDev-Dev-2026")
 	}
 	sr, err := SignRevocation(priv, RevocationList{
 		Version: 1, Product: "quangdev-so", IssuedAt: 2000,
@@ -172,7 +175,7 @@ func sampleUpdateTemplate(id, ten string) Template {
 }
 
 func TestLibraryUpdateSignApplyRollback(t *testing.T) {
-	priv, _, err := unlockAdminKey("quangdev-so-dev-2026")
+	priv, _, err := unlockAdminKey("QuangDev-Dev-2026")
 	if err != nil {
 		t.Fatal(err)
 	}
