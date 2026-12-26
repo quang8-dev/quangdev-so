@@ -114,8 +114,8 @@ func TestRenderMissingAndWaitingTemplate(t *testing.T) {
 	if len(resp.Missing) == 0 {
 		t.Fatal("expected missing required fields")
 	}
-	if len(templates) != 20 {
-		t.Fatalf("expected 20 tier-1 templates, got %d", len(templates))
+	if len(templates) != 99 {
+		t.Fatalf("expected 99 templates, got %d", len(templates))
 	}
 	usable, waiting := 0, 0
 	for _, tpl := range templates {
@@ -128,8 +128,8 @@ func TestRenderMissingAndWaitingTemplate(t *testing.T) {
 			t.Fatalf("template %s missing source", tpl.ID)
 		}
 	}
-	if usable != 20 || waiting != 0 {
-		t.Fatalf("usable=%d waiting=%d, muốn cả 20 mẫu dùng được", usable, waiting)
+	if usable != 99 || waiting != 0 {
+		t.Fatalf("usable=%d waiting=%d, muốn cả 99 mẫu dùng được", usable, waiting)
 	}
 }
 

@@ -1,5 +1,7 @@
-# QuangDev Sớ v0.4.5 — đủ 20 mẫu sớ, Gemini AI, sách văn khấn cá nhân hoá, điểm tâm linh
+# QuangDev Sớ v0.5.0 — đủ 99 mẫu sớ, Gemini AI, sách văn khấn cá nhân hoá, điểm tâm linh
 
+> **v0.5.0 mở rộng thư viện lên 99 mẫu**: 20 mẫu tầng 1 + **61 mẫu tầng 2** (cầu an đầu năm, sám hối, phóng sinh, quy y, an vị Phật, khai quang, Phật đản, Vu Lan, thanh minh tảo mộ, sang cát, nhập mộ, tang lễ đủ các tuần, cưới hỏi đủ các lễ, nhà cửa, làm ăn, sức khỏe/thi cử, Tết/rằm trong năm, chúng sinh, đền phủ…) + **18 mẫu tầng 3** chuyên sâu (hộ trì Tam bảo, khoa cúng cổ bản khung, giỗ tổ, khánh thành nhà thờ họ, cải táng, trình đồng mở phủ, văn chầu Tứ phủ…). Lọc theo nhóm sự kiện và tầng 1/2/3, tìm không dấu. Mẫu tầng 3 là **bản khung thông dụng**, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng.
+>
 > **v0.4.5 bổ sung nội dung cho 17 mẫu sớ còn trống** (cầu siêu, giỗ, tạ mộ, an vị bát hương, cầu tự, cúng 49 ngày, thành hôn, động thổ, nhập trạch, Thổ công — Táo quân, khai trương, Thần tài, cúng xe mới, dâng sao giải hạn, giao thừa, tất niên, cúng chúng sinh): cả **20/20 mẫu tầng 1 viết sớ được**, mỗi mẫu 7 đoạn song ngữ Hán tự + phiên âm + nghĩa, ghi nguồn tham khảo (Pháp Sự Khoa Nghi, Nghi Lễ Hàng Ngày — Thư Viện Hoa Sen, văn khấn cổ truyền đối chiếu trên web). Tất cả vẫn là **bản nháp — chờ duyệt**, cần thầy/người có chuyên môn duyệt trước khi dùng chính thức.
 >
 > **v0.4.4 tích hợp Google Gemini:** nhà cung cấp AI mặc định là **Gemini** — chỉ cần dán Gemini API key của bạn (lấy miễn phí tại Google AI Studio), chọn model (mặc định `gemini-2.5-flash`), bấm **Kiểm tra kết nối** / **Tải danh sách model**. Vẫn giữ lựa chọn dịch vụ tương thích OpenAI cũ, cấu hình cũ không mất. Phần mềm không nhúng sẵn API key của bất kỳ ai.
@@ -19,7 +21,7 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 1. **Giải nén file zip ra thư mục thật trước** (ví dụ Desktop hoặc ổ D:), rồi mới bấm đúp `QuangDevSo.exe` trong thư mục đã giải nén. **Không chạy trực tiếp exe bên trong file nén** (WinRAR/zip chưa giải nén) — thư mục tạm của trình giải nén bị xóa bất cứ lúc nào, dữ liệu dễ mất. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
    - Nếu Windows SmartScreen cảnh báo (phần mềm chưa ký số): bấm **More info → Run anyway**.
    - **Bấm exe mà không thấy gì:** mở trình duyệt gõ tay `http://127.0.0.1:8791`. Nếu giao diện hiện ra là bản cũ còn chạy nền — mở Task Manager (Ctrl+Shift+Esc), đóng `QuangDevSo.exe` cũ (End task) rồi chạy lại bản mới. Số phiên bản hiện ở đầu giao diện để phân biệt bản cũ/mới.
-2. **Bước 1:** chọn mẫu sớ. Cả 20 mẫu tầng 1 đều viết được ở trạng thái “nháp — chờ duyệt” (dùng thử trọn vẹn, cần duyệt trước khi dùng chính thức); mẫu “tự tạo” là mẫu của riêng bạn.
+2. **Bước 1:** chọn mẫu sớ (lọc theo nhóm sự kiện, tầng 1/2/3, tìm không dấu). Cả 99 mẫu đều viết được ở trạng thái “nháp — chờ duyệt” (dùng thử trọn vẹn, cần duyệt trước khi dùng chính thức); mẫu “tự tạo” là mẫu của riêng bạn.
 3. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
 4. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
 5. Bấm **In / Xuất PDF** (xuất PDF bằng cách chọn “Save as PDF” trong hộp thoại in) hoặc **Xuất Word (.docx)** để mở/sửa tiếp bằng Microsoft Word hay LibreOffice, đúng chế độ và khổ giấy đang chọn.
@@ -69,10 +71,10 @@ Mục **Quản trị thư viện mẫu** ở cuối trang:
 - Nguyện vọng: câu mẫu song ngữ định sẵn; phần nhập tự do chỉ hiện ở lớp tiếng Việt, lớp Hán đánh dấu “chờ bổ sung bản Hán” — phần mềm **không dịch máy văn sớ cổ**.
 - Âm/chữ chưa có trong từ điển được **tô đỏ và liệt kê** trong bản xem trước; phần mềm tuyệt đối không đoán chữ.
 
-## Trạng thái mẫu trong v0.4.5
+## Trạng thái mẫu trong v0.5.0
 
-- Thư viện nạp đủ **20 mẫu tầng 1** theo danh mục.
-- **Cả 20 mẫu tầng 1 dùng được trọn vẹn** (bản nháp — chờ duyệt): 3 mẫu đầu (cầu an, cúng gia tiên, rằm — mùng một) và 17 mẫu bổ sung ở v0.4.5 (cầu siêu, giỗ, tạ mộ, an vị bát hương, cầu tự, cúng 49 ngày, thành hôn, động thổ, nhập trạch, Thổ công — Táo quân, khai trương, Thần tài, cúng xe mới, dâng sao giải hạn, giao thừa, tất niên, cúng chúng sinh). Cấu trúc/xưng hô tham khảo *Pháp Sự Khoa Nghi* (HT. Thích Huyền Quang), *Nghi Lễ Hàng Ngày* (Thư Viện Hoa Sen) và văn khấn cổ truyền đối chiếu trên web; nguồn từng mẫu ghi ngay trong phần mềm. **Chưa phải văn sớ chính thức** — cần Phùng/thầy duyệt nội dung trước khi dùng thật. Bạn vẫn sửa được từng mẫu bằng trình sửa mẫu (lưu thành bản sao riêng).
+- Thư viện nạp đủ **99 mẫu** theo danh mục: **20 tầng 1 + 61 tầng 2 + 18 tầng 3**, 10 nhóm sự kiện (Phật giáo 12, Gia tiên — dòng họ 13, Tang lễ 12, Cưới hỏi 8, Nhà cửa — đất đai 12, Làm ăn — kinh doanh 10, Sức khỏe — bình an 9, Lễ Tết — rằm/mùng một 10, Chúng sinh — cô hồn 6, Đền phủ — Thánh Mẫu — Thành hoàng 7).
+- **Cả 99 mẫu dùng được trọn vẹn** (bản nháp — chờ duyệt): 3 mẫu đầu (cầu an, cúng gia tiên, rằm — mùng một) và 17 mẫu bổ sung ở v0.4.5 (cầu siêu, giỗ, tạ mộ, an vị bát hương, cầu tự, cúng 49 ngày, thành hôn, động thổ, nhập trạch, Thổ công — Táo quân, khai trương, Thần tài, cúng xe mới, dâng sao giải hạn, giao thừa, tất niên, cúng chúng sinh). Cấu trúc/xưng hô tham khảo *Pháp Sự Khoa Nghi* (HT. Thích Huyền Quang), *Nghi Lễ Hàng Ngày* (Thư Viện Hoa Sen) và văn khấn cổ truyền đối chiếu trên web; nguồn từng mẫu ghi ngay trong phần mềm. **Chưa phải văn sớ chính thức** — cần Phùng/thầy duyệt nội dung trước khi dùng thật. Bạn vẫn sửa được từng mẫu bằng trình sửa mẫu (lưu thành bản sao riêng).
 
 ## Bản quyền (mới ở v0.3)
 
@@ -112,4 +114,4 @@ Lệnh này ghi đè `assets/public_key.txt` (khóa công khai ghim trong exe) v
 - Phông Hán rút gọn (Noto Serif CJK TC, giấy phép SIL OFL) đã nhúng sẵn trong exe cho các chữ đang dùng trong mẫu/từ điển; chữ hiếm ngoài bộ rút gọn (tên riêng đặc biệt, mẫu tự thêm) sẽ dùng phông Hán sẵn trên máy (Microsoft JhengHei trên Windows).
 - In giấy vàng chữ dọc và khổ giấy tùy chỉnh qua hộp thoại in của trình duyệt; chưa kiểm chứng trên máy in/giấy vàng thật. File Word đã kiểm chứng mở được bằng LibreOffice; chưa kiểm chứng trên Microsoft Word thật.
 - Bản v0.4 vẫn dùng cặp khóa DEV + mật khẩu admin tạm (ở trên): phải đổi khóa chính thức trước khi bán. Chưa có máy chủ cập nhật/thu hồi thật — client, định dạng gói ký số và nhập file offline đã sẵn sàng, chờ Phùng chốt máy chủ và dán URL vào cài đặt.
-- Cả 20 mẫu tầng 1 đều là nháp chờ duyệt kèm nguồn tham khảo; cập nhật mẫu online chỉ phát hành mẫu đã duyệt.
+- Cả 99 mẫu đều là nháp chờ duyệt kèm nguồn tham khảo; cập nhật mẫu online chỉ phát hành mẫu đã duyệt.

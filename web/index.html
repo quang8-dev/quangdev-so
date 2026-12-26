@@ -58,13 +58,15 @@ button:disabled{background:#b9a888;cursor:not-allowed}
 .paperRow>div{min-width:150px}
 #preview{margin-left:auto;margin-right:auto}
 </style></head><body>
-<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.4.5 — đủ 20 mẫu sớ, Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="quitBtn" onclick="quitApp()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
+<header><img src="/logo.png" alt="Logo chùa cổ QuangDev Sớ"><div><h1>QuangDev Sớ</h1><p>Nhập tiếng Việt — phần mềm chuyển sang song ngữ Hán–Việt · bản v0.5.0 — đủ 99 mẫu sớ (20 tầng 1 + 61 tầng 2 + 18 tầng 3), Gemini AI, sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh</p></div><button id="quitBtn" onclick="quitApp()" style="margin-left:auto;background:#fff;color:var(--red);border:2px solid var(--gold);font-weight:700;white-space:nowrap">Thoát phần mềm</button></header>
 <main>
 <section id="step1"><h2>Bước 1 — Chọn mẫu sớ</h2>
 <div class="row"><input id="search" placeholder="Tìm mẫu (gõ không dấu cũng được)…" style="flex:2">
-<select id="groupFilter" style="flex:1"><option value="">Tất cả nhóm sự kiện</option></select></div>
+<select id="groupFilter" style="flex:1"><option value="">Tất cả nhóm sự kiện</option></select>
+<select id="tierFilter" style="flex:1"><option value="">Tất cả các tầng</option><option value="1">Tầng 1 — bộ lõi (20 mẫu)</option><option value="2">Tầng 2 — mở rộng (61 mẫu)</option><option value="3">Tầng 3 — chuyên sâu (18 mẫu)</option></select></div>
+<p class="small" id="tplCount"></p>
 <div class="grid" id="templates"></div>
-<p class="small">Cả 20 mẫu tầng 1 đều viết sớ được ở trạng thái “nháp — chờ duyệt” kèm nguồn tham khảo; cần Phùng/thầy duyệt nội dung trước khi dùng chính thức.</p>
+<p class="small">Cả 99 mẫu (20 tầng 1 + 61 tầng 2 + 18 tầng 3) đều viết sớ được ở trạng thái “nháp — chờ duyệt” kèm nguồn tham khảo; mẫu tầng 3 là bản khung thông dụng, cần thầy/chùa/đền địa phương duyệt và chỉnh theo truyền thống nơi dùng.</p>
 </section>
 
 <section id="step2" style="display:none"><h2>Bước 2 — Nhập thông tin bằng tiếng Việt</h2>
@@ -362,7 +364,7 @@ async function load(){
  groups.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;$('groupFilter').appendChild(o)});
  $('wishes').innerHTML=W.map(w=>`<label class="chk"><input type="checkbox" class="wish" value="${w.id}"><span>${w.vi}<br><span class="small">${w.han}</span></span></label>`).join('');
  drawTemplates();drawStore();
- $('search').oninput=drawTemplates;$('groupFilter').onchange=drawTemplates;
+ $('search').oninput=drawTemplates;$('groupFilter').onchange=drawTemplates;$('tierFilter').onchange=drawTemplates;
  document.querySelectorAll('#modeBtns button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeBtns button').forEach(x=>x.classList.toggle('on',x===b));drawPreview()});
  $('showPhien').onchange=drawPreview;$('yellow').onchange=drawPreview;$('wishFree').oninput=refresh;
  $('importFile').onchange=importBackup;
@@ -374,10 +376,12 @@ async function load(){
 }
 function statusLabel(t){const m={'cho-noi-dung-chuan':['Chờ nội dung chuẩn','wait'],'nhap-cho-duyet':['Nháp — chờ duyệt','draft'],'nhap':['Nháp','draft'],'da-duyet':['Đã duyệt',''],'chinh-thuc':['Chính thức','']};return m[t.trang_thai]||[t.trang_thai,'']}
 function drawTemplates(){
- const q=norm($('search').value),g=$('groupFilter').value;
- $('templates').innerHTML=T.filter(t=>(!g||t.nhom===g)&&(!q||norm(t.ten+' '+t.su_kien+' '+t.nhom).includes(q))).map(t=>{
+ const q=norm($('search').value),g=$('groupFilter').value,tier=$('tierFilter').value;
+ const list=T.filter(t=>(!g||t.nhom===g)&&(!tier||String(t.tang||1)===tier)&&(!q||norm(t.ten+' '+t.su_kien+' '+t.nhom).includes(q)));
+ $('tplCount').textContent='Đang hiển thị '+list.length+' / '+T.length+' mẫu (20 tầng 1 · 61 tầng 2 · 18 tầng 3).';
+ $('templates').innerHTML=list.map(t=>{
   const[lb,cls]=statusLabel(t);
-  return `<div class="card" onclick="pick('${t.id}')"><b>${t.ten}</b><br><span class="small">${t.su_kien}</span><br><span class="badge">${t.nhom}</span><span class="badge ${cls}">${lb}</span>${t.tu_tao?'<span class="badge">Tự tạo</span>':''}</div>`}).join('')||'<p>Không tìm thấy mẫu.</p>';
+  return `<div class="card" onclick="pick('${t.id}')"><b>${t.ten}</b><br><span class="small">${t.su_kien}</span><br><span class="badge">${t.nhom}</span><span class="badge">Tầng ${t.tang||1}</span><span class="badge ${cls}">${lb}</span>${t.tu_tao?'<span class="badge">Tự tạo</span>':''}</div>`}).join('')||'<p>Không tìm thấy mẫu.</p>';
 }
 function pick(id,fromHist){
  fromHistory=!!fromHist;
