@@ -274,9 +274,9 @@
   "nhom": "Phật giáo",
   "tang": 1,
   "su_kien": "Cầu siêu cho người đã mất",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Sớ cúng Phật kỳ siêu, Thiếp thỉnh linh tuần thất); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Cúng linh và Cầu siêu, Sớ Cầu Siêu) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -343,7 +343,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "祈超疏",
+    "phien_am": "Kỳ siêu sớ",
+    "dich_nghia": "Sớ cầu siêu"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "敬告亡靈{{nguoi_mat}}{{phap_danh}}，{{quan_he}}，逝於{{ngay_mat}}，虔設香花，祈求超度。",
+    "phien_am": "Kính cáo vong linh {{nguoi_mat}} {{phap_danh}}, {{quan_he}}, thệ ư {{ngay_mat}}, kiền thiết hương hoa, kỳ cầu siêu độ.",
+    "dich_nghia": "Kính cáo hương linh {{nguoi_mat}} {{phap_danh}}, là {{quan_he}} của tín chủ, mất ngày {{ngay_mat}}; thành tâm sắm hương hoa, cầu xin siêu độ."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願亡靈仗佛慈力，離苦得樂，往生淨土。",
+    "phien_am": "Phục nguyện vong linh trượng Phật từ lực, ly khổ đắc lạc, vãng sinh Tịnh độ.",
+    "dich_nghia": "Cúi nguyện hương linh nương nhờ từ lực của Phật, lìa khổ được vui, vãng sinh Tịnh Độ."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-gio",
@@ -351,9 +387,9 @@
   "nhom": "Gia tiên — dòng họ",
   "tang": 1,
   "su_kien": "Ngày giỗ người thân",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn gia tiên ngày chính giỗ (cát kỵ), https://thaoduocthanhtruoctinhtue.com/blog/van-khan-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky-bai-cung-gia-tien-ngay-chinh-gio-thuong-nien-cat-ky.html; Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh Tiên linh) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -413,7 +449,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "忌日疏",
+    "phien_am": "Kỵ nhật sớ",
+    "dich_nghia": "Sớ giỗ"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "值{{nguoi_mat}}正忌之日，{{quan_he}}，逝於{{ngay_mat}}，虔設香花供品，敬薦先靈。",
+    "phien_am": "Trực {{nguoi_mat}} chính kỵ chi nhật, {{quan_he}}, thệ ư {{ngay_mat}}, kiền thiết hương hoa cúng phẩm, kính tiến tiên linh.",
+    "dich_nghia": "Nhân ngày chính giỗ của {{nguoi_mat}}, là {{quan_he}} của tín chủ, mất ngày {{ngay_mat}} (âm lịch); thành tâm sắm hương hoa lễ vật, kính dâng tiên linh."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願先靈庇佑，子孫孝順，家道安康。",
+    "phien_am": "Phục nguyện tiên linh tí hựu, tử tôn hiếu thuận, gia đạo an khang.",
+    "dich_nghia": "Cúi nguyện tiên linh che chở, con cháu hiếu thuận, gia đạo an khang."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-ta-mo",
@@ -421,9 +493,9 @@
   "nhom": "Gia tiên — dòng họ",
   "tang": 1,
   "su_kien": "Tạ mộ cuối năm, thanh minh",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Tết Thanh minh, tảo mộ — tạ mộ ngoài mộ, https://soctrangtourism.vn/van-khan-cung-tet-nha/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -476,7 +548,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "謝墓疏",
+    "phien_am": "Tạ mộ sớ",
+    "dich_nghia": "Sớ tạ mộ"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "於{{vi_tri_mo}}，敬告土地神祇與先靈{{nguoi_yen_nghi}}，修葺墳墓，虔陳謝禮。",
+    "phien_am": "Ư {{vi_tri_mo}}, kính cáo Thổ địa thần kỳ dữ tiên linh {{nguoi_yen_nghi}}, tu tập phần mộ, kiền trần tạ lễ.",
+    "dich_nghia": "Tại {{vi_tri_mo}}, kính cáo thần Thổ địa cùng tiên linh {{nguoi_yen_nghi}}; sửa sang phần mộ, thành tâm dâng lễ tạ."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願神祇護持，墳墓安穩，子孫昌盛。",
+    "phien_am": "Phục nguyện thần kỳ hộ trì, phần mộ an ổn, tử tôn xương thịnh.",
+    "dich_nghia": "Cúi nguyện thần linh hộ trì, phần mộ yên ổn, con cháu hưng thịnh."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-an-vi-bat-huong",
@@ -484,9 +592,9 @@
   "nhom": "Gia tiên — dòng họ",
   "tang": 1,
   "su_kien": "Lập/an vị bát hương",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn lập bàn thờ mới, an vị bát hương gia tiên, https://phongthuyphuha.com/blog/van-khan-lap-ban-tho-moi ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -530,9 +638,52 @@
     "kieu": "text",
     "bat_buoc": false,
     "goi_y": ""
+   },
+   {
+    "khoa": "tien_linh",
+    "nhan": "Danh sách tiên linh (nếu ghi riêng)",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "安位香爐疏",
+    "phien_am": "An vị hương lô sớ",
+    "dich_nghia": "Sớ an vị bát hương gia tiên"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "擇吉安位家先香爐{{ngay_gio_an_vi}}，敬請列位先靈{{tien_linh}}歸位受享。",
+    "phien_am": "Trạch cát an vị gia tiên hương lô {{ngay_gio_an_vi}}, kính thỉnh liệt vị tiên linh {{tien_linh}} quy vị thụ hưởng.",
+    "dich_nghia": "Chọn ngày lành an vị bát hương gia tiên {{ngay_gio_an_vi}}, kính thỉnh các vị tiên linh {{tien_linh}} về an vị, thụ hưởng hương khói."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願先靈安位，香火綿長，家門吉慶。",
+    "phien_am": "Phục nguyện tiên linh an vị, hương hỏa miên trường, gia môn cát khánh.",
+    "dich_nghia": "Cúi nguyện tiên linh an vị, hương khói bền lâu, gia môn tốt lành."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-cau-tu",
@@ -540,9 +691,9 @@
   "nhom": "Gia tiên — dòng họ",
   "tang": 1,
   "su_kien": "Cầu con nối dõi",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Văn sớ Cầu an); Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Sớ Cầu An) ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -595,7 +746,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "祈嗣疏",
+    "phien_am": "Kỳ tự sớ",
+    "dich_nghia": "Sớ cầu tự"
+   },
+   {
+    "han": "南無觀世音菩薩",
+    "phien_am": "Nam mô Quán Thế Âm Bồ Tát",
+    "dich_nghia": "Kính lễ đức Quán Thế Âm Bồ Tát."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "夫婦{{vo_chong}}，{{nam_sinh_vo_chong}}，虔誠祈求子嗣，續承宗祧。",
+    "phien_am": "Phu phụ {{vo_chong}}, {{nam_sinh_vo_chong}}, kiền thành kỳ cầu tử tự, tục thừa tông thiêu.",
+    "dich_nghia": "Hai vợ chồng {{vo_chong}} ({{nam_sinh_vo_chong}}), thành tâm cầu xin con cái nối dõi tông đường."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願菩薩垂慈，早賜麟兒，家門有慶。",
+    "phien_am": "Phục nguyện Bồ Tát thùy từ, tảo tứ lân nhi, gia môn hữu khánh.",
+    "dich_nghia": "Cúi nguyện Bồ Tát rủ lòng từ bi, sớm ban con hiền, gia môn có phúc."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-cung-49-ngay",
@@ -603,9 +790,9 @@
   "nhom": "Tang lễ",
   "tang": 1,
   "su_kien": "Cúng thất thứ bảy (49 ngày)",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Thiếp thỉnh linh tuần thất, Điệp cất linh tuần thất); nghi thức cúng 49 ngày siêu độ, https://soctrangtourism.vn/nghi-thuc-cung-49-ngay-sieu-do-cho-than-nhan/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -656,9 +843,59 @@
     "kieu": "text",
     "bat_buoc": false,
     "goi_y": ""
+   },
+   {
+    "khoa": "nguoi_mat",
+    "nhan": "Họ tên người đã khuất",
+    "kieu": "text",
+    "bat_buoc": true,
+    "goi_y": ""
+   },
+   {
+    "khoa": "quan_he",
+    "nhan": "Quan hệ với tín chủ",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "七七疏",
+    "phien_am": "Thất thất sớ",
+    "dich_nghia": "Sớ cúng 49 ngày"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "為亡靈{{nguoi_mat}}{{phap_danh}}，{{quan_he}}，逝於{{ngay_mat}}，值七七之期，虔設齋筵，祈求超度。",
+    "phien_am": "Vi vong linh {{nguoi_mat}} {{phap_danh}}, {{quan_he}}, thệ ư {{ngay_mat}}, trực thất thất chi kỳ, kiền thiết trai diên, kỳ cầu siêu độ.",
+    "dich_nghia": "Vì hương linh {{nguoi_mat}} {{phap_danh}}, là {{quan_he}} của tín chủ, mất ngày {{ngay_mat}}; nhân kỳ cúng thất thứ bảy (49 ngày), thành tâm sắm lễ chay, cầu xin siêu độ."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願亡靈業障消除，神識清淨，早生淨土。",
+    "phien_am": "Phục nguyện vong linh nghiệp chướng tiêu trừ, thần thức thanh tịnh, tảo sinh Tịnh độ.",
+    "dich_nghia": "Cúi nguyện hương linh nghiệp chướng tiêu trừ, thần thức thanh tịnh, sớm sinh về Tịnh Độ."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-thanh-hon",
@@ -666,9 +903,9 @@
   "nhom": "Cưới hỏi",
   "tang": 1,
   "su_kien": "Lễ thành hôn, báo cáo gia tiên",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi Thức Lễ Hằng Thuận); nghi thức lễ Hằng Thuận, https://nguoiphattu.com/phat-phap/nghi-thuc-le-hang-thuan-2093 ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -726,9 +963,59 @@
     "kieu": "text",
     "bat_buoc": false,
     "goi_y": ""
+   },
+   {
+    "khoa": "ho_trai",
+    "nhan": "Họ nhà trai",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
+   },
+   {
+    "khoa": "ho_gai",
+    "nhan": "Họ nhà gái",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "成婚疏",
+    "phien_am": "Thành hôn sớ",
+    "dich_nghia": "Sớ thành hôn"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "新郎{{chu_re}}與新婦{{co_dau}}，{{nam_sinh_hai_nguoi}}，{{ho_trai}}{{ho_gai}}兩姓聯姻，敬告家先。",
+    "phien_am": "Tân lang {{chu_re}} dữ tân phụ {{co_dau}}, {{nam_sinh_hai_nguoi}}, {{ho_trai}} {{ho_gai}} lưỡng tính liên nhân, kính cáo gia tiên.",
+    "dich_nghia": "Chú rể {{chu_re}} cùng cô dâu {{co_dau}} ({{nam_sinh_hai_nguoi}}), hai họ {{ho_trai}} {{ho_gai}} kết duyên, kính cáo gia tiên hai bên."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願百年好合，琴瑟和鳴，家道興隆。",
+    "phien_am": "Phục nguyện bách niên hảo hợp, cầm sắt hòa minh, gia đạo hưng long.",
+    "dich_nghia": "Cúi nguyện trăm năm hạnh phúc, vợ chồng hòa thuận, gia đạo hưng thịnh."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-dong-tho",
@@ -736,9 +1023,9 @@
   "nhom": "Nhà cửa — đất đai",
   "tang": 1,
   "su_kien": "Khởi công xây nhà/công trình",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng động thổ, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -798,7 +1085,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "動土疏",
+    "phien_am": "Động thổ sớ",
+    "dich_nghia": "Sớ động thổ"
+   },
+   {
+    "han": "敬禮皇天后土諸位尊神",
+    "phien_am": "Kính lễ Hoàng Thiên Hậu Thổ chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Hoàng Thiên, Hậu Thổ cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "於{{dia_chi_dat}}擇吉動土{{ngay_gio}}，向{{huong_nha}}建宅，敬告土神，祈求平安。",
+    "phien_am": "Ư {{dia_chi_dat}} trạch cát động thổ {{ngay_gio}}, hướng {{huong_nha}} kiến trạch, kính cáo Thổ thần, kỳ cầu bình an.",
+    "dich_nghia": "Tại {{dia_chi_dat}}, chọn ngày lành động thổ {{ngay_gio}}, xây nhà hướng {{huong_nha}}; kính cáo thần Thổ địa, cầu xin bình an."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願工程順利，匠人平安，宅舍堅固。",
+    "phien_am": "Phục nguyện công trình thuận lợi, tượng nhân bình an, trạch xá kiên cố.",
+    "dich_nghia": "Cúi nguyện công trình thuận lợi, thợ thuyền bình an, nhà cửa vững bền."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-nhap-trach",
@@ -806,9 +1129,9 @@
   "nhom": "Nhà cửa — đất đai",
   "tang": 1,
   "su_kien": "Về nhà mới",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn nhập trạch về nhà mới, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -859,9 +1182,52 @@
     "kieu": "text",
     "bat_buoc": false,
     "goi_y": ""
+   },
+   {
+    "khoa": "dia_chi_nha_moi",
+    "nhan": "Địa chỉ nhà mới",
+    "kieu": "text",
+    "bat_buoc": false,
+    "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "入宅疏",
+    "phien_am": "Nhập trạch sớ",
+    "dich_nghia": "Sớ nhập trạch"
+   },
+   {
+    "han": "敬禮皇天后土諸位尊神",
+    "phien_am": "Kính lễ Hoàng Thiên Hậu Thổ chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Hoàng Thiên, Hậu Thổ cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "擇吉入宅{{ngay_gio}}，新居{{dia_chi_nha_moi}}，家人{{thanh_vien}}，敬告神靈家先，安居樂業。",
+    "phien_am": "Trạch cát nhập trạch {{ngay_gio}}, tân cư {{dia_chi_nha_moi}}, gia nhân {{thanh_vien}}, kính cáo thần linh gia tiên, an cư lạc nghiệp.",
+    "dich_nghia": "Chọn ngày lành về nhà mới {{ngay_gio}}, nhà mới tại {{dia_chi_nha_moi}}, các thành viên {{thanh_vien}}; kính cáo thần linh cùng gia tiên, xin được an cư lạc nghiệp."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願家宅安寧，福祿雙全，子孫康健。",
+    "phien_am": "Phục nguyện gia trạch an ninh, phúc lộc song toàn, tử tôn khang kiện.",
+    "dich_nghia": "Cúi nguyện nhà cửa yên ổn, phúc lộc đủ đầy, con cháu khỏe mạnh."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-tho-cong-tao-quan",
@@ -869,9 +1235,9 @@
   "nhom": "Nhà cửa — đất đai",
   "tang": 1,
   "su_kien": "Cúng thần linh trong nhà",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn thần linh, Thổ công — Táo quân, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -910,7 +1276,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "土公灶君疏",
+    "phien_am": "Thổ công Táo quân sớ",
+    "dich_nghia": "Sớ cúng Thổ công — Táo quân"
+   },
+   {
+    "han": "敬禮東廚司命灶府神君",
+    "phien_am": "Kính lễ Đông trù Tư mệnh Táo phủ Thần quân",
+    "dich_nghia": "Kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "虔設香花，敬告本家土公灶君，護持家宅，消災納福。",
+    "phien_am": "Kiền thiết hương hoa, kính cáo bản gia Thổ công Táo quân, hộ trì gia trạch, tiêu tai nạp phúc.",
+    "dich_nghia": "Thành tâm sắm hương hoa, kính cáo Thổ công, Táo quân bản gia, xin che chở nhà cửa, tiêu tai đón phúc."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願灶君庇佑，家門安泰，飲食豐足。",
+    "phien_am": "Phục nguyện Táo quân tí hựu, gia môn an thái, ẩm thực phong túc.",
+    "dich_nghia": "Cúi nguyện Táo quân che chở, gia môn yên ổn, ăn uống đủ đầy."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-khai-truong",
@@ -918,9 +1320,9 @@
   "nhom": "Làm ăn — kinh doanh",
   "tang": 1,
   "su_kien": "Khai trương cửa hàng, công ty",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng khai trương, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -980,7 +1382,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "開張疏",
+    "phien_am": "Khai trương sớ",
+    "dich_nghia": "Sớ khai trương"
+   },
+   {
+    "han": "敬禮皇天后土、五方財神諸位尊神",
+    "phien_am": "Kính lễ Hoàng Thiên Hậu Thổ, Ngũ phương Tài thần chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Hoàng Thiên, Hậu Thổ, Ngũ phương Tài thần cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "開張{{ten_co_so}}，經營{{nganh_nghe}}，於{{dia_chi_kd}}，虔陳禮物，祈求興隆。",
+    "phien_am": "Khai trương {{ten_co_so}}, kinh doanh {{nganh_nghe}}, ư {{dia_chi_kd}}, kiền trần lễ vật, kỳ cầu hưng long.",
+    "dich_nghia": "Khai trương {{ten_co_so}}, kinh doanh {{nganh_nghe}} tại {{dia_chi_kd}}; thành tâm dâng lễ vật, cầu xin làm ăn hưng thịnh."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願財源廣進，客似雲來，事業順利。",
+    "phien_am": "Phục nguyện tài nguyên quảng tiến, khách tự vân lai, sự nghiệp thuận lợi.",
+    "dich_nghia": "Cúi nguyện tài lộc dồi dào, khách đến đông vui, công việc thuận lợi."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-than-tai",
@@ -988,9 +1426,9 @@
   "nhom": "Làm ăn — kinh doanh",
   "tang": 1,
   "su_kien": "Cúng Thần tài định kỳ/ngày vía",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn Thần Tài — Thổ Địa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1036,7 +1474,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "財神疏",
+    "phien_am": "Tài thần sớ",
+    "dich_nghia": "Sớ cúng Thần tài"
+   },
+   {
+    "han": "敬禮五方五土財神諸位尊神",
+    "phien_am": "Kính lễ Ngũ phương Ngũ thổ Tài thần chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Ngũ phương, Ngũ thổ, Tài thần cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "於{{ten_co_so}}虔設香花，敬奉財神，祈求財祿亨通。",
+    "phien_am": "Ư {{ten_co_so}} kiền thiết hương hoa, kính phụng Tài thần, kỳ cầu tài lộc hanh thông.",
+    "dich_nghia": "Tại {{ten_co_so}}, thành tâm sắm hương hoa kính thờ Thần Tài, cầu xin tài lộc hanh thông."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願財神庇佑，生意興隆，福祿綿長。",
+    "phien_am": "Phục nguyện Tài thần tí hựu, sinh ý hưng long, phúc lộc miên trường.",
+    "dich_nghia": "Cúi nguyện Thần Tài che chở, buôn bán hưng thịnh, phúc lộc bền lâu."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-cung-xe-moi",
@@ -1044,9 +1518,9 @@
   "nhom": "Làm ăn — kinh doanh",
   "tang": 1,
   "su_kien": "Mua xe mới, cầu bình an đi đường",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo tục cúng xe mới trong đời sống hiện đại, văn khấn lưu hành rộng rãi đối chiếu https://ngayle.vn/van-khan/cung-xe-moi/; https://lichdo.vn/van-khan/cung-xe/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1099,7 +1573,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "新車疏",
+    "phien_am": "Tân xa sớ",
+    "dich_nghia": "Sớ cúng xe mới"
+   },
+   {
+    "han": "敬禮皇天后土諸位尊神",
+    "phien_am": "Kính lễ Hoàng Thiên Hậu Thổ chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Hoàng Thiên, Hậu Thổ cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "新購{{loai_xe}}，車牌{{bien_so}}，虔陳禮物，祈求行路平安。",
+    "phien_am": "Tân cấu {{loai_xe}}, xa bài {{bien_so}}, kiền trần lễ vật, kỳ cầu hành lộ bình an.",
+    "dich_nghia": "Mới sắm {{loai_xe}}, biển số {{bien_so}}; thành tâm dâng lễ vật, cầu xin đi đường bình an."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願出入平安，駕駛穩健，去來吉祥。",
+    "phien_am": "Phục nguyện xuất nhập bình an, giá sử ổn kiện, khứ lai cát tường.",
+    "dich_nghia": "Cúi nguyện ra vào bình an, lái xe vững vàng, đi đến nơi về đến chốn."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-dang-sao-giai-han",
@@ -1107,9 +1617,9 @@
   "nhom": "Sức khỏe — bình an",
   "tang": 1,
   "su_kien": "Dâng sao đầu năm",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn dâng sao giải hạn đầu năm, http://nenbo.vn/van-khan-dang-sao/; https://hoatieu.vn/tai-lieu/bai-cung-dang-sao-giai-han-204567 ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1162,7 +1672,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "禳星疏",
+    "phien_am": "Nhương tinh sớ",
+    "dich_nghia": "Sớ dâng sao giải hạn"
+   },
+   {
+    "han": "敬禮九曜星君諸位尊神",
+    "phien_am": "Kính lễ Cửu Diệu Tinh quân chư vị Tôn thần",
+    "dich_nghia": "Kính lạy Cửu Diệu Tinh quân cùng chư vị Tôn thần."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "本命{{sao}}照臨，{{danh_sach_nguoi}}，虔設燈燭香花，祈求解厄消災。",
+    "phien_am": "Bản mệnh {{sao}} chiếu lâm, {{danh_sach_nguoi}}, kiền thiết đăng chúc hương hoa, kỳ cầu giải ách tiêu tai.",
+    "dich_nghia": "Sao {{sao}} chiếu mệnh, người dâng sao gồm {{danh_sach_nguoi}}; thành tâm sắm đèn nến hương hoa, cầu xin hóa giải vận hạn, tiêu trừ tai ách."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願星君庇佑，災厄消除，福壽康寧。",
+    "phien_am": "Phục nguyện Tinh quân tí hựu, tai ách tiêu trừ, phúc thọ khang ninh.",
+    "dich_nghia": "Cúi nguyện Tinh quân che chở, tai ách tiêu trừ, phúc thọ an khang."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-giao-thua",
@@ -1170,9 +1716,9 @@
   "nhom": "Lễ Tết — rằm, mùng một",
   "tang": 1,
   "su_kien": "Đêm giao thừa",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Pháp Sự Khoa Nghi (HT. Thích Huyền Quang soạn dịch), https://hoangphap.org/wp-content/uploads/2021/06/Phap-su-khoa-nghi-HP.pdf (Nghi cúng lễ Giao Thừa); văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng giao thừa, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/ ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1211,7 +1757,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "辭舊迎新疏",
+    "phien_am": "Từ cựu nghênh tân sớ",
+    "dich_nghia": "Sớ cúng giao thừa"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "值除夕之夜，辭舊迎新，敬告天地神靈與家先，祈求新年吉慶。",
+    "phien_am": "Trực Trừ tịch chi dạ, từ cựu nghênh tân, kính cáo thiên địa thần linh dữ gia tiên, kỳ cầu tân niên cát khánh.",
+    "dich_nghia": "Nhân đêm giao thừa, tiễn năm cũ đón năm mới, kính cáo trời đất, thần linh cùng gia tiên, cầu xin năm mới tốt lành."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願新春吉祥，家門安泰，萬事如意。",
+    "phien_am": "Phục nguyện tân xuân cát tường, gia môn an thái, vạn sự như ý.",
+    "dich_nghia": "Cúi nguyện xuân mới tốt lành, gia môn yên ổn, vạn sự như ý."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-tat-nien",
@@ -1219,9 +1801,9 @@
   "nhom": "Lễ Tết — rằm, mùng một",
   "tang": 1,
   "su_kien": "Lễ tất niên cuối năm gia đình",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo văn khấn cổ truyền lưu hành rộng rãi, đối chiếu bản đăng trên web: văn khấn cúng tất niên, https://izumi.edu.vn/blog-2/cac-bai-van-khan-hay-vi-cb/; https://www.phongthuynhantam.vn/blog/tong-hop-cac-mau-van-khan-cung-chuan-truyen-thong ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1260,7 +1842,43 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "年終謝禮疏",
+    "phien_am": "Niên chung tạ lễ sớ",
+    "dich_nghia": "Sớ cúng tất niên"
+   },
+   {
+    "han": "南無阿彌陀佛",
+    "phien_am": "Nam mô A Di Đà Phật",
+    "dich_nghia": "Kính lễ đức Phật A Di Đà."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "歲末年終，虔設香花供品，謝答神靈家先一年庇佑。",
+    "phien_am": "Tuế mạt niên chung, kiền thiết hương hoa cúng phẩm, tạ đáp thần linh gia tiên nhất niên tí hựu.",
+    "dich_nghia": "Cuối năm, thành tâm sắm hương hoa lễ vật, tạ ơn thần linh cùng gia tiên đã che chở suốt một năm."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願來年平安，家道興隆，福祿綿長。",
+    "phien_am": "Phục nguyện lai niên bình an, gia đạo hưng long, phúc lộc miên trường.",
+    "dich_nghia": "Cúi nguyện năm tới bình an, gia đạo hưng thịnh, phúc lộc bền lâu."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  },
  {
   "id": "so-cung-chung-sinh",
@@ -1268,9 +1886,9 @@
   "nhom": "Chúng sinh — cô hồn",
   "tang": 1,
   "su_kien": "Cúng chúng sinh ngoài trời",
-  "phien_ban": "0.0.0",
-  "trang_thai": "cho-noi-dung-chuan",
-  "nguon": "Chưa có nội dung chuẩn — chờ mẫu chuẩn/nguồn khoa nghi và người duyệt",
+  "phien_ban": "0.4.5-nhap",
+  "trang_thai": "nhap-cho-duyet",
+  "nguon": "Cấu trúc và xưng hô tham khảo Nghi Lễ Hàng Ngày (Thích Nữ Giới Hương biên soạn), Thư Viện Hoa Sen, https://thuvienhoasen.org/p74a35304/nghi-le-hang-ngay (Nghi thỉnh 12 Loại Cô Hồn); nghi thức Mông Sơn thí thực, https://www.thuvienphatphapdieuan.org/nghi-le/mong-son-thi-thuc ; nội dung là BẢN NHÁP chờ Phùng/thầy duyệt trước khi dùng chính thức, chưa phải văn sớ chính thức",
   "nguoi_duyet": "Chưa duyệt",
   "truong": [
    {
@@ -1316,6 +1934,42 @@
     "goi_y": ""
    }
   ],
-  "doan": []
+  "doan": [
+   {
+    "han": "眾生疏",
+    "phien_am": "Chúng sinh sớ",
+    "dich_nghia": "Sớ cúng chúng sinh"
+   },
+   {
+    "han": "南無大願地藏王菩薩",
+    "phien_am": "Nam mô Đại nguyện Địa Tạng Vương Bồ Tát",
+    "dich_nghia": "Kính lễ đức Đại nguyện Địa Tạng Vương Bồ Tát."
+   },
+   {
+    "han": "今有信主{{ho_ten}}，生於{{nam_sinh}}年，{{tuoi}}歲，居於{{dia_chi}}。",
+    "phien_am": "Kim hữu tín chủ {{ho_ten}}, sinh ư {{nam_sinh}} niên, {{tuoi}} tuế, cư ư {{dia_chi}}.",
+    "dich_nghia": "Nay có tín chủ {{ho_ten}}, sinh năm {{nam_sinh}}, {{tuoi}} tuổi, ngụ tại {{dia_chi}}."
+   },
+   {
+    "han": "於{{dia_diem}}設壇施食，普濟孤魂眾生，願皆得食，離苦超生。",
+    "phien_am": "Ư {{dia_diem}} thiết đàn thí thực, phổ tế cô hồn chúng sinh, nguyện giai đắc thực, ly khổ siêu sinh.",
+    "dich_nghia": "Tại {{dia_diem}}, lập đàn thí thực, cứu giúp cô hồn chúng sinh, nguyện đều được no đủ, lìa khổ siêu sinh."
+   },
+   {
+    "han": "{{nguyen_vong}}",
+    "phien_am": "{{nguyen_vong}}",
+    "dich_nghia": "{{nguyen_vong}}"
+   },
+   {
+    "han": "伏願眾生仗佛慈力，業障消除，同生淨土。",
+    "phien_am": "Phục nguyện chúng sinh trượng Phật từ lực, nghiệp chướng tiêu trừ, đồng sinh Tịnh độ.",
+    "dich_nghia": "Cúi nguyện chúng sinh nương nhờ từ lực của Phật, nghiệp chướng tiêu trừ, cùng sinh về Tịnh Độ."
+   },
+   {
+    "han": "謹疏。{{ngay_am}}",
+    "phien_am": "Cẩn sớ. {{ngay_am}}",
+    "dich_nghia": "Kính cẩn dâng sớ. {{ngay_am}}"
+   }
+  ]
  }
 ]

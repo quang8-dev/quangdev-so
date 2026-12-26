@@ -2,7 +2,7 @@
  {
   "id": "bat-dau",
   "ten": "Bắt đầu dùng QuangDev Sớ",
-  "noi_dung": "QuangDev Sớ chạy ngay trên máy, không cần mạng. Quy trình viết một lá sớ gồm 4 bước: (1) chọn mẫu sớ theo sự kiện, (2) nhập thông tin bằng tiếng Việt, (3) xem trước và bật/tắt chế độ Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt, (4) in hoặc xuất PDF/Word. Mẫu ghi 'chờ nội dung chuẩn' chưa in được; mẫu 'nháp — chờ duyệt' dùng thử trọn vẹn nhưng cần thầy duyệt nội dung trước khi dùng chính thức."
+  "noi_dung": "QuangDev Sớ chạy ngay trên máy, không cần mạng. Quy trình viết một lá sớ gồm 4 bước: (1) chọn mẫu sớ theo sự kiện, (2) nhập thông tin bằng tiếng Việt, (3) xem trước và bật/tắt chế độ Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt, (4) in hoặc xuất PDF/Word. Cả 20 mẫu tầng 1 đều viết được ở trạng thái 'nháp — chờ duyệt' kèm nguồn tham khảo; cần thầy duyệt nội dung trước khi dùng chính thức."
  },
  {
   "id": "viet-so",

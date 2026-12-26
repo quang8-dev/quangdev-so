@@ -128,8 +128,8 @@ func TestRenderMissingAndWaitingTemplate(t *testing.T) {
 			t.Fatalf("template %s missing source", tpl.ID)
 		}
 	}
-	if usable < 1 || waiting == 0 {
-		t.Fatalf("usable=%d waiting=%d", usable, waiting)
+	if usable != 20 || waiting != 0 {
+		t.Fatalf("usable=%d waiting=%d, muốn cả 20 mẫu dùng được", usable, waiting)
 	}
 }
 
