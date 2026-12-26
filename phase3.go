@@ -94,7 +94,7 @@ func registerPhase3(mux *http.ServeMux) {
 		}
 		st := currentStatus(store, time.Now())
 		writeJSON(w, map[string]any{
-			"status": st, "machine_id": MachineID(),
+			"status": st, "machine_id": MachineID(), "app_version": appVersion,
 			"plans": store.plansWithPrices(), "purchase": store.purchaseInfo(),
 			"price_note":      "Giá tạm — Phùng chốt giá bán chính thức sau, sửa được trong khu quản trị.",
 			"library_version": store.LibraryVersion,

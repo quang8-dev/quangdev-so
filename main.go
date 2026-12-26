@@ -7,7 +7,6 @@ import (
 	"math"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -1109,6 +1108,7 @@ func main() {
 	}
 	syncGlobals(bootStore)
 	mux := http.NewServeMux()
+	mux.HandleFunc("/api/health", healthHandler)
 	registerPhase3(mux)
 	registerPhase4(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -1295,29 +1295,47 @@ func main() {
 			"user_templates": s.UserTemplates, "personal_dict": s.PersonalDict,
 		})
 	})
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8791"
+	startPort := 8791
+	if v := os.Getenv("PORT"); v != "" {
+		if n, err := strconv.Atoi(v); err == nil && n > 0 {
+			startPort = n
+		}
 	}
-	addr := "127.0.0.1:" + port
-	fmt.Println("QuangDev Sớ đang chạy tại http://" + addr)
-	fmt.Println("Dữ liệu lưu tại:", dataDir)
-	if os.Getenv("NO_BROWSER") == "" {
-		go func() {
-			time.Sleep(600 * time.Millisecond)
-			url := "http://" + addr
-			switch runtime.GOOS {
-			case "windows":
-				_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
-			case "darwin":
-				_ = exec.Command("open", url).Start()
-			default:
-				_ = exec.Command("xdg-open", url).Start()
-			}
-		}()
+	startupLog("Khởi động %s v%s, thư mục dữ liệu: %s", appName, appVersion, dataDir)
+	ln, port, existingPort, existingVersion, err := chooseListener(startPort, 10)
+	if err != nil {
+		startupLog("Lỗi khởi động: %v", err)
+		showMessageBox(appName,
+			"QuangDev Sớ không khởi động được vì các cổng 8791–8800 đều đang bị chương trình khác chiếm.\n\n"+
+				"Hãy đóng bớt chương trình đang chạy, hoặc mở Task Manager đóng QuangDevSo.exe cũ rồi chạy lại.\n\n"+
+				"Chi tiết lỗi: "+err.Error())
+		os.Exit(1)
 	}
-	if err := http.ListenAndServe(addr, mux); err != nil {
-		fmt.Println("Lỗi:", err)
+	if existingPort > 0 {
+		url := fmt.Sprintf("http://127.0.0.1:%d", existingPort)
+		ver := existingVersion
+		if ver == "" {
+			ver = "cũ (trước v0.4.2)"
+		}
+		startupLog("Đã có %s bản %s đang chạy tại %s; mở trình duyệt tới bản đó, không chạy thêm.", appName, ver, url)
+		openBrowserOrWarn(url)
+		if existingVersion != appVersion {
+			showMessageBox(appName,
+				"Một bản QuangDev Sớ "+ver+" đang chạy sẵn tại "+url+" nên bản mới chưa khởi động.\n\n"+
+					"Muốn dùng bản v"+appVersion+": mở Task Manager, đóng QuangDevSo.exe đang chạy, rồi bấm chạy lại file mới.")
+		}
+		return
+	}
+	addr := fmt.Sprintf("127.0.0.1:%d", port)
+	url := "http://" + addr
+	startupLog("%s v%s đang chạy tại %s", appName, appVersion, url)
+	go openBrowserOrWarn(url)
+	if err := http.Serve(ln, mux); err != nil {
+		startupLog("Lỗi máy chủ: %v", err)
+		showMessageBox(appName,
+			"QuangDev Sớ gặp lỗi và phải dừng.\n\n"+
+				"Hãy chạy lại phần mềm; nếu vẫn lỗi, mở tay địa chỉ "+url+
+				" hoặc đóng QuangDevSo.exe trong Task Manager rồi chạy lại.\n\nChi tiết: "+err.Error())
 		os.Exit(1)
 	}
 }

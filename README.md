@@ -1,5 +1,7 @@
-# QuangDev Sớ v0.4.1 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
+# QuangDev Sớ v0.4.2 — sách văn khấn cá nhân hoá, trợ lý AI, điểm tâm linh
 
+> **v0.4.2 sửa lỗi "bấm exe không thấy gì":** nếu một bản QuangDev Sớ cũ còn chạy nền chiếm cổng 8791, bản mới nay tự nhận diện, mở trình duyệt tới bản đang chạy và hiện thông báo hướng dẫn đóng bản cũ trong Task Manager để chạy bản mới; cổng bị chương trình khác chiếm thì tự chuyển sang cổng trống 8792–8800. Lỗi khởi động hiện hộp thông báo tiếng Việt, nhật ký khởi động ghi vào `quangdev-so.log` trong thư mục dữ liệu. Số phiên bản hiện ở đầu giao diện.
+>
 > **v0.4.1 sửa lỗi:** chạy exe trực tiếp trong file nén (WinRAR giải nén tạm) từng gây lỗi "không tạo được key / The system cannot find the path specified" khi lưu dữ liệu. Nay phần mềm tự tạo lại thư mục dữ liệu và chuyển sang `%APPDATA%\QuangDevSo` khi cần. Dù vậy vẫn nên giải nén ra thư mục thật trước khi chạy (xem Cách dùng).
 
 Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập tiếng Việt**, phần mềm tự chuyển sang bản song ngữ và bật/tắt được chế độ hiển thị/in: **Chỉ tiếng Việt / Chỉ Hán tự / Song ngữ Hán–Việt** (kèm bật/tắt lớp phiên âm Hán Việt).
@@ -10,6 +12,7 @@ Phần mềm viết sớ song ngữ Hán–Việt. **Người dùng chỉ nhập
 
 1. **Giải nén file zip ra thư mục thật trước** (ví dụ Desktop hoặc ổ D:), rồi mới bấm đúp `QuangDevSo.exe` trong thư mục đã giải nén. **Không chạy trực tiếp exe bên trong file nén** (WinRAR/zip chưa giải nén) — thư mục tạm của trình giải nén bị xóa bất cứ lúc nào, dữ liệu dễ mất. Trình duyệt tự mở giao diện (chạy trên máy của bạn, không cần mạng, không cần quyền admin).
    - Nếu Windows SmartScreen cảnh báo (phần mềm chưa ký số): bấm **More info → Run anyway**.
+   - **Bấm exe mà không thấy gì:** mở trình duyệt gõ tay `http://127.0.0.1:8791`. Nếu giao diện hiện ra là bản cũ còn chạy nền — mở Task Manager (Ctrl+Shift+Esc), đóng `QuangDevSo.exe` cũ (End task) rồi chạy lại bản mới. Số phiên bản hiện ở đầu giao diện để phân biệt bản cũ/mới.
 2. **Bước 1:** chọn mẫu sớ. Mẫu ghi “chờ nội dung chuẩn” chưa viết được; mẫu “nháp — chờ duyệt” dùng thử trọn vẹn; mẫu “tự tạo” là mẫu của riêng bạn.
 3. **Bước 2:** nhập thông tin bằng tiếng Việt (họ tên, năm sinh, địa chỉ, ngày cúng…). Phần mềm tự tính ngày âm lịch, can chi, tuổi. Chọn câu nguyện có sẵn bản Hán–Việt và/hoặc nhập nguyện vọng tự do.
 4. **Bước 3:** xem trước, chọn chế độ Chỉ Việt / Chỉ Hán / Song ngữ, bật/tắt phiên âm, hoặc bật **Giấy vàng — chữ Hán dọc**. Chọn **khổ giấy** A4/A5/giấy sớ dài hoặc nhập kích thước tùy chỉnh (rộng × dài, mm) — xem trước, bản in/PDF và file Word đều theo khổ đã chọn.
